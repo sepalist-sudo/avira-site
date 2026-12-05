@@ -236,8 +236,8 @@
 
       // Загружаем оба файла
       Promise.all([
-        fetch('price.csv').then(function(res) { return res.ok ? res.text() : null; }).catch(function() { return null; }),
-        fetch('price_tpro.csv').then(function(res) { return res.ok ? res.text() : null; }).catch(function() { return null; })
+        fetch('./price.csv').then(function(res) { return res.ok ? res.text() : null; }).catch(function() { return null; }),
+        fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.text() : null; }).catch(function() { return null; })
       ]).then(function(results) {
         var toolsText = results[0];
         var tproText = results[1];
