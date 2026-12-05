@@ -4,70 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Поиск товаров по каталогу — ЧТУП «АвираГруппСтрой» (Брест)</title>
-  
-  <!-- ПОДКЛЮЧАЕМ ВАШ ОБЩИЙ ФАЙЛ СТИЛЕЙ -->
   <link rel="stylesheet" href="css/style.css">
-  
-  <!-- УНИКАЛЬНЫЕ СТИЛИ ДЛЯ СТРАНИЦЫ ПОИСКА -->
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); }
     .breadcrumbs a:hover { text-decoration: underline; }
-
-    /* Панель поиска */
     .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
     .search-panel h1 { font-size: 22px; font-weight: 800; color: var(--dark); }
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
-
-    /* Статус */
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-
-    /* Сетка результатов */
     .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 30px; }
-    
-    /* Карточка товара */
     .item-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow .15s, border-color .15s; }
     .item-card:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
-    
-    /* Картинка */
     .item-img-wrap { height: 170px; display: flex; align-items: center; justify-content: center; background: #fff; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px; }
     .item-img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    
-    /* Бренд и артикул */
     .item-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; }
     .item-brand { background: var(--light-blue); color: var(--primary); font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
     .item-art { color: var(--muted); font-family: monospace; font-size: 11.5px; }
-    
     .item-cat { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
-    
-    /* Название и описание */
     .item-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.3; }
     .item-desc { font-size: 12px; color: #475569; margin-bottom: 12px; line-height: 1.35; }
-    
-    /* Кнопка запроса */
     .btn-req { display: block; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 6px; transition: 0.2s; }
     .btn-req:hover { background: var(--accent-hover); }
-
-    /* Кнопка "Показать еще" */
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
-
-    @media (max-width: 1080px) { 
-      .results-grid { grid-template-columns: repeat(3, 1fr); } 
-    }
-    @media (max-width: 768px) { 
-      .results-grid { grid-template-columns: repeat(2, 1fr); } 
-    }
-    @media (max-width: 500px) { 
-      .results-grid { grid-template-columns: 1fr; } 
-    }
+    @media (max-width: 1080px) { .results-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .results-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   
-  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
   <div class="top-bar">
     <div class="container top-flex">
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
@@ -75,19 +44,14 @@
     </div>
   </div>
 
-  <!-- ШАПКА -->
   <header class="header-main">
     <div class="container header-row">
-      
-      <!-- ЛОГОТИП -->
       <a href="index.html" class="logo">
         <div class="logo-text-container">
           <span class="logo-outline">АВИРА</span><span class="logo-fill">ГРУПП</span>
         </div>
         <div class="logo-subtext">С Т Р О Й</div>
       </a>
-      
-      <!-- МЕНЮ -->
       <nav class="nav">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
@@ -95,14 +59,10 @@
         <a href="about.html">О компании</a>
         <a href="contacts.html">Контакты</a>
       </nav>
-
-      <!-- ПОИСК (ведет на эту же страницу) -->
       <form class="search-wrap" action="search.html" method="get">
         <input type="text" name="q" id="qInput" placeholder="Поиск по артикулу или названию..." />
         <button type="submit">Поиск</button>
       </form>
-      
-      <!-- ТЕЛЕФОН -->
       <div class="header-info">
         <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
         <span class="hours">Офис: +375 (162) 25-72-68</span>
@@ -110,13 +70,10 @@
     </div>
   </header>
 
-  <!-- ОСНОВНОЙ КОНТЕНТ -->
   <div class="container">
-    
     <div class="breadcrumbs">
       <a href="index.html">Главная</a> / <span>Поиск по прайс-листу</span>
     </div>
-
     <div class="search-panel">
       <h1 id="resHeading">Загрузка базы товаров...</h1>
       <div class="filter-controls">
@@ -125,17 +82,13 @@
         </select>
       </div>
     </div>
-
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-лист...</div>
-    
     <div class="results-grid" id="resultsGrid"></div>
-    
     <div class="load-more-wrap" id="moreWrap" style="display:none;">
       <button type="button" class="btn-more" onclick="showMore()">Показать еще товары</button>
     </div>
   </div>
 
-  <!-- ПОДВАЛ -->
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
       <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
@@ -143,15 +96,12 @@
     </div>
   </footer>
 
-  <!-- СКРИПТ ПОИСКА -->
   <script>
-      <script>
     var allProducts = [];
     var filteredProducts = [];
     var shownCount = 0;
     var PAGE_SIZE = 40;
 
-    // 1. Функция парсинга CSV (учитывает кавычки и переносы строк внутри ячеек)
     function parseCSV(text) {
       var rows = [];
       var row = [];
@@ -178,7 +128,6 @@
       return rows;
     }
 
-    // 2. Вспомогательная функция для очистки описания от HTML-тегов
     function stripHTML(html) {
       if (!html) return '';
       var tmp = document.createElement('div');
@@ -186,58 +135,51 @@
       return tmp.textContent || tmp.innerText || '';
     }
 
-    // 3. Универсальная обработка CSV (понимает и tools, и tpro)
     function processCSV(csvText, sourceName) {
-      var rows = parseCSV(csvText);
-      if (rows.length < 2) return;
-
-      var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
-      
-      // Ищем индексы колонок (с поддержкой обоих форматов)
-      var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
-      var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
-      var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
-      var idxDesc = headers.indexOf('description_short') !== -1 ? headers.indexOf('description_short') : headers.indexOf('детальное описание');
-      var idxImg = headers.indexOf('media_img') !== -1 ? headers.indexOf('media_img') : headers.indexOf('детальная картинка');
-      var idxCat1 = headers.indexOf('parentid_name1') !== -1 ? headers.indexOf('parentid_name1') : headers.indexOf('название основго раздела');
-      var idxCat2 = headers.indexOf('parentid_name2') !== -1 ? headers.indexOf('parentid_name2') : headers.indexOf('название раздела');
-
-      // Если не нашли критичных колонок (имя или артикул), пропускаем файл
-      if (idxName === -1 || idxArt === -1) {
-        console.warn('Файл ' + sourceName + ' имеет неизвестный формат колонок');
-        return;
-      }
-
-      for (var i = 1; i < rows.length; i++) {
-        var r = rows[i];
-        if (!r[idxName]) continue; // Пропускаем пустые строки
+      try {
+        var rows = parseCSV(csvText);
+        if (rows.length < 2) return;
+        var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
-        var descText = idxDesc >= 0 ? stripHTML(r[idxDesc]) : '';
-        if (descText.length > 150) descText = descText.substring(0, 150) + '...'; // Обрезаем длинное описание
+        var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
+        var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
+        var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
+        var idxDesc = headers.indexOf('description_short') !== -1 ? headers.indexOf('description_short') : headers.indexOf('детальное описание');
+        var idxImg = headers.indexOf('media_img') !== -1 ? headers.indexOf('media_img') : headers.indexOf('детальная картинка');
+        var idxCat1 = headers.indexOf('parentid_name1') !== -1 ? headers.indexOf('parentid_name1') : headers.indexOf('название основго раздела');
+        var idxCat2 = headers.indexOf('parentid_name2') !== -1 ? headers.indexOf('parentid_name2') : headers.indexOf('название раздела');
 
-        allProducts.push({
-          cat1: idxCat1 >= 0 ? r[idxCat1] : '',
-          cat2: idxCat2 >= 0 ? r[idxCat2] : '',
-          name: r[idxName],
-          art: r[idxArt],
-          brand: idxBrand >= 0 ? r[idxBrand] : '',
-          desc: descText,
-          img: idxImg >= 0 ? r[idxImg] : '',
-          source: sourceName
-        });
+        if (idxName === -1 || idxArt === -1) return;
+
+        for (var i = 1; i < rows.length; i++) {
+          var r = rows[i];
+          if (!r[idxName]) continue;
+          var descText = idxDesc >= 0 ? stripHTML(r[idxDesc]) : '';
+          if (descText.length > 150) descText = descText.substring(0, 150) + '...';
+          allProducts.push({
+            cat1: idxCat1 >= 0 ? r[idxCat1] : '',
+            cat2: idxCat2 >= 0 ? r[idxCat2] : '',
+            name: r[idxName],
+            art: r[idxArt],
+            brand: idxBrand >= 0 ? r[idxBrand] : '',
+            desc: descText,
+            img: idxImg >= 0 ? r[idxImg] : '',
+            source: sourceName
+          });
+        }
+      } catch(e) {
+        console.error('Ошибка при чтении ' + sourceName, e);
       }
     }
 
-    // 4. Загрузка файлов и инициализация
     window.addEventListener('DOMContentLoaded', function() {
       var params = new URLSearchParams(window.location.search);
       var qParam = params.get('q') || '';
       document.getElementById('qInput').value = qParam;
 
-      // Загружаем оба файла
       Promise.all([
-        fetch('./price.csv').then(function(res) { return res.ok ? res.text() : null; }).catch(function() { return null; }),
-        fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.text() : null; }).catch(function() { return null; })
+        fetch('./price.csv').then(function(res) { return res.ok ? res.text() : ''; }).catch(function() { return ''; }),
+        fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.text() : ''; }).catch(function() { return ''; })
       ]).then(function(results) {
         var toolsText = results[0];
         var tproText = results[1];
@@ -246,10 +188,10 @@
         if (tproText) processCSV(tproText, 'tpro.by');
 
         if (allProducts.length === 0) {
-          throw new Error('Не удалось загрузить ни один прайс-лист (проверьте наличие price.csv и price_tpro.csv)');
+          document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: файлы прайсов загружены, но товары не распознаны.</span>';
+          return;
         }
 
-        // Заполняем выпадающий список брендов
         var brands = [];
         allProducts.forEach(function(p) {
           if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
@@ -262,49 +204,36 @@
           opt.textContent = b;
           bf.appendChild(opt);
         });
-
         runSearch();
       }).catch(function(err) {
-        document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: ' + err.message + '</span>';
+        document.getElementById('statusBox').innerHTML = '<span style="color:red">Системная ошибка: ' + err.message + '</span>';
       });
     });
 
-    // 5. Поиск и фильтрация
     function runSearch() {
       var q = document.getElementById('qInput').value.toLowerCase().trim();
       var brand = document.getElementById('brandFilter').value;
-
       filteredProducts = allProducts.filter(function(p) {
-        var matchQ = !q || 
-                     p.name.toLowerCase().indexOf(q) !== -1 || 
-                     p.art.toLowerCase().indexOf(q) !== -1 ||
-                     p.brand.toLowerCase().indexOf(q) !== -1;
+        var matchQ = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.art.toLowerCase().indexOf(q) !== -1 || p.brand.toLowerCase().indexOf(q) !== -1;
         var matchB = !brand || p.brand === brand;
         return matchQ && matchB;
       });
-
       document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length;
       document.getElementById('statusBox').style.display = 'none';
-      
       shownCount = 0;
       document.getElementById('resultsGrid').innerHTML = '';
       showMore();
     }
 
-    // 6. Отрисовка карточек и пагинация
     function showMore() {
       var grid = document.getElementById('resultsGrid');
       var toShow = filteredProducts.slice(shownCount, shownCount + PAGE_SIZE);
-      
       toShow.forEach(function(p) {
         var card = document.createElement('div');
         card.className = 'item-card';
-        
         var imgHtml = p.img ? '<img src="' + p.img + '" class="item-img" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-
         var mailBody = encodeURIComponent('Здравствуйте! Интересует товар:\n\nАртикул: ' + p.art + '\nНаименование: ' + p.name + '\nБренд: ' + p.brand + '\n\nПрошу выставить счет.');
         var mailLink = 'mailto:aviragrupp@mail.ru?subject=Запрос%20цены:%20' + encodeURIComponent(p.name) + '&body=' + mailBody;
-
         var sourceBadge = '<span style="font-size:10px;color:#94a3b8;margin-left:5px;">(' + p.source + ')</span>';
 
         card.innerHTML = 
@@ -319,12 +248,9 @@
             '<div class="item-desc">' + (p.desc || '') + '</div>' +
           '</div>' +
           '<a href="' + mailLink + '" class="btn-req">Запросить цену</a>';
-          
         grid.appendChild(card);
       });
-
       shownCount += toShow.length;
-
       if (shownCount < filteredProducts.length) {
         document.getElementById('moreWrap').style.display = 'block';
       } else {
