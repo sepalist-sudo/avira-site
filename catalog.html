@@ -83,10 +83,10 @@
       </nav>
 
       <!-- ПОИСК -->
-      <div class="search-wrap">
-        <input type="text" id="catSearch" placeholder="Поиск по 22 разделам каталога..." onkeyup="filterCatalog()" />
-        <button type="button" onclick="filterCatalog()">Поиск</button>
-      </div>
+      <form class="search-wrap" action="search.html" method="get">
+        <input type="text" name="q" placeholder="Поиск по артикулу или названию..." />
+        <button type="submit">Поиск</button>
+      </form>
       
       <!-- ТЕЛЕФОН -->
       <div class="header-info">
