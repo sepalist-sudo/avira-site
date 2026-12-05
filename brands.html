@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Торговые марки и бренды — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  
+  <!-- ПОДКЛЮЧАЕМ ВАШ ОБЩИЙ ФАЙЛ СТИЛЕЙ -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ТОЛЬКО ДЛЯ ЭТОЙ СТРАНИЦЫ -->
+  <style>
+    .page-head { margin-bottom: 20px; margin-top: 20px; }
+    .page-head h1 { font-size: 26px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+    .page-head p { font-size: 14px; color: var(--muted); }
+
+    .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
+    .breadcrumbs a { color: var(--primary); }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    /* Сетка карточек брендов */
+    .brands-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); 
+      gap: 14px; 
+      padding-bottom: 30px; 
+    }
+    
+    .b-card { 
+      background: var(--white); 
+      border: 1px solid var(--line); 
+      border-radius: 8px; 
+      padding: 18px 14px; 
+      text-align: center; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: space-between; 
+      transition: border-color .15s, transform .15s, box-shadow .15s;
+      text-decoration: none;
+    }
+    
+    .b-card:hover { 
+      border-color: var(--accent); 
+      transform: translateY(-2px); 
+      box-shadow: 0 6px 16px rgba(0,0,0,.05); 
+    }
+    
+    .b-name { 
+      font-size: 17px; 
+      font-weight: 900; 
+      color: var(--dark); 
+      letter-spacing: .3px; 
+      margin-bottom: 6px; 
+      display: block; 
+    }
+    
+    .b-desc { 
+      font-size: 12.5px; 
+      color: var(--muted); 
+      margin-bottom: 12px; 
+      flex-grow: 1;
+    }
+    
+    .b-link { 
+      font-size: 12px; 
+      font-weight: 700; 
+      color: var(--accent); 
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+  <div class="top-bar">
+    <div class="container top-flex">
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+      <div>Пн–Пт: 08:00 – 17:00 • <a href="mailto:aviragrupp@mail.ru" style="color:var(--accent); font-weight:700;">aviragrupp@mail.ru</a></div>
+    </div>
+  </div>
+
+  <!-- ШАПКА -->
+  <header class="header-main">
+    <div class="container header-row">
+      
+      <!-- ЛОГОТИП -->
+      <a href="index.html" class="logo">
+        <div class="logo-text-container">
+          <span class="logo-outline">АВИРА</span><span class="logo-fill">ГРУПП</span>
+        </div>
+        <div class="logo-subtext">С Т Р О Й</div>
+      </a>
+      
+      <!-- МЕНЮ (активен пункт "Бренды") -->
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="brands.html" class="active">Бренды</a>
+        <a href="about.html">О компании</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+
+      <!-- ПОИСК (адаптирован под скрипт брендов) -->
+      <div class="search-wrap">
+        <input type="text" id="brandSearch" placeholder="Поиск по бренду..." onkeyup="filterBrands()" />
+        <button type="button" onclick="filterBrands()">Поиск</button>
+      </div>
+      
+      <!-- ТЕЛЕФОН -->
+      <div class="header-info">
+        <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
+        <span class="hours">Офис: +375 (162) 25-72-68</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <div class="container">
+    
+    <div class="breadcrumbs">
+      <a href="index.html">Главная</a> / <span>Торговые марки и бренды</span>
+    </div>
+
+    <div class="page-head">
+      <h1>Бренды и торговые марки в нашем ассортименте</h1>
+      <p>Нажмите на любую карточку бренда, чтобы отправить запрос на прайс или счет по безналичному расчету</p>
+    </div>
+
+    <!-- Сетка брендов -->
+    <div class="brands-grid" id="brandsGrid">
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MAKITA" class="b-card"><span class="b-name">MAKITA</span><span class="b-desc">Профессиональный электроинструмент, оснастка и запчасти</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BOSCH" class="b-card"><span class="b-name">BOSCH</span><span class="b-desc">Электроинструмент, оснастка и запасные части</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MILWAUKEE" class="b-card"><span class="b-name">MILWAUKEE</span><span class="b-desc">Профессиональный инструмент, биты и диски</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20WORTEX" class="b-card"><span class="b-name">WORTEX / WORTEX LX</span><span class="b-desc">Электроинструмент, мойки и сварочное оборудование</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BULL" class="b-card"><span class="b-name">BULL</span><span class="b-desc">Электроинструмент, сварочные аппараты и оснастка</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20STARTUL" class="b-card"><span class="b-name">STARTUL / EXPERT</span><span class="b-desc">Ручной инструмент, оснастка и малярный инвентарь</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20STARFIX" class="b-card"><span class="b-name">STARFIX</span><span class="b-desc">Крепеж, анкерная техника, метизы и перфорация</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20HARDY" class="b-card"><span class="b-name">HARDY / SCLEY / KUSSNER</span><span class="b-desc">Малярно-штукатурный инструмент и малярные ленты</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ADMIRAL" class="b-card"><span class="b-name">ADMIRAL</span><span class="b-desc">Монтажные пены, герметики, клеи и крепеж</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELITECH" class="b-card"><span class="b-name">ELITECH / ELITECH HD</span><span class="b-desc">Электроинструмент, садовая и строительная техника</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20DCK" class="b-card"><span class="b-name">DCK / DONGCHENG</span><span class="b-desc">Профессиональный сетевой и аккумуляторный инструмент</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ФИОЛЕНТ" class="b-card"><span class="b-name">ФИОЛЕНТ</span><span class="b-desc">Электроинструмент, миксеры и штроборезы</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ECO" class="b-card"><span class="b-name">ECO</span><span class="b-desc">Бензоинструмент, садовая и силовая техника, мойки</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20HUSQVARNA" class="b-card"><span class="b-name">HUSQVARNA</span><span class="b-desc">Бензопилы, бензорезы и садово-парковая техника</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ASILAK" class="b-card"><span class="b-name">ASILAK / FERMER</span><span class="b-desc">Культиваторы, мотоблоки и навесное оборудование</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLARIS" class="b-card"><span class="b-name">SOLARIS</span><span class="b-desc">Сварочное оборудование, инверторы и полуавтоматы</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BINZEL" class="b-card"><span class="b-name">BINZEL / МЭЗ</span><span class="b-desc">Сварочные горелки, принадлежности и электроды</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20TOPTUL" class="b-card"><span class="b-name">TOPTUL / ВОЛАТ</span><span class="b-desc">Автомобильный и слесарно-монтажный инструмент</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20FISKARS" class="b-card"><span class="b-name">FISKARS</span><span class="b-desc">Садовый и строительный ручной инструмент</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLA" class="b-card"><span class="b-name">SOLA / CONDTROL / SLOWIK</span><span class="b-desc">Лазерные нивелиры, дальномеры и строительные уровни</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20WURTH" class="b-card"><span class="b-name">WURTH / FORCH</span><span class="b-desc">Профессиональный крепеж, автохимия и смазки</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20LUGAABRASIV" class="b-card"><span class="b-name">LUGAABRASIV / CUTOP / ABRALION</span><span class="b-desc">Отрезные, зачистные и шлифовальные круги</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20RONEX" class="b-card"><span class="b-name">RONEX / AGT / M-TEC</span><span class="b-desc">Виброплиты, тепловые пушки, генераторы и рохли</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ECOTERM" class="b-card"><span class="b-name">ECOTERM / DGM</span><span class="b-desc">Промышленные нагреватели, тепловые пушки и техника</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20QBRICK" class="b-card"><span class="b-name">QBRICK / TAYG</span><span class="b-desc">Модульные ящики для инструмента и системы хранения</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20JETA%20SAFETY" class="b-card"><span class="b-name">JETA SAFETY / СОМЗ / ИСТОК</span><span class="b-desc">Средства индивидуальной защиты, очки и респираторы</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20JAZZWAY" class="b-card"><span class="b-name">JAZZWAY / TDM / REXANT</span><span class="b-desc">Светотехника, прожекторы, кабель и электротовары</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20AKFIX" class="b-card"><span class="b-name">AKFIX / SOLIDE / WD-40</span><span class="b-desc">Строительная химия, клеи, герметики и смазки</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20HOLZFFORMA" class="b-card"><span class="b-name">HOLZFFORMA / ЭНКОР</span><span class="b-desc">Запасные части для бензо- и электроинструмента</span><span class="b-link">Запросить счет →</span></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20A%26P" class="b-card"><span class="b-name">A&amp;P / ALCAPLAST / A-FIVE</span><span class="b-desc">Насосное оборудование и инженерная сантехника</span><span class="b-link">Запросить счет →</span></a>
+    </div>
+  </div>
+
+  <!-- ПОДВАЛ -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
+      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПОИСКА ПО БРЕНДАМ -->
+  <script>
+    function filterBrands() {
+      var q = document.getElementById('brandSearch').value.toLowerCase().trim();
+      document.querySelectorAll('.b-card').forEach(function(card) {
+        var match = card.textContent.toLowerCase().indexOf(q) !== -1;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
