@@ -5,18 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Торговые марки и бренды — ЧТУП «АвираГруппСтрой» (Брест)</title>
   
-  <!-- ПОДКЛЮЧАЕМ ВАШ ОБЩИЙ ФАЙЛ СТИЛЕЙ -->
   <link rel="stylesheet" href="css/style.css">
   
-  <!-- ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ТОЛЬКО ДЛЯ ЭТОЙ СТРАНИЦЫ -->
   <style>
-    .page-head { margin-bottom: 20px; margin-top: 20px; }
-    .page-head h1 { font-size: 26px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
-    .page-head p { font-size: 14px; color: var(--muted); }
-
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); }
     .breadcrumbs a:hover { text-decoration: underline; }
+
+    .page-head { margin-bottom: 20px; margin-top: 20px; }
+    .page-head h1 { font-size: 26px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+    .page-head p { font-size: 14px; color: var(--muted); }
 
     /* Сетка карточек брендов */
     .brands-grid { 
@@ -69,10 +67,6 @@
   </style>
 </head>
 <body>
-        <form class="search-wrap" action="search.html" method="get">
-        <input type="text" name="q" placeholder="Поиск по артикулу или названию..." />
-        <button type="submit">Поиск</button>
-      </form>
   
   <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
   <div class="top-bar">
@@ -94,7 +88,7 @@
         <div class="logo-subtext">С Т Р О Й</div>
       </a>
       
-      <!-- МЕНЮ (активен пункт "Бренды") -->
+      <!-- МЕНЮ -->
       <nav class="nav">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
@@ -103,11 +97,11 @@
         <a href="contacts.html">Контакты</a>
       </nav>
 
-      <!-- ПОИСК (адаптирован под скрипт брендов) -->
-      <div class="search-wrap">
-        <input type="text" id="brandSearch" placeholder="Поиск по бренду..." onkeyup="filterBrands()" />
-        <button type="button" onclick="filterBrands()">Поиск</button>
-      </div>
+      <!-- ФОРМА ПОИСКА (ведет на search.html) -->
+      <form class="search-wrap" action="search.html" method="get">
+        <input type="text" name="q" placeholder="Поиск по артикулу или названию..." />
+        <button type="submit">Поиск</button>
+      </form>
       
       <!-- ТЕЛЕФОН -->
       <div class="header-info">
@@ -172,15 +166,5 @@
     </div>
   </footer>
 
-  <!-- СКРИПТ ПОИСКА ПО БРЕНДАМ -->
-  <script>
-    function filterBrands() {
-      var q = document.getElementById('brandSearch').value.toLowerCase().trim();
-      document.querySelectorAll('.b-card').forEach(function(card) {
-        var match = card.textContent.toLowerCase().indexOf(q) !== -1;
-        card.style.display = match ? 'flex' : 'none';
-      });
-    }
-  </script>
 </body>
 </html>
