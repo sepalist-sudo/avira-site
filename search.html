@@ -177,9 +177,10 @@
     window.addEventListener('DOMContentLoaded', function() {
       var params = new URLSearchParams(window.location.search);
       var qParam = params.get('q') || '';
+      var catParam = params.get('cat') || ''; // Читаем категорию из URL
       document.getElementById('qInput').value = qParam;
 
-      // Читаем файлы как ArrayBuffer, а затем декодируем в Windows-1251
+      // Читаем файлы в кодировке Windows-1251
       Promise.all([
         fetch('./price.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; }),
         fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; })
@@ -216,12 +217,30 @@
     function runSearch() {
       var q = document.getElementById('qInput').value.toLowerCase().trim();
       var brand = document.getElementById('brandFilter').value;
+      var cat = new URLSearchParams(window.location.search).get('cat') || ''; // Берем категорию из URL
+
       filteredProducts = allProducts.filter(function(p) {
-        var matchQ = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.art.toLowerCase().indexOf(q) !== -1 || p.brand.toLowerCase().indexOf(q) !== -1;
+        // Проверяем, есть ли запрос в cat1 или cat2
+        var matchCat = !cat || 
+                       p.cat1.toLowerCase().indexOf(cat.toLowerCase()) !== -1 || 
+                       p.cat2.toLowerCase().indexOf(cat.toLowerCase()) !== -1;
+        
+        var matchQ = !q || 
+                     p.name.toLowerCase().indexOf(q) !== -1 || 
+                     p.art.toLowerCase().indexOf(q) !== -1 ||
+                     p.brand.toLowerCase().indexOf(q) !== -1;
         var matchB = !brand || p.brand === brand;
-        return matchQ && matchB;
+        
+        return matchCat && matchQ && matchB;
       });
-      document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length;
+
+      // Меняем заголовок, если поиск идет по категории
+      if (cat) {
+        document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
+      } else {
+        document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length;
+      }
+      
       document.getElementById('statusBox').style.display = 'none';
       shownCount = 0;
       document.getElementById('resultsGrid').innerHTML = '';
