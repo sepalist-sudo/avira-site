@@ -36,7 +36,6 @@
   </style>
 </head>
 <body>
-  
   <div class="top-bar">
     <div class="container top-flex">
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
@@ -139,6 +138,7 @@
       try {
         var rows = parseCSV(csvText);
         if (rows.length < 2) return;
+
         var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
         var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
@@ -154,8 +154,10 @@
         for (var i = 1; i < rows.length; i++) {
           var r = rows[i];
           if (!r[idxName]) continue;
+          
           var descText = idxDesc >= 0 ? stripHTML(r[idxDesc]) : '';
-          if (descText.length > 150) descText = descText.substring(0, 150) + '...';
+          if (descText.length > 60) descText = descText.substring(0, 60) + '...';
+
           allProducts.push({
             cat1: idxCat1 >= 0 ? r[idxCat1] : '',
             cat2: idxCat2 >= 0 ? r[idxCat2] : '',
@@ -177,12 +179,13 @@
       var qParam = params.get('q') || '';
       document.getElementById('qInput').value = qParam;
 
+      // Читаем файлы как ArrayBuffer, а затем декодируем в Windows-1251
       Promise.all([
-        fetch('./price.csv').then(function(res) { return res.ok ? res.text() : ''; }).catch(function() { return ''; }),
-        fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.text() : ''; }).catch(function() { return ''; })
+        fetch('./price.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; }),
+        fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; })
       ]).then(function(results) {
-        var toolsText = results[0];
-        var tproText = results[1];
+        var toolsText = results[0] ? new TextDecoder('windows-1251').decode(results[0]) : '';
+        var tproText = results[1] ? new TextDecoder('windows-1251').decode(results[1]) : '';
 
         if (toolsText) processCSV(toolsText, 'tools.by');
         if (tproText) processCSV(tproText, 'tpro.by');
