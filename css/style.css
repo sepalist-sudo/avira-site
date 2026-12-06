@@ -34,13 +34,38 @@ a { text-decoration: none; color: inherit; }
 .header-row { display: grid; grid-template-columns: 260px auto 1fr auto; gap: 20px; align-items: center; }
 
 /* =========================================
-   ЛОГОТИП
+   НОВЫЙ ЛОГОТИП (ПЛАШКИ)
    ========================================= */
-.logo { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
-.logo-text-container { display: flex; align-items: center; font-family: 'Arial Black', Impact, sans-serif; font-size: 26px; letter-spacing: -0.5px; text-transform: uppercase; }
-.logo-outline { color: transparent; -webkit-text-stroke: 1.5px var(--primary); }
-.logo-fill { color: var(--accent); letter-spacing: -1px; }
-.logo-subtext { font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; color: var(--primary); letter-spacing: 6px; margin-top: 3px; text-align: justify; width: 100%; }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px; /* Расстояние между плашками */
+  text-decoration: none;
+}
+
+.logo-badge-blue {
+  background: #3b4a7a; /* Ваш сине-серый */
+  color: #fff;
+  font-family: 'Montserrat', 'Arial Black', Impact, sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  padding: 6px 12px;
+  border-radius: 4px 0 0 4px; /* Скругляем только левые углы */
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.logo-badge-purple {
+  background: #7c5295; /* Ваш фиолетовый */
+  color: #fff;
+  font-family: 'Montserrat', 'Arial Black', Impact, sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  padding: 6px 12px;
+  border-radius: 0 4px 4px 0; /* Скругляем только правые углы */
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
 
 /* =========================================
    МЕНЮ И ПОИСК
@@ -116,8 +141,9 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
 @media (max-width: 980px) { 
   .main-grid { grid-template-columns: 1fr; } 
   .dir-grid { grid-template-columns: 1fr 1fr; } 
-  .logo-text-container { font-size: 20px; }
-  .logo-subtext { letter-spacing: 4px; font-size: 8px; }
+  
+  /* Уменьшаем логотип для планшетов */
+  .logo-badge-blue, .logo-badge-purple { font-size: 18px; padding: 5px 10px; }
 }
 
 @media (max-width: 768px) { 
@@ -129,6 +155,10 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
   .header-info { text-align: center; width: 100%; }
   .header-info .phone { font-size: 16px; white-space: nowrap; }
   .header-info .hours { font-size: 11px; display: block; margin-top: 2px; }
+  
+  /* Уменьшаем логотип для телефонов */
+  .logo-badge-blue, .logo-badge-purple { font-size: 16px; padding: 4px 8px; }
+  
   .dir-grid { grid-template-columns: 1fr; } 
   .hero-box { padding: 24px 20px; } 
   .hero-box h1 { font-size: 22px; } 
