@@ -95,7 +95,7 @@
     </div>
   </footer>
 
-  <script>
+    <script>
     var allProducts = [];
     var filteredProducts = [];
     var shownCount = 0;
@@ -132,6 +132,18 @@
       var tmp = document.createElement('div');
       tmp.innerHTML = html;
       return tmp.textContent || tmp.innerText || '';
+    }
+
+    // УМНАЯ ФУНКЦИЯ ДЕКОДИРОВАНИЯ (сама определяет кодировку)
+    function decodeFile(buffer) {
+      if (!buffer) return '';
+      try {
+        // Пытаемся прочитать как UTF-8 (для tpro.by)
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      } catch (e) {
+        // Если не получилось — читаем как Windows-1251 (для tools.by)
+        return new TextDecoder('windows-1251').decode(buffer);
+      }
     }
 
     function processCSV(csvText, sourceName) {
@@ -177,16 +189,15 @@
     window.addEventListener('DOMContentLoaded', function() {
       var params = new URLSearchParams(window.location.search);
       var qParam = params.get('q') || '';
-      var catParam = params.get('cat') || ''; // Читаем категорию из URL
       document.getElementById('qInput').value = qParam;
 
-      // Читаем файлы в кодировке Windows-1251
       Promise.all([
         fetch('./price.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; }),
         fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; })
       ]).then(function(results) {
-        var toolsText = results[0] ? new TextDecoder('windows-1251').decode(results[0]) : '';
-        var tproText = results[1] ? new TextDecoder('windows-1251').decode(results[1]) : '';
+        // Используем умное декодирование
+        var toolsText = decodeFile(results[0]);
+        var tproText = decodeFile(results[1]);
 
         if (toolsText) processCSV(toolsText, 'tools.by');
         if (tproText) processCSV(tproText, 'tpro.by');
@@ -217,14 +228,12 @@
     function runSearch() {
       var q = document.getElementById('qInput').value.toLowerCase().trim();
       var brand = document.getElementById('brandFilter').value;
-      var cat = new URLSearchParams(window.location.search).get('cat') || ''; // Берем категорию из URL
+      var cat = new URLSearchParams(window.location.search).get('cat') || ''; 
 
       filteredProducts = allProducts.filter(function(p) {
-        // Проверяем, есть ли запрос в cat1 или cat2
         var matchCat = !cat || 
                        p.cat1.toLowerCase().indexOf(cat.toLowerCase()) !== -1 || 
                        p.cat2.toLowerCase().indexOf(cat.toLowerCase()) !== -1;
-        
         var matchQ = !q || 
                      p.name.toLowerCase().indexOf(q) !== -1 || 
                      p.art.toLowerCase().indexOf(q) !== -1 ||
@@ -234,7 +243,6 @@
         return matchCat && matchQ && matchB;
       });
 
-      // Меняем заголовок, если поиск идет по категории
       if (cat) {
         document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
       } else {
