@@ -95,7 +95,7 @@
     </div>
   </footer>
 
-    <script>
+  <script>
     var allProducts = [];
     var filteredProducts = [];
     var shownCount = 0;
@@ -134,14 +134,11 @@
       return tmp.textContent || tmp.innerText || '';
     }
 
-    // УМНАЯ ФУНКЦИЯ ДЕКОДИРОВАНИЯ (сама определяет кодировку)
     function decodeFile(buffer) {
       if (!buffer) return '';
       try {
-        // Пытаемся прочитать как UTF-8 (для tpro.by)
         return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
       } catch (e) {
-        // Если не получилось — читаем как Windows-1251 (для tools.by)
         return new TextDecoder('windows-1251').decode(buffer);
       }
     }
@@ -177,8 +174,7 @@
             art: r[idxArt],
             brand: idxBrand >= 0 ? r[idxBrand] : '',
             desc: descText,
-            img: idxImg >= 0 ? r[idxImg] : '',
-            source: sourceName
+            img: idxImg >= 0 ? r[idxImg] : ''
           });
         }
       } catch(e) {
@@ -195,7 +191,6 @@
         fetch('./price.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; }),
         fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; })
       ]).then(function(results) {
-        // Используем умное декодирование
         var toolsText = decodeFile(results[0]);
         var tproText = decodeFile(results[1]);
 
@@ -264,7 +259,6 @@
         var imgHtml = p.img ? '<img src="' + p.img + '" class="item-img" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         var mailBody = encodeURIComponent('Здравствуйте! Интересует товар:\n\nАртикул: ' + p.art + '\nНаименование: ' + p.name + '\nБренд: ' + p.brand + '\n\nПрошу выставить счет.');
         var mailLink = 'mailto:aviragrupp@mail.ru?subject=Запрос%20цены:%20' + encodeURIComponent(p.name) + '&body=' + mailBody;
-        var sourceBadge = '<span style="font-size:10px;color:#94a3b8;margin-left:5px;">(' + p.source + ')</span>';
 
         card.innerHTML = 
           '<div>' +
@@ -274,7 +268,7 @@
               '<span class="item-art">' + (p.art || '') + '</span>' +
             '</div>' +
             '<div class="item-cat">' + p.cat1 + ' / ' + p.cat2 + '</div>' +
-            '<div class="item-title">' + p.name + sourceBadge + '</div>' +
+            '<div class="item-title">' + p.name + '</div>' +
             '<div class="item-desc">' + (p.desc || '') + '</div>' +
           '</div>' +
           '<a href="' + mailLink + '" class="btn-req">Запросить цену</a>';
