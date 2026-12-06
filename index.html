@@ -5,6 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ЧТУП «АвираГруппСтрой» — Оптовые поставки инструмента, запчастей и стройматериалов в Бресте</title>
   <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Стили для нового баннера с картинкой */
+    .image-banner {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 250px;
+      display: flex;
+      align-items: flex-end; /* Текст прижат к низу */
+      padding: 30px;
+      margin-top: 10px;
+      
+      /* ЗАМЕНИТЕ ПУТЬ К КАРТИНКЕ, ЕСЛИ НУЖНО */
+      background-image: url('img/bull.jpg'); 
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Затемнение поверх картинки, чтобы текст читался */
+    .image-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%);
+      z-index: 1;
+    }
+
+    .image-banner-content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      max-width: 600px;
+    }
+
+    .image-banner h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .image-banner p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 15px;
+    }
+
+    .image-banner .btn-image {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .image-banner .btn-image:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: 600px) {
+      .image-banner { padding: 20px; min-height: 200px; }
+      .image-banner h2 { font-size: 20px; }
+    }
+  </style>
 </head>
 <body>
   
@@ -19,7 +87,7 @@
   <!-- ШАПКА -->
   <header class="header-main">
     <div class="container header-row">
-            <a href="index.html" class="logo">
+      <a href="index.html" class="logo">
         <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
       </a>
       <nav class="nav">
@@ -129,6 +197,16 @@
             </a>
           </div>
         </section>
+
+        <!-- НОВЫЙ БЛОК С КАРТИНКОЙ -->
+        <section class="image-banner">
+          <div class="image-banner-content">
+            <h2>Электроинструмент ведущих брендов</h2>
+            <p>В наличии и под заказ: аккумуляторные и сетевые инструменты, оснастка и запчасти от проверенных производителей.</p>
+            <a href="catalog.html" class="btn-image">Смотреть каталог инструмента</a>
+          </div>
+        </section>
+
       </div>
     </div>
   </div>
