@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Контакты, склад и реквизиты — ЧТУП «АвираГруппСтрой» (Брест)</title>
   
-  <!-- ПОДКЛЮЧАЕМ ВАШ ОБЩИЙ ФАЙЛ СТИЛЕЙ -->
   <link rel="stylesheet" href="css/style.css">
   
-  <!-- УНИКАЛЬНЫЕ СТИЛИ ДЛЯ СТРАНИЦЫ КОНТАКТОВ -->
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); }
@@ -67,12 +65,9 @@
   <header class="header-main">
     <div class="container header-row">
       
-      <!-- ЛОГОТИП -->
+      <!-- НОВЫЙ ЛОГОТИП -->
       <a href="index.html" class="logo">
-        <div class="logo-text-container">
-          <span class="logo-outline">АВИРА</span><span class="logo-fill">ГРУПП</span>
-        </div>
-        <div class="logo-subtext">С Т Р О Й</div>
+        <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
       </a>
       
       <!-- МЕНЮ (активен пункт "Контакты") -->
@@ -84,8 +79,8 @@
         <a href="contacts.html" class="active">Контакты</a>
       </nav>
 
-      <!-- ПОИСК -->
-      <form class="search-wrap" action="search" method="get">
+      <!-- ПОИСК (исправлен action) -->
+      <form class="search-wrap" action="search.html" method="get">
         <input type="text" name="q" placeholder="Поиск по каталогу..." />
         <button type="submit">Поиск</button>
       </form>
