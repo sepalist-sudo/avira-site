@@ -4,45 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Каталог товаров и запасных частей — ЧТУП «АвираГруппСтрой» (Брест)</title>
-  
   <link rel="stylesheet" href="css/style.css">
-  
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); }
     .breadcrumbs a:hover { text-decoration: underline; }
-
     .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
     .page-head h1 { font-size: 24px; font-weight: 800; color: var(--dark); }
     .page-head div { font-size: 13px; color: var(--muted); }
-
     .screenshot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 26px; padding-bottom: 36px; }
     .s-col { display: flex; flex-direction: column; gap: 20px; }
-    
     .s-block { display: flex; align-items: flex-start; gap: 13px; }
     .s-ico { width: 36px; height: 36px; flex-shrink: 0; margin-top: 2px; color: var(--primary); }
     .s-ico svg { width: 36px; height: 36px; display: block; }
-    
     .s-text h3 { font-size: 14.5px; font-weight: 700; color: var(--dark); line-height: 1.25; margin-bottom: 4px; }
     .s-text h3 a:hover { color: var(--accent); text-decoration: underline; }
-    
     .s-red { display: block; font-size: 12.5px; color: var(--accent); line-height: 1.35; margin-bottom: 2px; font-weight: 600; }
     .s-red a:hover { text-decoration: underline; }
-    
     .s-sub { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-
     .parts-bar { background: var(--light-blue); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 18px 24px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .parts-bar h2 { font-size: 16.5px; color: var(--dark); margin-bottom: 3px; }
     .parts-bar p { font-size: 13px; color: #475569; }
     .btn-accent { background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; padding: 11px 20px; border-radius: 6px; white-space: nowrap; transition: 0.2s; }
     .btn-accent:hover { background: var(--accent-hover); }
-
     @media (max-width: 1100px) { .screenshot-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
   </style>
 </head>
 <body>
-  
   <div class="top-bar">
     <div class="container top-flex">
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
@@ -77,7 +66,6 @@
   </header>
 
   <div class="container">
-    
     <div class="breadcrumbs">
       <a href="index.html">Главная</a> / <span>Каталог продукции</span>
     </div>
@@ -87,7 +75,6 @@
       <div>Кликните по разделу для просмотра товаров • aviragrupp@mail.ru</div>
     </div>
 
-    <!-- 4-КОЛОНОЧНАЯ СЕТКА С ОБНОВЛЕННЫМИ ССЫЛКАМИ -->
     <div class="screenshot-grid">
       
       <!-- 1 КОЛОНКА -->
@@ -95,15 +82,16 @@
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 11h16l3 3v4l-3 3H14l-2 9H8l2-9H6v-10z" fill="var(--light-blue)"/><path d="M25 14h6v4h-6zM31 16h4"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Электроинструменты">Электроинструмент</a></h3>
+            <!-- Ищет и в tools (Электроинструменты), и в tpro (Электроинструменты) -->
+            <h3><a href="search.html?cat=Электроинструмент">Электроинструмент</a></h3>
             <div class="s-sub">шуруповерты, дрели, перфораторы, углошлифмашины, циркулярные пилы, лобзиковые пилы, торцовочные пилы, фрезеры для деревообработки, полировальные машины, гайковерты</div>
           </div>
         </div>
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4v18M14 4h8M13 22h10l-1 10h-8l-1-10z" fill="var(--light-blue)"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Садовый инструмент">Садовый инструмент</a></h3>
-            <div class="s-sub">лопаты, грабли, опрыскиватели, шланги и муфты, секаторы и кусторезы, садовый инструмент Fiskars, Startul</div>
+            <h3><a href="search.html?cat=Садовая техника">Садовая техника и инструмент</a></h3>
+            <div class="s-sub">лопаты, грабли, опрыскиватели, шланги и муфты, секаторы и кусторезы, садовый инструмент Fiskars, Startul, бензопилы, культиваторы, газонокосилки</div>
           </div>
         </div>
         <div class="s-block">
@@ -141,7 +129,8 @@
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="24" height="12" rx="6" fill="var(--light-blue)"/><circle cx="11" cy="28" r="3"/><circle cx="25" cy="28" r="3"/><path d="M12 14V9h12v5"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Пневматическое">Пневматическое и гидравл. оборудование</a></h3>
+            <!-- Ищет и в tools (Пневматическое), и в tpro (Пневмоинструмент) -->
+            <h3><a href="search.html?cat=Пневмо">Пневматическое и гидравл. оборудование</a></h3>
             <div class="s-sub">компрессоры, пневмошлифмашины, пневмогайковерты, краскопульты, регуляторы, отбойные пневмомолотки, домкраты, шланги</div>
           </div>
         </div>
@@ -162,7 +151,7 @@
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="10" width="22" height="16" rx="2" fill="var(--light-blue)"/><path d="M12 10V6h12v4M12 21h4M20 21h4"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Сварочное оборудование">Сварочное оборудование и материалы</a></h3>
+            <h3><a href="search.html?cat=Сварочное">Сварочное оборудование и материалы</a></h3>
             <div class="s-sub">полуавтоматы, инверторы, TIG, плазморезы, редукторы, газовые горелки и резаки, электроды, проволока сварочная, щитки (маски)</div>
           </div>
         </div>
@@ -187,15 +176,8 @@
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="12" fill="var(--light-blue)"/><circle cx="18" cy="18" r="4" fill="#fff"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Оснастка к электроинструменту">Оснастка к электроинструменту</a></h3>
+            <h3><a href="search.html?cat=Оснастка">Оснастка к электроинструменту</a></h3>
             <div class="s-sub">абразивный инструмент, алмазные круги, отрезные круги, пилки лобзиковые, диски пильные, шлифленты, сверла, биты, для фрезерования, буры</div>
-          </div>
-        </div>
-        <div class="s-block">
-          <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="14" height="10" rx="2" fill="var(--light-blue)"/><path d="M20 17h11a2 2 0 0 1 0 4H20"/></svg></div>
-          <div class="s-text">
-            <h3><a href="search.html?cat=Садовая техника">Садовая техника и принадлежности</a></h3>
-            <div class="s-sub">бензопилы, культиваторы, оборудование для культиваторов, газонокосилки, мотокосы и триммеры, леска косильная, насосы и насосные станции</div>
           </div>
         </div>
         <div class="s-block">
@@ -247,15 +229,15 @@
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="5" fill="var(--light-blue)"/><circle cx="24" cy="22" r="5" fill="var(--light-blue)"/><path d="M16 16l4 4" stroke-dasharray="2 2"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Хранение инструмента">Хранение инструмента</a></h3>
+            <h3><a href="search.html?cat=Хранение">Хранение инструмента</a></h3>
             <div class="s-sub">Ящики, сумки, пояса, тележки для инструмента</div>
           </div>
         </div>
         <div class="s-block">
           <div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="6" fill="var(--light-blue)"/><circle cx="24" cy="24" r="5" fill="var(--light-blue)"/><circle cx="14" cy="14" r="2" fill="#fff"/><circle cx="24" cy="24" r="1.5" fill="#fff"/></svg></div>
           <div class="s-text">
-            <h3><a href="search.html?cat=Заказные позиции">Заказные позиции</a></h3>
-            <div class="s-sub">Заказ специфических позиций и запчастей под заказ</div>
+            <h3><a href="search.html?cat=Запасные части">Запасные части</a></h3>
+            <div class="s-sub">Заказ запчастей по каталогу (якоря, статоры, редукторы, щетки, кнопки, поршневые, карбюраторы)</div>
           </div>
         </div>
       </div>
