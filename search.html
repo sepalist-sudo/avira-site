@@ -81,7 +81,7 @@
         </select>
       </div>
     </div>
-    <div class="status-box" id="statusBox">Подождите, загружаем прайс-лист...</div>
+    <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
     <div class="results-grid" id="resultsGrid"></div>
     <div class="load-more-wrap" id="moreWrap" style="display:none;">
       <button type="button" class="btn-more" onclick="showMore()">Показать еще товары</button>
@@ -134,19 +134,13 @@
       return tmp.textContent || tmp.innerText || '';
     }
 
-    function decodeFile(buffer) {
-      if (!buffer) return '';
-      try {
-        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
-      } catch (e) {
-        return new TextDecoder('windows-1251').decode(buffer);
-      }
-    }
-
     function processCSV(csvText, sourceName) {
       try {
         var rows = parseCSV(csvText);
-        if (rows.length < 2) return;
+        if (rows.length < 2) {
+            console.warn('Файл ' + sourceName + ' пуст или не прочитан.');
+            return;
+        }
 
         var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
@@ -158,8 +152,12 @@
         var idxCat1 = headers.indexOf('parentid_name1') !== -1 ? headers.indexOf('parentid_name1') : headers.indexOf('название основго раздела');
         var idxCat2 = headers.indexOf('parentid_name2') !== -1 ? headers.indexOf('parentid_name2') : headers.indexOf('название раздела');
 
-        if (idxName === -1 || idxArt === -1) return;
+        if (idxName === -1 || idxArt === -1) {
+            console.warn('Файл ' + sourceName + ' имеет неизвестные заголовки колонок.');
+            return;
+        }
 
+        var count = 0;
         for (var i = 1; i < rows.length; i++) {
           var r = rows[i];
           if (!r[idxName]) continue;
@@ -176,7 +174,9 @@
             desc: descText,
             img: idxImg >= 0 ? r[idxImg] : ''
           });
+          count++;
         }
+        console.log('Загружено из ' + sourceName + ': ' + count + ' товаров.');
       } catch(e) {
         console.error('Ошибка при чтении ' + sourceName, e);
       }
@@ -191,14 +191,28 @@
         fetch('./price.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; }),
         fetch('./price_tpro.csv').then(function(res) { return res.ok ? res.arrayBuffer() : null; }).catch(function() { return null; })
       ]).then(function(results) {
-        var toolsText = decodeFile(results[0]);
-        var tproText = decodeFile(results[1]);
+        
+        // ЖЕСТКОЕ ДЕКОДИРОВАНИЕ
+        // tools.by всегда в Windows-1251
+        if (results[0]) {
+            var toolsText = new TextDecoder('windows-1251').decode(results[0]);
+            processCSV(toolsText, 'tools.by (windows-1251)');
+        } else {
+            console.warn("Файл price.csv не загружен (возможно, не найден)");
+        }
 
-        if (toolsText) processCSV(toolsText, 'tools.by');
-        if (tproText) processCSV(tproText, 'tpro.by');
+        // tpro.by всегда в UTF-8
+        if (results[1]) {
+            var tproText = new TextDecoder('utf-8').decode(results[1]);
+            processCSV(tproText, 'tpro.by (utf-8)');
+        } else {
+            console.warn("Файл price_tpro.csv не загружен (возможно, не найден)");
+        }
+
+        console.log("ИТОГО товаров в базе: " + allProducts.length);
 
         if (allProducts.length === 0) {
-          document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: файлы прайсов загружены, но товары не распознаны.</span>';
+          document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: ни один файл не прочитан.</span>';
           return;
         }
 
