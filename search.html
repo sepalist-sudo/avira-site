@@ -92,7 +92,7 @@
     </div>
   </footer>
 
-    <script>
+      <script>
     var allProducts = [];
     var filteredProducts = [];
     var shownCount = 0;
@@ -125,42 +125,57 @@
     }
 
     function processCSV(csvText, sourceName) {
-      var rows = parseCSV(csvText);
-      if (rows.length < 2) return;
+      try {
+        var rows = parseCSV(csvText);
+        if (rows.length < 2) return;
 
-      var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
-      
-      var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
-      var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
-      var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
-      var idxDesc = headers.indexOf('description_short') !== -1 ? headers.indexOf('description_short') : headers.indexOf('детальное описание');
-      var idxImg = headers.indexOf('media_img') !== -1 ? headers.indexOf('media_img') : headers.indexOf('детальная картинка');
-      var idxCat1 = headers.indexOf('parentid_name1') !== -1 ? headers.indexOf('parentid_name1') : headers.indexOf('название основго раздела');
-      var idxCat2 = headers.indexOf('parentid_name2') !== -1 ? headers.indexOf('parentid_name2') : headers.indexOf('название раздела');
-
-      if (idxName === -1 || idxArt === -1) return;
-
-      for (var i = 1; i < rows.length; i++) {
-        var r = rows[i];
-        if (!r[idxName]) continue;
+        var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
-        var descText = idxDesc >= 0 ? r[idxDesc] : '';
-        // Убираем HTML теги из описания (для tpro.by)
-        descText = descText.replace(/<[^>]*>?/gm, '').substring(0, 60) + '...';
+        // Ищем колонки. Для tpro.by и tools.by одни названия, для BifAces - другие.
+        var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
+        if (idxName === -1) idxName = headers.indexOf('наименование'); // для BifAces
+        
+        var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
+        
+        var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
+        
+        var idxDesc = headers.indexOf('description_short') !== -1 ? headers.indexOf('description_short') : headers.indexOf('детальное описание');
+        if (idxDesc === -1) idxDesc = headers.indexOf('описание'); // для BifAces
+        
+        var idxImg = headers.indexOf('media_img') !== -1 ? headers.indexOf('media_img') : headers.indexOf('детальная картинка');
+        if (idxImg === -1) idxImg = headers.indexOf('изображение/1'); // для BifAces
+        
+        var idxCat1 = headers.indexOf('parentid_name1') !== -1 ? headers.indexOf('parentid_name1') : headers.indexOf('название основго раздела');
+        if (idxCat1 === -1) idxCat1 = headers.indexOf('группа товаров'); // для BifAces
+        
+        var idxCat2 = headers.indexOf('parentid_name2') !== -1 ? headers.indexOf('parentid_name2') : headers.indexOf('название раздела');
 
-        allProducts.push({
-          cat1: idxCat1 >= 0 ? r[idxCat1] : '',
-          cat2: idxCat2 >= 0 ? r[idxCat2] : '',
-          name: r[idxName],
-          art: r[idxArt],
-          brand: idxBrand >= 0 ? r[idxBrand] : '',
-          desc: descText,
-          img: idxImg >= 0 ? r[idxImg] : ''
-        });
+        if (idxName === -1 || idxArt === -1) return;
+
+        for (var i = 1; i < rows.length; i++) {
+          var r = rows[i];
+          if (!r[idxName]) continue;
+          
+          // Очистка описания от тегов (для BifAces там могут быть длинные тексты)
+          var descText = idxDesc >= 0 ? r[idxDesc] : '';
+          descText = descText.replace(/<[^>]*>?/gm, ''); 
+          if (descText.length > 60) descText = descText.substring(0, 60) + '...';
+
+          allProducts.push({
+            cat1: idxCat1 >= 0 ? r[idxCat1] : '',
+            cat2: idxCat2 >= 0 ? r[idxCat2] : '',
+            name: r[idxName],
+            art: r[idxArt],
+            brand: idxBrand >= 0 ? r[idxBrand] : '',
+            desc: descText,
+            img: idxImg >= 0 ? r[idxImg] : ''
+          });
+        }
+      } catch(e) {
+        console.error('Ошибка при чтении ' + sourceName, e);
       }
     }
 
-    // НОВАЯ ФУНКЦИЯ ЗАГРУЗКИ (через XMLHttpRequest, чтобы избежать проблем с памятью)
     function loadFile(url, encoding, callback) {
       var xhr = new XMLHttpRequest();
       xhr.open('GET', url, true);
@@ -186,33 +201,35 @@
       var qParam = params.get('q') || '';
       document.getElementById('qInput').value = qParam;
 
-      // Загружаем файлы строго по очереди, чтобы не перегрузить память
-      loadFile('./price.csv', 'windows-1251', function(text) {
-        processCSV(text, 'tools.by');
-        console.log('tools.by загружен');
+      // Загружаем файлы строго по очереди
+      loadFile('./price.csv', 'windows-1251', function(toolsText) {
+        processCSV(toolsText, 'tools.by');
         
-        loadFile('./price_tpro.csv', 'utf-8', function(text2) {
-          processCSV(text2, 'tpro.by');
-          console.log('tpro.by загружен');
+        loadFile('./price_tpro.csv', 'utf-8', function(tproText) {
+          processCSV(tproText, 'tpro.by');
           
-          // Когда оба файла загружены - запускаем поиск
-          if (allProducts.length > 0) {
-            var brands = [];
-            allProducts.forEach(function(p) {
-              if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
-            });
-            brands.sort();
-            var bf = document.getElementById('brandFilter');
-            brands.forEach(function(b) {
-              var opt = document.createElement('option');
-              opt.value = b;
-              opt.textContent = b;
-              bf.appendChild(opt);
-            });
-            runSearch();
-          } else {
-            document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>';
-          }
+          // Третий файл: BifAces (UTF-8)
+          loadFile('./price_bifaces.csv', 'utf-8', function(bifacesText) {
+            processCSV(bifacesText, 'BifAces');
+            
+            if (allProducts.length > 0) {
+              var brands = [];
+              allProducts.forEach(function(p) {
+                if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
+              });
+              brands.sort();
+              var bf = document.getElementById('brandFilter');
+              brands.forEach(function(b) {
+                var opt = document.createElement('option');
+                opt.value = b;
+                opt.textContent = b;
+                bf.appendChild(opt);
+              });
+              runSearch();
+            } else {
+              document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>';
+            }
+          });
         });
       });
     });
@@ -279,5 +296,3 @@
       }
     }
   </script>
-</body>
-</html>
