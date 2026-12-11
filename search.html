@@ -14,22 +14,34 @@
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 30px; }
-    .item-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow .15s, border-color .15s; height: 100%; }
+    
+    /* Сетка результатов */
+    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 30px; align-items: stretch; }
+    
+    /* Карточка товара */
+    .item-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow .15s, border-color .15s; height: 100%; box-sizing: border-box; }
     .item-card:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+    
     .item-img-wrap { height: 170px; display: flex; align-items: center; justify-content: center; background: #fff; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px; }
     .item-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    
     .item-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; }
     .item-brand { background: var(--light-blue); color: var(--primary); font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
     .item-art { color: var(--muted); font-family: monospace; font-size: 11.5px; }
+    
     .item-cat { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    
     .item-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.3; }
     .item-desc { font-size: 12px; color: #475569; margin-bottom: 12px; line-height: 1.35; }
-    .btn-req { display: block; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 6px; transition: 0.2s; }
+    
+    /* Кнопка */
+    .btn-req { display: block; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 6px; transition: 0.2s; margin-top: auto; }
     .btn-req:hover { background: var(--accent-hover); }
+    
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
+    
     @media (max-width: 1080px) { .results-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) { .results-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 500px) { .results-grid { grid-template-columns: 1fr; } }
@@ -92,7 +104,7 @@
     </div>
   </footer>
 
-        <script>
+  <script>
     var allProducts = [];
     var filteredProducts = [];
     var shownCount = 0;
@@ -131,14 +143,12 @@
 
         var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
-        // Умный поиск колонок
         var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
         if (idxName === -1) idxName = headers.indexOf('наименование');
         
         var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
         var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
         
-        // Для описания: ищем description_short (tools), детальное описание (tpro), описание (bifaces)
         var idxDesc = headers.indexOf('description_short');
         if (idxDesc === -1) idxDesc = headers.indexOf('детальное описание');
         if (idxDesc === -1) idxDesc = headers.indexOf('описание');
@@ -157,19 +167,10 @@
           var r = rows[i];
           if (!r[idxName]) continue;
           
-          // ОЧИСТКА ОПИСАНИЯ
           var descText = idxDesc >= 0 ? r[idxDesc] : '';
-          
-          // 1. Убираем HTML-теги
           descText = descText.replace(/<[^>]*>?/gm, '');
-          
-          // 2. Убираем переносы строк и лишние пробелы
           descText = descText.replace(/\s+/g, ' ').trim();
-          
-          // 3. Если описание длинное — обрезаем до 80 символов
-          if (descText.length > 80) {
-            descText = descText.substring(0, 80) + '...';
-          }
+          if (descText.length > 80) descText = descText.substring(0, 80) + '...';
 
           allProducts.push({
             cat1: idxCat1 >= 0 ? r[idxCat1] : '',
@@ -304,3 +305,5 @@
       }
     }
   </script>
+</body>
+</html>
