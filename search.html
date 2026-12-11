@@ -92,7 +92,7 @@
     </div>
   </footer>
 
-      <script>
+        <script>
     var allProducts = [];
     var filteredProducts = [];
     var shownCount = 0;
@@ -131,22 +131,23 @@
 
         var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
-        // Ищем колонки. Для tpro.by и tools.by одни названия, для BifAces - другие.
+        // Умный поиск колонок
         var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
-        if (idxName === -1) idxName = headers.indexOf('наименование'); // для BifAces
+        if (idxName === -1) idxName = headers.indexOf('наименование');
         
         var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
-        
         var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
         
-        var idxDesc = headers.indexOf('description_short') !== -1 ? headers.indexOf('description_short') : headers.indexOf('детальное описание');
-        if (idxDesc === -1) idxDesc = headers.indexOf('описание'); // для BifAces
+        // Для описания: ищем description_short (tools), детальное описание (tpro), описание (bifaces)
+        var idxDesc = headers.indexOf('description_short');
+        if (idxDesc === -1) idxDesc = headers.indexOf('детальное описание');
+        if (idxDesc === -1) idxDesc = headers.indexOf('описание');
         
         var idxImg = headers.indexOf('media_img') !== -1 ? headers.indexOf('media_img') : headers.indexOf('детальная картинка');
-        if (idxImg === -1) idxImg = headers.indexOf('изображение/1'); // для BifAces
+        if (idxImg === -1) idxImg = headers.indexOf('изображение/1');
         
         var idxCat1 = headers.indexOf('parentid_name1') !== -1 ? headers.indexOf('parentid_name1') : headers.indexOf('название основго раздела');
-        if (idxCat1 === -1) idxCat1 = headers.indexOf('группа товаров'); // для BifAces
+        if (idxCat1 === -1) idxCat1 = headers.indexOf('группа товаров');
         
         var idxCat2 = headers.indexOf('parentid_name2') !== -1 ? headers.indexOf('parentid_name2') : headers.indexOf('название раздела');
 
@@ -156,10 +157,19 @@
           var r = rows[i];
           if (!r[idxName]) continue;
           
-          // Очистка описания от тегов (для BifAces там могут быть длинные тексты)
+          // ОЧИСТКА ОПИСАНИЯ
           var descText = idxDesc >= 0 ? r[idxDesc] : '';
-          descText = descText.replace(/<[^>]*>?/gm, ''); 
-          if (descText.length > 60) descText = descText.substring(0, 60) + '...';
+          
+          // 1. Убираем HTML-теги
+          descText = descText.replace(/<[^>]*>?/gm, '');
+          
+          // 2. Убираем переносы строк и лишние пробелы
+          descText = descText.replace(/\s+/g, ' ').trim();
+          
+          // 3. Если описание длинное — обрезаем до 80 символов
+          if (descText.length > 80) {
+            descText = descText.substring(0, 80) + '...';
+          }
 
           allProducts.push({
             cat1: idxCat1 >= 0 ? r[idxCat1] : '',
@@ -201,14 +211,12 @@
       var qParam = params.get('q') || '';
       document.getElementById('qInput').value = qParam;
 
-      // Загружаем файлы строго по очереди
       loadFile('./price.csv', 'windows-1251', function(toolsText) {
         processCSV(toolsText, 'tools.by');
         
         loadFile('./price_tpro.csv', 'utf-8', function(tproText) {
           processCSV(tproText, 'tpro.by');
           
-          // Третий файл: BifAces (UTF-8)
           loadFile('./price_bifaces.csv', 'utf-8', function(bifacesText) {
             processCSV(bifacesText, 'BifAces');
             
