@@ -13,16 +13,16 @@
     .search-panel h1 { font-size: 22px; font-weight: 800; color: var(--dark); }
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
+    
+    /* Блок подкатегорий */
+    .subcat-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .subcat-btn { background: var(--light-blue); color: var(--primary); border: 1px solid var(--line); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; text-decoration: none; }
+    .subcat-btn:hover, .subcat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
-    /* МЕНЯЕМ GRID НА FLEXBOX */
-    .results-grid { 
-      display: flex; 
-      flex-wrap: wrap; 
-      gap: 16px; 
-      padding-bottom: 30px; 
-      align-items: stretch; /* Карточки растягиваются на всю высоту ряда */
-    }
+    /* Flexbox для ровных карточек */
+    .results-grid { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 30px; align-items: stretch; }
     
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
@@ -66,8 +66,9 @@
 
   <div class="container">
     <div class="breadcrumbs">
-      <a href="index.html">Главная</a> / <span>Поиск по прайс-листу</span>
+      <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="breadcrumbCat">Поиск</span>
     </div>
+    
     <div class="search-panel">
       <h1 id="resHeading">Загрузка базы товаров...</h1>
       <div class="filter-controls">
@@ -76,6 +77,10 @@
         </select>
       </div>
     </div>
+
+    <!-- Панель подкатегорий -->
+    <div class="subcat-list" id="subcatList"></div>
+
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
     <div class="results-grid" id="resultsGrid"></div>
     <div class="load-more-wrap" id="moreWrap" style="display:none;">
@@ -129,11 +134,15 @@
 
         var headers = rows[0].map(function(h) { return h.trim().toLowerCase(); });
         
+        // Поиск колонок
         var idxName = headers.indexOf('name') !== -1 ? headers.indexOf('name') : headers.indexOf('наименование элемента');
         if (idxName === -1) idxName = headers.indexOf('наименование');
         
         var idxArt = headers.indexOf('vendor_code') !== -1 ? headers.indexOf('vendor_code') : headers.indexOf('артикул');
         var idxBrand = headers.indexOf('brand') !== -1 ? headers.indexOf('brand') : headers.indexOf('бренд');
+        
+        // Поиск цены
+        var idxPrice = headers.indexOf('price') !== -1 ? headers.indexOf('price') : headers.indexOf('цена рц');
         
         var idxDesc = headers.indexOf('description_short');
         if (idxDesc === -1) idxDesc = headers.indexOf('детальное описание');
@@ -164,6 +173,7 @@
             name: r[idxName],
             art: r[idxArt],
             brand: idxBrand >= 0 ? r[idxBrand] : '',
+            price: idxPrice >= 0 ? r[idxPrice] : '',
             desc: descText,
             img: idxImg >= 0 ? r[idxImg] : ''
           });
@@ -173,15 +183,22 @@
       }
     }
 
-    function loadFile(url, encoding, callback) {
+    // УМНОЕ ЧТЕНИЕ КОДИРОВКИ
+    function loadFile(url, callback) {
       var xhr = new XMLHttpRequest();
       xhr.open('GET', url, true);
       xhr.responseType = 'arraybuffer';
       xhr.onload = function() {
         if (xhr.status === 200 || xhr.status === 0) {
           try {
-            var decoder = new TextDecoder(encoding);
-            var text = decoder.decode(xhr.response);
+            var text = '';
+            try {
+              // Пробуем прочитать как UTF-8
+              text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response);
+            } catch (e) {
+              // Если не вышло — читаем как Windows-1251
+              text = new TextDecoder('windows-1251').decode(xhr.response);
+            }
             callback(text);
           } catch (e) {
             console.error('Ошибка декодирования ' + url, e);
@@ -196,15 +213,20 @@
     window.addEventListener('DOMContentLoaded', function() {
       var params = new URLSearchParams(window.location.search);
       var qParam = params.get('q') || '';
+      var catParam = params.get('cat') || '';
+      
       document.getElementById('qInput').value = qParam;
+      if (catParam) {
+        document.getElementById('breadcrumbCat').textContent = catParam;
+      }
 
-      loadFile('./price.csv', 'windows-1251', function(toolsText) {
+      loadFile('./price.csv', function(toolsText) {
         processCSV(toolsText, 'tools.by');
         
-        loadFile('./price_tpro.csv', 'utf-8', function(tproText) {
+        loadFile('./price_tpro.csv', function(tproText) {
           processCSV(tproText, 'tpro.by');
           
-          loadFile('./price_bifaces.csv', 'utf-8', function(bifacesText) {
+          loadFile('./price_bifaces.csv', function(bifacesText) {
             processCSV(bifacesText, 'BifAces');
             
             if (allProducts.length > 0) {
@@ -233,20 +255,52 @@
       var q = document.getElementById('qInput').value.toLowerCase().trim();
       var brand = document.getElementById('brandFilter').value;
       var cat = new URLSearchParams(window.location.search).get('cat') || ''; 
+      var subcat = new URLSearchParams(window.location.search).get('subcat') || '';
 
+      // Фильтрация товаров
       filteredProducts = allProducts.filter(function(p) {
         var matchCat = !cat || 
                        p.cat1.toLowerCase().indexOf(cat.toLowerCase()) !== -1 || 
                        p.cat2.toLowerCase().indexOf(cat.toLowerCase()) !== -1;
+        var matchSubcat = !subcat || p.cat2.toLowerCase() === subcat.toLowerCase();
         var matchQ = !q || 
                      p.name.toLowerCase().indexOf(q) !== -1 || 
                      p.art.toLowerCase().indexOf(q) !== -1 ||
                      p.brand.toLowerCase().indexOf(q) !== -1;
         var matchB = !brand || p.brand === brand;
         
-        return matchCat && matchQ && matchB;
+        return matchCat && matchSubcat && matchQ && matchB;
       });
 
+      // Сбор подкатегорий
+      var subcatList = document.getElementById('subcatList');
+      subcatList.innerHTML = '';
+      
+      if (cat) {
+        var uniqueSubcats = [];
+        filteredProducts.forEach(function(p) {
+          if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) {
+            uniqueSubcats.push(p.cat2);
+          }
+        });
+        uniqueSubcats.sort();
+
+        var allBtn = document.createElement('a');
+        allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
+        allBtn.className = 'subcat-btn' + (!subcat ? ' active' : '');
+        allBtn.textContent = 'Все';
+        subcatList.appendChild(allBtn);
+
+        uniqueSubcats.forEach(function(sc) {
+          var btn = document.createElement('a');
+          btn.href = 'search.html?cat=' + encodeURIComponent(cat) + '&subcat=' + encodeURIComponent(sc);
+          btn.className = 'subcat-btn' + (subcat === sc ? ' active' : '');
+          btn.textContent = sc;
+          subcatList.appendChild(btn);
+        });
+      }
+
+      // Заголовок
       if (cat) {
         document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
       } else {
@@ -267,7 +321,7 @@
         var card = document.createElement('div');
         card.className = 'item-card';
         
-        // ЖЕСТКИЕ ИНЛАЙН-СТИЛИ ДЛЯ КАРТОЧКИ (чтобы кэш не мешал)
+        // Инлайн-стили для ровных карточек
         card.style.width = 'calc(25% - 12px)';
         card.style.minWidth = '240px';
         card.style.boxSizing = 'border-box';
@@ -278,14 +332,15 @@
         card.style.borderRadius = '8px';
         card.style.padding = '14px';
         
-        // Если картинки нет, выводим заглушку
         var imgHtml = p.img ? '<img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         
-        var mailBody = encodeURIComponent('Здравствуйте! Интересует товар:\n\nАртикул: ' + p.art + '\nНаименование: ' + p.name + '\nБренд: ' + p.brand + '\n\nПрошу выставить счет.');
+        var mailBody = encodeURIComponent('Здравствуйте! Интересует товар:\n\nАртикул: ' + p.art + '\nНаименование: ' + p.name + '\nБренд: ' + p.brand + '\nЦена: ' + (p.price || 'по запросу') + '\n\nПрошу выставить счет.');
         var mailLink = 'mailto:aviragrupp@mail.ru?subject=Запрос%20цены:%20' + encodeURIComponent(p.name) + '&body=' + mailBody;
 
-        // Блок с картинкой всегда 170px, даже если фото нет
         var imgWrapStyle = "height: 170px; min-height: 170px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-bottom: 1px solid #f1f5f9; border-radius: 4px; margin-bottom: 10px; padding: 5px;";
+
+        // Формируем блок с ценой
+        var priceHtml = p.price ? '<div style="font-size: 18px; font-weight: 900; color: #2e7d32; margin: 10px 0 15px 0;">' + p.price + ' руб.</div>' : '';
 
         card.innerHTML = 
           '<div style="flex-grow: 1; display: flex; flex-direction: column;">' +
@@ -295,8 +350,8 @@
               '<span style="color: #6a7a8a; font-family: monospace; font-size: 11.5px;">' + (p.art || '') + '</span>' +
             '</div>' +
             '<div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;">' + p.cat1 + ' / ' + p.cat2 + '</div>' +
-            '<div style="font-size: 14px; font-weight: 700; color: #1e2235; margin-bottom: 6px; line-height: 1.3;">' + p.name + '</div>' +
-            '<div style="font-size: 12px; color: #475569; margin-bottom: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">' + (p.desc || '') + '</div>' +
+            '<div style="font-size: 14px; font-weight: 700; color: #1e2235; margin-bottom: 6px; line-height: 1.3; flex-grow: 1;">' + p.name + '</div>' +
+            priceHtml +
           '</div>' +
           '<a href="' + mailLink + '" style="display: block; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 6px; text-decoration: none; margin-top: auto;">Запросить цену</a>';
         
