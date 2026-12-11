@@ -16,15 +16,32 @@
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
     /* Сетка результатов */
-    .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-bottom: 30px; align-items: stretch; }
+    .results-grid { 
+      display: grid; 
+      grid-template-columns: repeat(4, 1fr); 
+      gap: 16px; 
+      padding-bottom: 30px; 
+      align-items: stretch; 
+    }
     
     /* Карточка товара */
-    .item-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; transition: box-shadow .15s, border-color .15s; height: 100%; box-sizing: border-box; }
+    .item-card { 
+      background: var(--white); 
+      border: 1px solid var(--line); 
+      border-radius: 8px; 
+      padding: 14px; 
+      display: flex; 
+      flex-direction: column; 
+      transition: box-shadow .15s, border-color .15s; 
+      height: 100%;
+      box-sizing: border-box;
+    }
     .item-card:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
     
-        .item-img-wrap { 
+    /* Блок картинки — фиксированная высота, чтобы не схлопывался */
+    .item-img-wrap { 
       height: 170px; 
-      min-height: 170px; /* ВОТ ЭТА СТРОКА */
+      min-height: 170px; 
       display: flex; 
       align-items: center; 
       justify-content: center; 
@@ -35,6 +52,7 @@
     }
     .item-img { max-width: 100%; max-height: 100%; object-fit: contain; }
     
+    /* Мета-информация (бренд и артикул) */
     .item-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; }
     .item-brand { background: var(--light-blue); color: var(--primary); font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
     .item-art { color: var(--muted); font-family: monospace; font-size: 11.5px; }
@@ -42,20 +60,33 @@
     .item-cat { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
     
     .item-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.3; }
-        .item-desc { 
+    
+    /* Описание — обрезаем до 3 строк, чтобы не ломало высоту */
+    .item-desc { 
       font-size: 12px; 
       color: #475569; 
       margin-bottom: 12px; 
       line-height: 1.35; 
-      /* Обрезаем текст до 3 строк */
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
     
-    /* Кнопка */
-    .btn-req { display: block; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 6px; transition: 0.2s; margin-top: auto; }
+    /* Кнопка — прижимаем к низу карточки */
+    .btn-req { 
+      display: block; 
+      text-align: center; 
+      background: var(--accent); 
+      color: #fff; 
+      font-weight: 800; 
+      font-size: 13px; 
+      padding: 9px 12px; 
+      border-radius: 6px; 
+      transition: 0.2s; 
+      margin-top: auto; /* Прижимает кнопку к низу */
+      text-decoration: none;
+    }
     .btn-req:hover { background: var(--accent-hover); }
     
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
@@ -299,7 +330,10 @@
       toShow.forEach(function(p) {
         var card = document.createElement('div');
         card.className = 'item-card';
+        
+        // Если картинки нет, выводим заглушку с фиксированной высотой
         var imgHtml = p.img ? '<img src="' + p.img + '" class="item-img" alt="' + p.name + '" loading="lazy" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
+        
         var mailBody = encodeURIComponent('Здравствуйте! Интересует товар:\n\nАртикул: ' + p.art + '\nНаименование: ' + p.name + '\nБренд: ' + p.brand + '\n\nПрошу выставить счет.');
         var mailLink = 'mailto:aviragrupp@mail.ru?subject=Запрос%20цены:%20' + encodeURIComponent(p.name) + '&body=' + mailBody;
 
