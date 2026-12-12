@@ -22,16 +22,22 @@
 
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
+    /* Контейнер для списка */
     .results-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 30px; }
     
+    /* Стили для строки списка */
+    .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 15px; transition: 0.2s; }
+    .list-item:hover { border-color: var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; padding: 5px; }
+    .list-info { flex-grow: 1; display: flex; flex-direction: column; }
+    .list-actions { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
 
-    /* Стили для всплывающего уведомления */
-    .toast-notification {
-      position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none;
-    }
+    /* Уведомление */
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
@@ -39,10 +45,10 @@
     @media (max-width: 1100px) { .subcat-list { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) { 
       .subcat-list { grid-template-columns: repeat(2, 1fr); }
-      /* На телефоне список превращается в карточки */
       .list-item { flex-direction: column; align-items: flex-start; }
-      .list-img { width: 100%; height: 200px; margin-right: 0; margin-bottom: 15px; }
+      .list-img { width: 100%; height: 200px; margin-bottom: 15px; }
       .list-actions { width: 100%; text-align: left; align-items: flex-start; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
+      .list-actions button { width: 100%; }
     }
     @media (max-width: 500px) { .subcat-list { grid-template-columns: 1fr; max-height: 200px; } }
   </style>
@@ -99,7 +105,6 @@
 
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
     
-    <!-- КОНТЕЙНЕР ДЛЯ СПИСКА -->
     <div class="results-list" id="resultsList"></div>
     
     <div class="load-more-wrap" id="moreWrap" style="display:none;">
@@ -127,6 +132,7 @@
 
     function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
     function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
+    
     function showToast(productName) {
         var toast = document.getElementById('toast'); var toastText = document.getElementById('toastText');
         var displayName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
@@ -188,9 +194,15 @@
       var xhr = new XMLHttpRequest(); xhr.open('GET', url, true); xhr.responseType = 'arraybuffer';
       xhr.onload = function() {
         if (xhr.status === 200 || xhr.status === 0) {
-          try { var text = ''; try { text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response); } catch (e) { text = new TextDecoder('windows-1251').decode(xhr.response); } callback(text); } catch (e) { console.error('Ошибка декодирования ' + url, e); }
-        } else { console.warn('Файл ' + url + ' не найден (404)'); }
-      }; xhr.send();
+          try { var text = ''; try { text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response); } catch (e) { text = new TextDecoder('windows-1251').decode(xhr.response); } callback(text); } 
+          catch (e) { console.error('Ошибка декодирования ' + url, e); callback(''); }
+        } else { 
+            console.warn('Файл ' + url + ' не найден (404), пропускаем.'); 
+            callback(''); // ВАЖНО: Если файла нет, передаем пустую строку, чтобы цепочка не сломалась
+        }
+      }; 
+      xhr.onerror = function() { callback(''); };
+      xhr.send();
     }
 
     window.addEventListener('DOMContentLoaded', function() {
@@ -201,14 +213,21 @@
 
       loadFile('./price.csv', function(toolsText) {
         allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools.by'));
+        
         loadFile('./price_bifaces.csv', function(bifacesText) {
           allProducts = allProducts.concat(processCSVToArray(bifacesText, 'BifAces'));
+          
           loadFile('./price_tpro.csv', function(tproPriceText) {
             var tproPricesData = processCSVToArray(tproPriceText, 'tpro.by prices'); var tproPricesMap = {};
             tproPricesData.forEach(function(item) { if (item.art) tproPricesMap[item.art] = item.price; });
+            
             loadFile('./price_tpro_img.csv', function(tproImgText) {
               var tproImagesData = processCSVToArray(tproImgText, 'tpro.by images');
-              tproImagesData.forEach(function(item) { if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } allProducts.push(item); });
+              tproImagesData.forEach(function(item) { 
+                  if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } 
+                  allProducts.push(item); 
+              });
+              
               if (allProducts.length > 0) {
                 var brands = [];
                 allProducts.forEach(function(p) { if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand); });
@@ -216,7 +235,9 @@
                 var bf = document.getElementById('brandFilter');
                 brands.forEach(function(b) { var opt = document.createElement('option'); opt.value = b; opt.textContent = b; bf.appendChild(opt); });
                 runSearch();
-              } else { document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>'; }
+              } else { 
+                  document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>'; 
+              }
             });
           });
         });
@@ -276,35 +297,15 @@
         var card = document.createElement('div');
         card.className = 'list-item';
         
-        // Стили для строки списка
-        card.style.display = 'flex';
-        card.style.alignItems = 'center';
-        card.style.gap = '20px';
-        card.style.background = '#fff';
-        card.style.border = '1px solid #d1d6e8';
-        card.style.borderRadius = '8px';
-        card.style.padding = '15px';
-        
-        // 1. Картинка
         var imgHtml = p.img ? '<img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-        
-        // 2. Блок с информацией
         var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
         var descHtml = p.desc ? '<div style="font-size: 12px; color: #64748b; margin-top: 5px;">' + p.desc + '</div>' : '';
-
-        // 3. Блок с ценой и кнопкой
         var priceHtml = p.price ? '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' : '<div style="font-size: 14px; font-weight: 600; color: #94a3b8;">Цена по запросу</div>';
-        
         var productData = encodeURIComponent(JSON.stringify({ art: p.art, name: p.name, price: p.price, img: p.img, brand: p.brand }));
 
         card.innerHTML = 
-          // Левая колонка: Картинка
-          '<div class="list-img" style="width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; padding: 5px;">' + 
-            imgHtml + 
-          '</div>' +
-          
-          // Центральная колонка: Информация
-          '<div style="flex-grow: 1; display: flex; flex-direction: column;">' +
+          '<div class="list-img">' + imgHtml + '</div>' +
+          '<div class="list-info">' +
             '<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">' +
               '<span style="background: #eaecf5; color: #3b4a7a; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
               '<span style="color: #94a3b8; font-size: 12px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + (p.art || '') + '</span></span>' +
@@ -313,11 +314,9 @@
             '<div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">' + catDisplay + '</div>' +
             descHtml +
           '</div>' +
-
-          // Правая колонка: Цена и кнопка
-          '<div class="list-actions" style="width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center;">' +
+          '<div class="list-actions">' +
             priceHtml +
-            '<button onclick="addToCart(\'' + productData + '\')" style="margin-top: 10px; width: 100%; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<button onclick="addToCart(\'' + productData + '\')" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
           '</div>';
         
         list.appendChild(card);
