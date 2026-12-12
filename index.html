@@ -5,78 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ЧТУП «АвираГруппСтрой» — Оптовые поставки инструмента, запчастей и стройматериалов в Бресте</title>
   <link rel="stylesheet" href="css/style.css">
-  
   <style>
-    /* Стили для нового баннера с картинкой */
-    .image-banner {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      min-height: 250px;
-      display: flex;
-      align-items: flex-end; /* Текст прижат к низу */
-      padding: 30px;
-      margin-top: 10px;
-      
-      /* ЗАМЕНИТЕ ПУТЬ К КАРТИНКЕ, ЕСЛИ НУЖНО */
-      background-image: url('img/bull.jpg'); 
-      background-size: cover;
-      background-position: center;
-    }
-
-    /* Затемнение поверх картинки, чтобы текст читался */
-    .image-banner::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%);
-      z-index: 1;
-    }
-
-    .image-banner-content {
-      position: relative;
-      z-index: 2;
-      color: #fff;
-      max-width: 600px;
-    }
-
-    .image-banner h2 {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-
-    .image-banner p {
-      font-size: 14px;
-      color: #cbd5e1;
-      margin-bottom: 15px;
-    }
-
-    .image-banner .btn-image {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13.5px;
-      padding: 10px 20px;
-      border-radius: 6px;
-      transition: 0.2s;
-    }
-
-    .image-banner .btn-image:hover {
-      background: var(--accent-hover);
-    }
-
-    @media (max-width: 600px) {
-      .image-banner { padding: 20px; min-height: 200px; }
-      .image-banner h2 { font-size: 20px; }
-    }
+    .image-banner { position: relative; border-radius: 8px; overflow: hidden; min-height: 280px; display: flex; align-items: flex-end; padding: 30px; margin-top: 10px; background-image: url('img/bull.jpg'); background-size: cover; background-position: center; }
+    .image-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); z-index: 1; }
+    .banner-logo { position: absolute; top: 20px; left: 20px; z-index: 3; display: flex; gap: 2px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+    .banner-logo .logo-badge-blue, .banner-logo .logo-badge-purple { font-size: 16px; padding: 5px 10px; }
+    .image-banner-content { position: relative; z-index: 2; color: #fff; max-width: 600px; }
+    .image-banner h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .image-banner p { font-size: 14px; color: #cbd5e1; margin-bottom: 15px; }
+    .image-banner .btn-image { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; padding: 10px 20px; border-radius: 6px; transition: 0.2s; }
+    .image-banner .btn-image:hover { background: var(--accent-hover); }
+    @media (max-width: 600px) { .image-banner { padding: 20px; min-height: 220px; } .image-banner h2 { font-size: 20px; } .banner-logo { top: 10px; left: 10px; } }
   </style>
 </head>
 <body>
-  
-  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
   <div class="top-bar">
     <div class="container top-flex">
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
@@ -84,7 +26,6 @@
     </div>
   </div>
 
-  <!-- ШАПКА -->
   <header class="header-main">
     <div class="container header-row">
       <a href="index.html" class="logo">
@@ -102,17 +43,17 @@
         <button type="submit">Поиск</button>
       </form>
       <div class="header-info">
-        <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
-        <span class="hours">Офис: +375 (162) 25-72-68</span>
+        <div>
+          <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
+          <span class="hours">Офис: +375 (162) 25-72-68</span>
+        </div>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
       </div>
     </div>
   </header>
 
-  <!-- ОСНОВНОЙ КОНТЕНТ -->
   <div class="container">
     <div class="main-grid">
-      
-      <!-- ЛЕВОЕ МЕНЮ (Сайдбар) -->
       <aside class="sidebar">
         <div class="sidebar-head">Разделы каталога</div>
         <ul class="cat-list">
@@ -142,9 +83,7 @@
         </ul>
       </aside>
 
-      <!-- ПРАВАЯ ЧАСТЬ (Контент) -->
       <div class="content-col">
-        
         <section class="hero-box">
           <span class="hero-badge">Комплектация строительных объектов в Бресте • Работаем с 2014 года</span>
           <h1>Оптовые поставки электроинструмента, запчастей, крепежа и стройматериалов</h1>
@@ -177,7 +116,6 @@
               </div>
               <span class="dir-more">Перейти в раздел →</span>
             </a>
-
             <a href="search.html?cat=Запасные части" class="dir-card">
               <div>
                 <span class="dir-sub">Сервис и комплектующие</span>
@@ -186,7 +124,6 @@
               </div>
               <span class="dir-more">Перейти в раздел →</span>
             </a>
-
             <a href="search.html?cat=Строительные и отделочные материалы" class="dir-card">
               <div>
                 <span class="dir-sub">Отделка, метизы и техника</span>
@@ -198,26 +135,34 @@
           </div>
         </section>
 
-        <!-- НОВЫЙ БЛОК С КАРТИНКОЙ -->
         <section class="image-banner">
+          <a href="index.html" class="banner-logo">
+            <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
+          </a>
           <div class="image-banner-content">
             <h2>Электроинструмент ведущих брендов</h2>
             <p>В наличии и под заказ: аккумуляторные и сетевые инструменты, оснастка и запчасти от проверенных производителей.</p>
             <a href="catalog.html" class="btn-image">Смотреть каталог инструмента</a>
           </div>
         </section>
-
       </div>
     </div>
   </div>
 
-  <!-- ПОДВАЛ -->
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
       <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
     </div>
   </footer>
-
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      var cart = localStorage.getItem('avira_cart');
+      var count = 0;
+      if (cart) { var items = JSON.parse(cart); items.forEach(function(item) { count += item.qty; }); }
+      var badge = document.getElementById('cartCount');
+      if (badge) badge.textContent = count;
+    });
+  </script>
 </body>
 </html>
