@@ -101,7 +101,8 @@
       </div>
     </div>
 
-    <div class="subcat-list" id="subcatList"></div>
+    <!-- Блок подкатегорий (теперь скрывается, если пуст) -->
+    <div class="subcat-list" id="subcatList" style="display: none;"></div>
 
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
     
@@ -196,10 +197,7 @@
         if (xhr.status === 200 || xhr.status === 0) {
           try { var text = ''; try { text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response); } catch (e) { text = new TextDecoder('windows-1251').decode(xhr.response); } callback(text); } 
           catch (e) { console.error('Ошибка декодирования ' + url, e); callback(''); }
-        } else { 
-            console.warn('Файл ' + url + ' не найден (404), пропускаем.'); 
-            callback(''); // ВАЖНО: Если файла нет, передаем пустую строку, чтобы цепочка не сломалась
-        }
+        } else { console.warn('Файл ' + url + ' не найден (404), пропускаем.'); callback(''); }
       }; 
       xhr.onerror = function() { callback(''); };
       xhr.send();
@@ -213,21 +211,14 @@
 
       loadFile('./price.csv', function(toolsText) {
         allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools.by'));
-        
         loadFile('./price_bifaces.csv', function(bifacesText) {
           allProducts = allProducts.concat(processCSVToArray(bifacesText, 'BifAces'));
-          
           loadFile('./price_tpro.csv', function(tproPriceText) {
             var tproPricesData = processCSVToArray(tproPriceText, 'tpro.by prices'); var tproPricesMap = {};
             tproPricesData.forEach(function(item) { if (item.art) tproPricesMap[item.art] = item.price; });
-            
             loadFile('./price_tpro_img.csv', function(tproImgText) {
               var tproImagesData = processCSVToArray(tproImgText, 'tpro.by images');
-              tproImagesData.forEach(function(item) { 
-                  if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } 
-                  allProducts.push(item); 
-              });
-              
+              tproImagesData.forEach(function(item) { if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } allProducts.push(item); });
               if (allProducts.length > 0) {
                 var brands = [];
                 allProducts.forEach(function(p) { if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand); });
@@ -235,9 +226,7 @@
                 var bf = document.getElementById('brandFilter');
                 brands.forEach(function(b) { var opt = document.createElement('option'); opt.value = b; opt.textContent = b; bf.appendChild(opt); });
                 runSearch();
-              } else { 
-                  document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>'; 
-              }
+              } else { document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>'; }
             });
           });
         });
@@ -261,24 +250,33 @@
       var subcatList = document.getElementById('subcatList');
       subcatList.innerHTML = '';
       
+      // ЛОГИКА СКРЫТИЯ ПУСТОГО БЛОКА
       if (cat) {
         var uniqueSubcats = [];
         filteredProducts.forEach(function(p) { if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) { uniqueSubcats.push(p.cat2); } });
         uniqueSubcats.sort();
 
-        var allBtn = document.createElement('a');
-        allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
-        allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
-        allBtn.textContent = 'Показать все подкатегории';
-        subcatList.appendChild(allBtn);
+        if (uniqueSubcats.length > 0) {
+            subcatList.style.display = 'grid'; // Показываем, если есть подкатегории
+            
+            var allBtn = document.createElement('a');
+            allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
+            allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
+            allBtn.textContent = 'Показать все подкатегории';
+            subcatList.appendChild(allBtn);
 
-        uniqueSubcats.forEach(function(sc) {
-          var btn = document.createElement('a');
-          btn.href = 'search.html?cat=' + encodeURIComponent(cat) + '&subcat=' + encodeURIComponent(sc);
-          btn.className = 'subcat-btn' + (subcat === sc ? ' active' : '');
-          btn.textContent = sc;
-          subcatList.appendChild(btn);
-        });
+            uniqueSubcats.forEach(function(sc) {
+              var btn = document.createElement('a');
+              btn.href = 'search.html?cat=' + encodeURIComponent(cat) + '&subcat=' + encodeURIComponent(sc);
+              btn.className = 'subcat-btn' + (subcat === sc ? ' active' : '');
+              btn.textContent = sc;
+              subcatList.appendChild(btn);
+            });
+        } else {
+            subcatList.style.display = 'none'; // Скрываем, если подкатегорий нет
+        }
+      } else {
+        subcatList.style.display = 'none'; // Скрываем, если поиск по слову (нет параметра cat)
       }
 
       if (cat) { document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')'; } else { document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length; }
