@@ -114,9 +114,7 @@
     <div class="cart-layout">
       
       <!-- ЛЕВАЯ ЧАСТЬ: СПИСОК ТОВАРОВ -->
-      <div id="cartContainer">
-        <!-- Сюда JS будет вставлять товары -->
-      </div>
+      <div id="cartContainer"></div>
 
       <!-- ПРАВАЯ ЧАСТЬ: ФОРМА -->
       <div class="checkout-box" id="checkoutBox">
@@ -130,11 +128,12 @@
           <!-- Скрытые поля для настройки FormSubmit -->
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table"> <!-- Красивая таблица в письме -->
-          <!-- ВАЖНО: _next ведет обратно на эту же страницу, но с параметром success=1 -->
+          <input type="hidden" name="_template" value="table"> 
+          
+          <!-- СЮДА ВОЗВРАЩАЕТ ПОСЛЕ ОТПРАВКИ (на эту же страницу с success=1) -->
           <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
           
-          <!-- Сюда JS положит список товаров в виде текста -->
+          <!-- Сюда JS положит список товаров -->
           <input type="hidden" name="Состав заказа" id="orderDetailsInput" value="">
 
           <div class="form-group">
