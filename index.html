@@ -27,11 +27,14 @@
     .image-banner { position: relative; border-radius: 8px; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; padding: 30px; background-size: cover; background-position: center; margin-bottom: 16px; }
     .image-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); }
     
-    /* Первый баннер (с болгаркой) */
+    /* Баннер 1 (Болгарка) */
     .banner-1 { background-image: url('img/bull.jpg'); }
 
-    /* Второй баннер (Садовая техника) - использует вашу новую картинку */
+    /* Баннер 2 (Садовая техника) */
     .banner-2 { background-image: url('img/garden.jpg'); }
+
+    /* Баннер 3 (Сварочное оборудование) - ИСПОЛЬЗУЕТ ВАШУ НОВУЮ КАРТИНКУ */
+    .banner-3 { background-image: url('img/welding.jpg'); }
 
     .banner-logo { position: absolute; top: 20px; left: 20px; z-index: 3; display: flex; gap: 2px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
     .banner-logo .logo-badge-blue, .banner-logo .logo-badge-purple { font-size: 16px; padding: 5px 10px; }
@@ -166,6 +169,18 @@
             <h2>Садовая техника и инструмент</h2>
             <p>Бензопилы, мотокосы, культиваторы, газонокосилки и садовый инвентарь от надежных производителей.</p>
             <a href="search.html?cat=Садовая техника" class="btn-image">Смотреть садовую технику</a>
+          </div>
+        </section>
+
+        <!-- БАННЕР 3 (Сварочное оборудование) -->
+        <section class="image-banner banner-3">
+          <a href="index.html" class="banner-logo" style="pointer-events: none;">
+            <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
+          </a>
+          <div class="image-banner-content">
+            <h2>Сварочное оборудование и материалы</h2>
+            <p>Инверторы, полуавтоматы, электроды, маски и всё для надежного сварного соединения.</p>
+            <a href="search.html?cat=Сварочное" class="btn-image">Смотреть сварочное оборудование</a>
           </div>
         </section>
 
