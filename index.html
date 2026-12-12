@@ -125,38 +125,6 @@
           </div>
         </section>
 
-        <section>
-          <div class="sec-head">
-            <h2>Популярные направления поставок</h2>
-          </div>
-          <div class="dir-grid">
-            <a href="search.html?cat=Электроинструмент" class="dir-card">
-              <div>
-                <span class="dir-sub">Инструмент и оснастка</span>
-                <h3>Электроинструмент и расходники</h3>
-                <p>Перфораторы, УШМ, шуруповерты, сварка, буры SDS, сверла, отрезные и алмазные диски Makita, Wortex, Bull, Startul.</p>
-              </div>
-              <span class="dir-more">Перейти в раздел →</span>
-            </a>
-            <a href="search.html?cat=Запасные части" class="dir-card">
-              <div>
-                <span class="dir-sub">Сервис и комплектующие</span>
-                <h3>Запчасти для электро- и бензоинструмента</h3>
-                <p>Подбор и поставка запчастей по схемам изделий: якоря, статоры, редукторы, щетки, кнопки, поршневые группы и карбюраторы.</p>
-              </div>
-              <span class="dir-more">Перейти в раздел →</span>
-            </a>
-            <a href="search.html?cat=Строительные и отделочные материалы" class="dir-card">
-              <div>
-                <span class="dir-sub">Отделка, метизы и техника</span>
-                <h3>Крепеж, пены и стройтехника</h3>
-                <p>Метизы и анкеры Starfix, пены Admiral, малярный инструмент Hardy, виброплиты, тепловые пушки, рохли и бетономешалки.</p>
-              </div>
-              <span class="dir-more">Перейти в раздел →</span>
-            </a>
-          </div>
-        </section>
-
         <section class="image-banner">
           <a href="index.html" class="banner-logo">
             <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
@@ -186,7 +154,6 @@
   <script>
     var allProducts = [];
     
-    // Логика корзины
     function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
     function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
     function showToast(productName) {
@@ -204,7 +171,6 @@
         localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
     }
 
-    // Логика чтения CSV
     function parseCSV(text) {
       var firstLine = text.split('\n')[0];
       var semicolons = (firstLine.match(/;/g) || []).length; var commas = (firstLine.match(/,/g) || []).length; var tabs = (firstLine.match(/\t/g) || []).length;
@@ -266,7 +232,6 @@
       }; xhr.onerror = function() { callback(''); }; xhr.send();
     }
 
-    // Загрузка данных и вывод случайных товаров
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
 
@@ -292,7 +257,6 @@
     function renderRandomProducts() {
       var container = document.getElementById('randomProducts');
       
-      // РАЗРЕШЕННЫЕ КАТЕГОРИИ (ищем совпадения по тексту)
       var allowedCategories = [
           "Электроинструмент",
           "Садовый инструмент",
@@ -305,13 +269,10 @@
           "Строительные и отделочные материалы"
       ];
 
-      // Фильтруем товары: картинка + цена + подходящая категория
       var goodProducts = allProducts.filter(function(p) { 
-          // 1. Проверяем наличие картинки и цены
           var hasImgAndPrice = p.img && p.img.length > 5 && p.price && p.price !== '0' && p.price !== '0.00';
           if (!hasImgAndPrice) return false;
 
-          // 2. Проверяем категорию
           var catString = ((p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
           var isAllowed = allowedCategories.some(function(allowed) {
               return catString.indexOf(allowed.toLowerCase()) !== -1;
@@ -325,7 +286,6 @@
           return;
       }
 
-      // Перемешиваем массив (берем 12 случайных товаров)
       goodProducts.sort(function() { return 0.5 - Math.random(); });
       var randomItems = goodProducts.slice(0, 12);
 
