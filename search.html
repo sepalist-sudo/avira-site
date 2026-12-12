@@ -102,7 +102,12 @@
       var firstLine = text.split('\n')[0];
       var semicolons = (firstLine.match(/;/g) || []).length;
       var commas = (firstLine.match(/,/g) || []).length;
-      var delimiter = semicolons >= commas ? ';' : ',';
+      var tabs = (firstLine.match(/\t/g) || []).length;
+      
+      // Умное определение разделителя (включая табуляцию)
+      var delimiter = ';';
+      if (commas > semicolons && commas > tabs) delimiter = ',';
+      if (tabs > semicolons && tabs > commas) delimiter = '\t';
 
       var rows = [];
       var row = [];
@@ -129,7 +134,6 @@
       return rows;
     }
 
-    // УНИВЕРСАЛЬНАЯ ФУНКЦИЯ ЧТЕНИЯ ПРАЙСА
     function processCSVToArray(csvText, sourceName) {
       var result = [];
       try {
@@ -158,7 +162,10 @@
         var idxCat1 = findIndex(['parentid_name1', 'название основго раздела', 'название основного раздела', 'группа товаров']);
         var idxCat2 = findIndex(['parentid_name2', 'название раздела', 'подкатегория']);
 
-        if (idxName === -1 || idxArt === -1) return result;
+        if (idxName === -1 || idxArt === -1) {
+            console.warn('Файл ' + sourceName + ': не найдены колонки наименования или артикула!');
+            return result;
+        }
 
         for (var i = 1; i < rows.length; i++) {
           var r = rows[i];
@@ -184,6 +191,7 @@
             img: imgUrl
           });
         }
+        console.log('Загружено из ' + sourceName + ': ' + result.length + ' товаров.');
       } catch(e) {
         console.error('Ошибка при чтении ' + sourceName, e);
       }
@@ -208,7 +216,7 @@
             console.error('Ошибка декодирования ' + url, e);
           }
         } else {
-          console.warn('Файл ' + url + ' не найден');
+          console.warn('Файл ' + url + ' не найден (404)');
         }
       };
       xhr.send();
@@ -224,38 +232,33 @@
         document.getElementById('breadcrumbCat').textContent = catParam;
       }
 
-      // 1. Загружаем tools.by (price.csv)
       loadFile('./price.csv', function(toolsText) {
-        allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools.by'));
+        var toolsArr = processCSVToArray(toolsText, 'tools.by');
+        allProducts = allProducts.concat(toolsArr);
         
-        // 2. Загружаем BifAces (price_bifaces.csv)
         loadFile('./price_bifaces.csv', function(bifacesText) {
-          allProducts = allProducts.concat(processCSVToArray(bifacesText, 'BifAces'));
+          var bifacesArr = processCSVToArray(bifacesText, 'BifAces');
+          allProducts = allProducts.concat(bifacesArr);
 
-          // 3. Загружаем tpro.by ЦЕНЫ (price_tpro.csv)
           loadFile('./price_tpro.csv', function(tproPriceText) {
             var tproPricesData = processCSVToArray(tproPriceText, 'tpro.by prices');
             var tproPricesMap = {};
-            // Создаем словарь цен по артикулу
             tproPricesData.forEach(function(item) {
-              if (item.art) {
-                 tproPricesMap[item.art] = item.price;
-              }
+              if (item.art) tproPricesMap[item.art] = item.price;
             });
 
-            // 4. Загружаем tpro.by КАРТИНКИ (price_tpro_img.csv)
             loadFile('./price_tpro_img.csv', function(tproImgText) {
               var tproImagesData = processCSVToArray(tproImgText, 'tpro.by images');
               
-              // Склеиваем данные по артикулу
               tproImagesData.forEach(function(item) {
                 if (item.art && tproPricesMap[item.art]) {
-                  item.price = tproPricesMap[item.art]; // Подставляем цену
+                  item.price = tproPricesMap[item.art];
                 }
                 allProducts.push(item);
               });
 
-              // ЗАПУСК
+              console.log('ИТОГО загружено товаров в базу: ' + allProducts.length);
+
               if (allProducts.length > 0) {
                 var brands = [];
                 allProducts.forEach(function(p) {
