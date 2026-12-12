@@ -14,9 +14,51 @@
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
     
-    .subcat-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .subcat-btn { background: var(--light-blue); color: var(--primary); border: 1px solid var(--line); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; text-decoration: none; }
-    .subcat-btn:hover, .subcat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    /* НОВЫЙ СТИЛЬ ДЛЯ ПОДКАТЕГОРИЙ (СПИСОК) */
+    .subcat-list { 
+      display: grid; 
+      grid-template-columns: repeat(4, 1fr); 
+      gap: 5px 20px; 
+      margin-bottom: 25px; 
+      background: var(--white); 
+      border: 1px solid var(--line); 
+      border-radius: 8px; 
+      padding: 15px 20px;
+      max-height: 250px; /* Ограничиваем высоту */
+      overflow-y: auto; /* Добавляем скролл, если не влезает */
+    }
+    
+    .subcat-btn { 
+      background: none; 
+      border: none; 
+      color: var(--primary); 
+      font-size: 13px; 
+      font-weight: 500; 
+      cursor: pointer; 
+      text-decoration: none; 
+      text-align: left;
+      padding: 4px 0;
+      transition: 0.2s; 
+      display: block;
+    }
+    .subcat-btn:hover { 
+      color: var(--accent); 
+      text-decoration: underline;
+    }
+    .subcat-btn.active { 
+      font-weight: 800; 
+      color: var(--accent); 
+    }
+    
+    /* Кнопка "Все" на всю ширину */
+    .subcat-btn-all {
+      grid-column: 1 / -1;
+      font-weight: 800;
+      color: var(--dark);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+      margin-bottom: 5px;
+    }
 
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
@@ -26,34 +68,22 @@
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
 
-    /* --- СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО УВЕДОМЛЕНИЯ (TOAST) --- */
+    /* Всплывающее уведомление */
     .toast-notification {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: #1e2235;
-      color: #fff;
-      padding: 15px 25px;
-      border-radius: 8px;
-      border-left: 5px solid #2e7d32; /* Зеленая полоска успеха */
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-      font-size: 14px;
-      font-weight: 500;
-      z-index: 1000;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-      pointer-events: none;
+      position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none;
     }
-    .toast-notification.show {
-      transform: translateY(0);
-      opacity: 1;
+    .toast-notification.show { transform: translateY(0); opacity: 1; }
+    .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
+
+    /* Адаптив для списка подкатегорий */
+    @media (max-width: 1100px) { .item-card { width: calc(33.333% - 11px) !important; } .subcat-list { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { 
+      .item-card { width: calc(50% - 8px) !important; } 
+      .subcat-list { grid-template-columns: repeat(2, 1fr); }
     }
-    .toast-notification strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 4px;
-      color: #a5d6a7;
+    @media (max-width: 500px) { 
+      .item-card { width: 100% !important; } 
+      .subcat-list { grid-template-columns: 1fr; max-height: 200px; }
     }
   </style>
 </head>
@@ -105,6 +135,7 @@
       </div>
     </div>
 
+    <!-- Панель подкатегорий (теперь выглядит как список) -->
     <div class="subcat-list" id="subcatList"></div>
 
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
@@ -121,7 +152,6 @@
     </div>
   </footer>
 
-  <!-- Блок для всплывающего уведомления -->
   <div id="toast" class="toast-notification">
     <strong>Успешно!</strong>
     <span id="toastText">Товар добавлен в корзину</span>
@@ -133,114 +163,47 @@
     var shownCount = 0;
     var PAGE_SIZE = 40;
 
-    // --- ЛОГИКА КОРЗИНЫ ---
-    function getCart() {
-        var cart = localStorage.getItem('avira_cart');
-        return cart ? JSON.parse(cart) : [];
-    }
-
-    function updateCartCount() {
-        var cart = getCart();
-        var count = 0;
-        cart.forEach(function(item) { count += item.qty; });
-        document.getElementById('cartCount').textContent = count;
-    }
-
+    function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
+    function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
     function showToast(productName) {
-        var toast = document.getElementById('toast');
-        var toastText = document.getElementById('toastText');
-        
-        // Обрезаем длинное название, если оно не влезает
+        var toast = document.getElementById('toast'); var toastText = document.getElementById('toastText');
         var displayName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
         toastText.textContent = '"' + displayName + '" добавлен в корзину';
-        
-        toast.classList.add('show');
-        
-        setTimeout(function() {
-            toast.classList.remove('show');
-        }, 3000); // Уведомление исчезнет через 3 секунды
+        toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 3000);
     }
 
     function addToCart(productJson) {
-        var product = JSON.parse(decodeURIComponent(productJson));
-        var cart = getCart();
+        var product = JSON.parse(decodeURIComponent(productJson)); var cart = getCart();
         var existingItem = cart.find(function(item) { return item.art === product.art; });
-
-        if (existingItem) {
-            existingItem.qty += 1;
-        } else {
-            product.qty = 1;
-            cart.push(product);
-        }
-
-        localStorage.setItem('avira_cart', JSON.stringify(cart));
-        updateCartCount();
-        
-        // Вызываем красивое уведомление вместо alert
-        showToast(product.name);
+        if (existingItem) { existingItem.qty += 1; } else { product.qty = 1; cart.push(product); }
+        localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
     }
-    // -----------------------
 
     function parseCSV(text) {
       var firstLine = text.split('\n')[0];
-      var semicolons = (firstLine.match(/;/g) || []).length;
-      var commas = (firstLine.match(/,/g) || []).length;
-      var tabs = (firstLine.match(/\t/g) || []).length;
-      
-      var delimiter = ';';
-      if (commas > semicolons && commas > tabs) delimiter = ',';
-      if (tabs > semicolons && tabs > commas) delimiter = '\t';
-
-      var rows = [];
-      var row = [];
-      var cur = '';
-      var inQuotes = false;
+      var semicolons = (firstLine.match(/;/g) || []).length; var commas = (firstLine.match(/,/g) || []).length; var tabs = (firstLine.match(/\t/g) || []).length;
+      var delimiter = ';'; if (commas > semicolons && commas > tabs) delimiter = ','; if (tabs > semicolons && tabs > commas) delimiter = '\t';
+      var rows = []; var row = []; var cur = ''; var inQuotes = false;
       for (var i = 0; i < text.length; i++) {
-        var ch = text[i];
-        var next = text[i + 1];
-        if (ch === '"') {
-          if (inQuotes && next === '"') { cur += '"'; i++; }
-          else { inQuotes = !inQuotes; }
-        } else if (ch === delimiter && !inQuotes) {
-          row.push(cur.trim()); cur = '';
-        } else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) {
-          if (ch === '\r') i++;
-          row.push(cur.trim());
-          if (row.length > 1) rows.push(row);
-          row = []; cur = '';
-        } else {
-          cur += ch;
-        }
+        var ch = text[i]; var next = text[i + 1];
+        if (ch === '"') { if (inQuotes && next === '"') { cur += '"'; i++; } else { inQuotes = !inQuotes; } } 
+        else if (ch === delimiter && !inQuotes) { row.push(cur.trim()); cur = ''; } 
+        else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) { if (ch === '\r') i++; row.push(cur.trim()); if (row.length > 1) rows.push(row); row = []; cur = ''; } 
+        else { cur += ch; }
       }
-      if (cur || row.length) { row.push(cur.trim()); rows.push(row); }
-      return rows;
+      if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows;
     }
 
     function processCSVToArray(csvText, sourceName) {
       var result = [];
       try {
-        var rows = parseCSV(csvText);
-        if (rows.length < 2) return result;
-
-        var headers = rows[0].map(function(h) { 
-            return h.replace(/^\ufeff/, '').trim().toLowerCase(); 
-        });
-
+        var rows = parseCSV(csvText); if (rows.length < 2) return result;
+        var headers = rows[0].map(function(h) { return h.replace(/^\ufeff/, '').trim().toLowerCase(); });
         function getIdx(exactNames, partialNames) {
-            for (var i = 0; i < exactNames.length; i++) {
-                var idx = headers.indexOf(exactNames[i]);
-                if (idx !== -1) return idx;
-            }
-            if (partialNames) {
-                for (var i = 0; i < headers.length; i++) {
-                    for (var j = 0; j < partialNames.length; j++) {
-                        if (headers[i].indexOf(partialNames[j]) !== -1) return i;
-                    }
-                }
-            }
+            for (var i = 0; i < exactNames.length; i++) { var idx = headers.indexOf(exactNames[i]); if (idx !== -1) return idx; }
+            if (partialNames) { for (var i = 0; i < headers.length; i++) { for (var j = 0; j < partialNames.length; j++) { if (headers[i].indexOf(partialNames[j]) !== -1) return i; } } }
             return -1;
         }
-
         var idxName = getIdx(['name', 'наименование элемента', 'наименование'], ['наименование']);
         var idxArt = getIdx(['vendor_code', 'артикул'], ['артикул']);
         var idxBrand = getIdx(['brand', 'бренд', 'производитель'], ['бренд', 'производитель']);
@@ -249,115 +212,49 @@
         var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
         var idxCat1 = getIdx(['parentid_name1', 'название основго раздела', 'группа товаров'], ['раздел', 'категория']);
         var idxCat2 = getIdx(['parentid_name2', 'название раздела', 'подкатегория'], ['подкатегория']);
-
         if (idxName === -1 || idxArt === -1) return result;
-
         for (var i = 1; i < rows.length; i++) {
-          var r = rows[i];
-          if (!r[idxName]) continue;
-          
-          var descText = idxDesc >= 0 ? r[idxDesc] : '';
-          descText = descText.replace(/<[^>]*>?/gm, '');
-          descText = descText.replace(/\s+/g, ' ').trim();
-          if (descText.length > 80) descText = descText.substring(0, 80) + '...';
-
-          var imgUrl = idxImg >= 0 ? r[idxImg] : '';
-          if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0];
-          if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
-
-          result.push({
-            cat1: idxCat1 >= 0 ? r[idxCat1] : '',
-            cat2: idxCat2 >= 0 ? r[idxCat2] : '',
-            name: r[idxName],
-            art: r[idxArt],
-            brand: idxBrand >= 0 ? r[idxBrand] : '',
-            price: idxPrice >= 0 ? r[idxPrice] : '',
-            desc: descText,
-            img: imgUrl
-          });
+          var r = rows[i]; if (!r[idxName]) continue;
+          var descText = idxDesc >= 0 ? r[idxDesc] : ''; descText = descText.replace(/<[^>]*>?/gm, ''); descText = descText.replace(/\s+/g, ' ').trim(); if (descText.length > 80) descText = descText.substring(0, 80) + '...';
+          var imgUrl = idxImg >= 0 ? r[idxImg] : ''; if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
+          result.push({ cat1: idxCat1 >= 0 ? r[idxCat1] : '', cat2: idxCat2 >= 0 ? r[idxCat2] : '', name: r[idxName], art: r[idxArt], brand: idxBrand >= 0 ? r[idxBrand] : '', price: idxPrice >= 0 ? r[idxPrice] : '', desc: descText, img: imgUrl });
         }
-      } catch(e) {
-        console.error('Ошибка при чтении ' + sourceName, e);
-      }
-      return result;
+      } catch(e) { console.error('Ошибка при чтении ' + sourceName, e); } return result;
     }
 
     function loadFile(url, callback) {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', url, true);
-      xhr.responseType = 'arraybuffer';
+      var xhr = new XMLHttpRequest(); xhr.open('GET', url, true); xhr.responseType = 'arraybuffer';
       xhr.onload = function() {
         if (xhr.status === 200 || xhr.status === 0) {
-          try {
-            var text = '';
-            try {
-              text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response);
-            } catch (e) {
-              text = new TextDecoder('windows-1251').decode(xhr.response);
-            }
-            callback(text);
-          } catch (e) {
-            console.error('Ошибка декодирования ' + url, e);
-          }
-        } else {
-          console.warn('Файл ' + url + ' не найден (404)');
-        }
-      };
-      xhr.send();
+          try { var text = ''; try { text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response); } catch (e) { text = new TextDecoder('windows-1251').decode(xhr.response); } callback(text); } catch (e) { console.error('Ошибка декодирования ' + url, e); }
+        } else { console.warn('Файл ' + url + ' не найден (404)'); }
+      }; xhr.send();
     }
 
     window.addEventListener('DOMContentLoaded', function() {
-      updateCartCount(); // Обновляем счетчик при загрузке
-
+      updateCartCount();
       var params = new URLSearchParams(window.location.search);
-      var qParam = params.get('q') || '';
-      var catParam = params.get('cat') || '';
-      
-      document.getElementById('qInput').value = qParam;
-      if (catParam) {
-        document.getElementById('breadcrumbCat').textContent = catParam;
-      }
+      var qParam = params.get('q') || ''; var catParam = params.get('cat') || '';
+      document.getElementById('qInput').value = qParam; if (catParam) { document.getElementById('breadcrumbCat').textContent = catParam; }
 
       loadFile('./price.csv', function(toolsText) {
         allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools.by'));
-        
         loadFile('./price_bifaces.csv', function(bifacesText) {
           allProducts = allProducts.concat(processCSVToArray(bifacesText, 'BifAces'));
-
           loadFile('./price_tpro.csv', function(tproPriceText) {
-            var tproPricesData = processCSVToArray(tproPriceText, 'tpro.by prices');
-            var tproPricesMap = {};
-            tproPricesData.forEach(function(item) {
-              if (item.art) tproPricesMap[item.art] = item.price;
-            });
-
+            var tproPricesData = processCSVToArray(tproPriceText, 'tpro.by prices'); var tproPricesMap = {};
+            tproPricesData.forEach(function(item) { if (item.art) tproPricesMap[item.art] = item.price; });
             loadFile('./price_tpro_img.csv', function(tproImgText) {
               var tproImagesData = processCSVToArray(tproImgText, 'tpro.by images');
-              
-              tproImagesData.forEach(function(item) {
-                if (item.art && tproPricesMap[item.art]) {
-                  item.price = tproPricesMap[item.art];
-                }
-                allProducts.push(item);
-              });
-
+              tproImagesData.forEach(function(item) { if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } allProducts.push(item); });
               if (allProducts.length > 0) {
                 var brands = [];
-                allProducts.forEach(function(p) {
-                  if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand);
-                });
+                allProducts.forEach(function(p) { if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand); });
                 brands.sort();
                 var bf = document.getElementById('brandFilter');
-                brands.forEach(function(b) {
-                  var opt = document.createElement('option');
-                  opt.value = b;
-                  opt.textContent = b;
-                  bf.appendChild(opt);
-                });
+                brands.forEach(function(b) { var opt = document.createElement('option'); opt.value = b; opt.textContent = b; bf.appendChild(opt); });
                 runSearch();
-              } else {
-                document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>';
-              }
+              } else { document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>'; }
             });
           });
         });
@@ -371,16 +268,10 @@
       var subcat = new URLSearchParams(window.location.search).get('subcat') || '';
 
       filteredProducts = allProducts.filter(function(p) {
-        var matchCat = !cat || 
-                       p.cat1.toLowerCase().indexOf(cat.toLowerCase()) !== -1 || 
-                       p.cat2.toLowerCase().indexOf(cat.toLowerCase()) !== -1;
+        var matchCat = !cat || p.cat1.toLowerCase().indexOf(cat.toLowerCase()) !== -1 || p.cat2.toLowerCase().indexOf(cat.toLowerCase()) !== -1;
         var matchSubcat = !subcat || p.cat2.toLowerCase() === subcat.toLowerCase();
-        var matchQ = !q || 
-                     p.name.toLowerCase().indexOf(q) !== -1 || 
-                     p.art.toLowerCase().indexOf(q) !== -1 ||
-                     p.brand.toLowerCase().indexOf(q) !== -1;
+        var matchQ = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.art.toLowerCase().indexOf(q) !== -1 || p.brand.toLowerCase().indexOf(q) !== -1;
         var matchB = !brand || p.brand === brand;
-        
         return matchCat && matchSubcat && matchQ && matchB;
       });
 
@@ -389,19 +280,17 @@
       
       if (cat) {
         var uniqueSubcats = [];
-        filteredProducts.forEach(function(p) {
-          if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) {
-            uniqueSubcats.push(p.cat2);
-          }
-        });
-        uniqueSubcats.sort();
+        filteredProducts.forEach(function(p) { if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) { uniqueSubcats.push(p.cat2); } });
+        uniqueSubcats.sort(); // СОРТИРОВКА ПО АЛФАВИТУ
 
+        // Кнопка "Все"
         var allBtn = document.createElement('a');
         allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
-        allBtn.className = 'subcat-btn' + (!subcat ? ' active' : '');
-        allBtn.textContent = 'Все';
+        allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
+        allBtn.textContent = 'Показать все подкатегории';
         subcatList.appendChild(allBtn);
 
+        // Остальные подкатегории
         uniqueSubcats.forEach(function(sc) {
           var btn = document.createElement('a');
           btn.href = 'search.html?cat=' + encodeURIComponent(cat) + '&subcat=' + encodeURIComponent(sc);
@@ -411,11 +300,7 @@
         });
       }
 
-      if (cat) {
-        document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
-      } else {
-        document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length;
-      }
+      if (cat) { document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')'; } else { document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length; }
       
       document.getElementById('statusBox').style.display = 'none';
       shownCount = 0;
@@ -431,33 +316,14 @@
         var card = document.createElement('div');
         card.className = 'item-card';
         
-        card.style.width = 'calc(25% - 12px)';
-        card.style.minWidth = '240px';
-        card.style.boxSizing = 'border-box';
-        card.style.display = 'flex';
-        card.style.flexDirection = 'column';
-        card.style.backgroundColor = '#fff';
-        card.style.border = '1px solid #d1d6e8';
-        card.style.borderRadius = '8px';
-        card.style.padding = '14px';
+        card.style.width = 'calc(25% - 12px)'; card.style.minWidth = '240px'; card.style.boxSizing = 'border-box'; card.style.display = 'flex'; card.style.flexDirection = 'column'; card.style.backgroundColor = '#fff'; card.style.border = '1px solid #d1d6e8'; card.style.borderRadius = '8px'; card.style.padding = '14px';
         
         var imgHtml = p.img ? '<img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-        
         var imgWrapStyle = "height: 170px; min-height: 170px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-bottom: 1px solid #f1f5f9; border-radius: 4px; margin-bottom: 10px; padding: 5px;";
-
-        var priceHtml = p.price ? 
-            '<div style="font-size: 18px; font-weight: 900; color: #2e7d32; margin: 10px 0 15px 0;">' + p.price + ' руб.</div>' : 
-            '<div style="font-size: 13px; font-weight: 600; color: #94a3b8; margin: 10px 0 15px 0;">Цена по запросу</div>';
-
+        var priceHtml = p.price ? '<div style="font-size: 18px; font-weight: 900; color: #2e7d32; margin: 10px 0 15px 0;">' + p.price + ' руб.</div>' : '<div style="font-size: 13px; font-weight: 600; color: #94a3b8; margin: 10px 0 15px 0;">Цена по запросу</div>';
         var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
 
-        var productData = encodeURIComponent(JSON.stringify({
-            art: p.art,
-            name: p.name,
-            price: p.price,
-            img: p.img,
-            brand: p.brand
-        }));
+        var productData = encodeURIComponent(JSON.stringify({ art: p.art, name: p.name, price: p.price, img: p.img, brand: p.brand }));
 
         card.innerHTML = 
           '<div style="flex-grow: 1; display: flex; flex-direction: column;">' +
@@ -475,11 +341,7 @@
         grid.appendChild(card);
       });
       shownCount += toShow.length;
-      if (shownCount < filteredProducts.length) {
-        document.getElementById('moreWrap').style.display = 'block';
-      } else {
-        document.getElementById('moreWrap').style.display = 'none';
-      }
+      if (shownCount < filteredProducts.length) { document.getElementById('moreWrap').style.display = 'block'; } else { document.getElementById('moreWrap').style.display = 'none'; }
     }
   </script>
 </body>
