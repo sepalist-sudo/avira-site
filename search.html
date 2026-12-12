@@ -143,23 +143,32 @@
             return h.replace(/^\ufeff/, '').trim().toLowerCase(); 
         });
 
-        function findIndex(keywords) {
-            for (var i = 0; i < headers.length; i++) {
-                for (var k = 0; k < keywords.length; k++) {
-                    if (headers[i].indexOf(keywords[k]) !== -1) return i;
+        // Исправленная функция поиска колонок
+        function getIdx(exactNames, partialNames) {
+            // Сначала ищем точное совпадение
+            for (var i = 0; i < exactNames.length; i++) {
+                var idx = headers.indexOf(exactNames[i]);
+                if (idx !== -1) return idx;
+            }
+            // Если нет, ищем частичное
+            if (partialNames) {
+                for (var i = 0; i < headers.length; i++) {
+                    for (var j = 0; j < partialNames.length; j++) {
+                        if (headers[i].indexOf(partialNames[j]) !== -1) return i;
+                    }
                 }
             }
             return -1;
         }
 
-        var idxName = findIndex(['name', 'наименование элемента', 'наименование']);
-        var idxArt = findIndex(['vendor_code', 'артикул']);
-        var idxBrand = findIndex(['brand', 'бренд', 'производитель']);
-        var idxPrice = findIndex(['цена "розничная цена"', 'цена рц', 'ррц', 'price', 'цена']);
-        var idxDesc = findIndex(['description_short', 'детальное описание', 'описание']);
-        var idxImg = findIndex(['media_img', 'детальная картинка', 'изображение/1', 'картинка', 'фото']);
-        var idxCat1 = findIndex(['parentid_name1', 'название основго раздела', 'название основного раздела', 'группа товаров']);
-        var idxCat2 = findIndex(['parentid_name2', 'название раздела', 'подкатегория']);
+        var idxName = getIdx(['name', 'наименование элемента', 'наименование'], ['наименование']);
+        var idxArt = getIdx(['vendor_code', 'артикул'], ['артикул']);
+        var idxBrand = getIdx(['brand', 'бренд', 'производитель'], ['бренд', 'производитель']);
+        var idxPrice = getIdx(['цена "розничная цена"', 'цена рц', 'price', 'цена'], ['цена']);
+        var idxDesc = getIdx(['description_short', 'детальное описание', 'описание'], ['описание']);
+        var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
+        var idxCat1 = getIdx(['parentid_name1', 'название основго раздела', 'группа товаров'], ['раздел', 'категория']);
+        var idxCat2 = getIdx(['parentid_name2', 'название раздела', 'подкатегория'], ['подкатегория']);
 
         if (idxName === -1 || idxArt === -1) return result;
 
@@ -231,12 +240,8 @@
         var toolsArr = processCSVToArray(toolsText, 'tools.by');
         allProducts = allProducts.concat(toolsArr);
         
-        // ВЫВОД ПРИМЕРА ТОВАРА В КОНСОЛЬ ДЛЯ ПРОВЕРКИ
         if (toolsArr.length > 0) {
-            console.log('ПРИМЕР ТОВАРА ИЗ price.csv (tools.by):');
-            console.log('Название: ' + toolsArr[0].name);
-            console.log('Артикул: ' + toolsArr[0].art);
-            console.log('Бренд: ' + toolsArr[0].brand);
+            console.log('ПРИМЕР ТОВАРА ИЗ price.csv (tools.by): Название: ' + toolsArr[0].name + ', Артикул: ' + toolsArr[0].art);
         }
         
         loadFile('./price_bifaces.csv', function(bifacesText) {
