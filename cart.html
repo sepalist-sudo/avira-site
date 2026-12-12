@@ -125,14 +125,11 @@
 
         <!-- ФОРМА ОТПРАВКИ НА ПОЧТУ -->
         <form action="https://formsubmit.co/aviragrupp@mail.ru" method="POST" id="orderForm">
-          <!-- Скрытые поля для настройки FormSubmit -->
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table"> 
-          <!-- СЮДА ВОЗВРАЩАЕТ ПОСЛЕ ОТПРАВКИ -->
           <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
           
-          <!-- Сюда JS положит список товаров -->
           <input type="hidden" name="Состав заказа" id="orderDetailsInput" value="">
 
           <div class="form-group">
@@ -260,31 +257,54 @@
         totalSum.textContent = total.toFixed(2) + ' руб.';
     }
 
-    // САМАЯ НАДЕЖНАЯ ОЧИСТКА КОРЗИНЫ
+    // ОТПРАВКА С ЗАГОЛОВКОМ ACCEPT
     document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
         var cart = getCart();
-        if (cart.length === 0) {
-            e.preventDefault();
-            alert('Корзина пуста!');
-            return;
-        }
+        if (cart.length === 0) { alert('Корзина пуста!'); return; }
 
         var text = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) {
             text += '• ' + item.name + ' (Арт: ' + item.art + ') — ' + item.qty + ' шт. × ' + item.price + ' руб.\n';
         });
-        
-        var total = document.getElementById('totalSum').textContent;
-        text += '\nИТОГО: ' + total;
-
+        text += '\nИТОГО: ' + document.getElementById('totalSum').textContent;
         document.getElementById('orderDetailsInput').value = text;
-        
-        // ОЧИЩАЕМ КОРЗИНУ ПРЯМО СЕЙЧАС, перед отправкой формы
-        localStorage.removeItem('avira_cart');
-        updateCartCount();
-        
-        document.getElementById('submitBtn').textContent = 'Отправка...';
-        document.getElementById('submitBtn').disabled = true;
+
+        var btn = document.getElementById('submitBtn');
+        btn.textContent = 'Отправка...';
+        btn.disabled = true;
+
+        var formData = new FormData(this);
+
+        fetch('https://formsubmit.co/ajax/aviragrupp@mail.ru', {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json' // <--- ВАЖНО: Говорим FormSubmit, что ждем JSON ответ
+            },
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok: ' + response.status);
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Успех
+            document.getElementById('pageTitle').style.display = 'none';
+            document.getElementById('checkoutBox').style.display = 'none';
+            document.getElementById('cartContainer').innerHTML = '';
+            document.getElementById('successMessage').style.display = 'block';
+            localStorage.removeItem('avira_cart');
+            updateCartCount();
+        })
+        .catch(error => {
+            console.error('Ошибка отправки:', error);
+            alert('Ошибка при отправке заказа. Пожалуйста, попробуйте еще раз или позвоните нам.');
+            btn.textContent = 'Отправить заказ';
+            btn.disabled = false;
+        });
     });
 
     window.addEventListener('DOMContentLoaded', renderCart);
