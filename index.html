@@ -19,7 +19,7 @@
       padding: 12px 20px; 
       text-decoration: none; 
       color: var(--dark); 
-      font-weight: 700; 
+      font-weight: 600; 
       transition: 0.2s; 
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
@@ -29,7 +29,9 @@
       box-shadow: 0 4px 15px rgba(124, 82, 149, 0.3);
     }
     .partner-icon { font-size: 22px; }
-    .partner-text { font-size: 15px; }
+    .partner-text { font-size: 15px; line-height: 1.4; text-align: center; }
+    .partner-text strong { color: var(--primary); transition: 0.2s; }
+    .partner-link:hover .partner-text strong { color: #fff; }
     .partner-arrow { font-size: 18px; font-weight: bold; margin-left: 10px; transition: transform 0.2s; }
     .partner-link:hover .partner-arrow { transform: translateX(5px); }
 
@@ -108,12 +110,14 @@
     </div>
   </header>
 
-  <!-- НОВЫЙ ПАРТНЕРСКИЙ БЛОК -->
+  <!-- ПАРТНЕРСКИЙ БЛОК С ОБНОВЛЕННЫМ ТЕКСТОМ -->
   <div class="partner-strip">
     <div class="container">
       <a href="https://www.loremgrup.by/" target="_blank" class="partner-link">
-        <span class="partner-icon">🚜</span>
-        <span class="partner-text">Аренда спецтехники: манипулятор, фронтальный погрузчик, тягач</span>
+        <span class="partner-icon">🏗️</span>
+        <span class="partner-text">
+          <strong>Стройматериалы:</strong> Блоки, Кирпич, Строительные смеси, Утеплители, Плитка тротуарная • <strong>Доставка</strong> • <strong>Аренда спецтехники</strong> (манипулятор, погрузчик, тягач)
+        </span>
         <span class="partner-arrow">→</span>
       </a>
     </div>
