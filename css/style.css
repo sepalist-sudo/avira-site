@@ -163,4 +163,29 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
   .hero-box { padding: 24px 20px; } 
   .hero-box h1 { font-size: 22px; } 
   .results-grid, .screenshot-grid { grid-template-columns: 1fr !important; }
+
+/* Стили для корзины в шапке */
+.cart-link { 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; 
+  font-weight: 700; 
+  color: var(--primary); 
+  margin-left: 15px; 
+  text-decoration: none; 
+  background: var(--light-blue); 
+  padding: 6px 12px; 
+  border-radius: 20px; 
+  transition: 0.2s;
+}
+.cart-link:hover { 
+  background: var(--primary); 
+  color: #fff; 
+}
+.cart-count { 
+  background: var(--accent); 
+  color: #fff; 
+  font-size: 12px; 
+  padding: 2px 6px; 
+  border-radius: 10px; 
 }
