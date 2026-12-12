@@ -22,10 +22,8 @@
 
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
-    /* Контейнер для списка */
     .results-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 30px; }
     
-    /* Стили для строки списка */
     .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 15px; transition: 0.2s; }
     .list-item:hover { border-color: var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
     .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; padding: 5px; }
@@ -36,12 +34,10 @@
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
 
-    /* Уведомление */
     .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
-    /* Адаптив */
     @media (max-width: 1100px) { .subcat-list { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) { 
       .subcat-list { grid-template-columns: repeat(2, 1fr); }
@@ -101,7 +97,6 @@
       </div>
     </div>
 
-    <!-- Блок подкатегорий (теперь скрывается, если пуст) -->
     <div class="subcat-list" id="subcatList" style="display: none;"></div>
 
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
@@ -141,11 +136,22 @@
         toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 3000);
     }
 
-    function addToCart(productJson) {
-        var product = JSON.parse(decodeURIComponent(productJson)); var cart = getCart();
+    // ИСПРАВЛЕННАЯ ФУНКЦИЯ ДОБАВЛЕНИЯ (ищет товар в массиве по артикулу)
+    function addToCartByArt(art) {
+        var product = allProducts.find(function(item) { return item.art === art; });
+        if (!product) return;
+
+        var cart = getCart();
         var existingItem = cart.find(function(item) { return item.art === product.art; });
-        if (existingItem) { existingItem.qty += 1; } else { product.qty = 1; cart.push(product); }
-        localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
+        if (existingItem) { 
+            existingItem.qty += 1; 
+        } else { 
+            product.qty = 1; 
+            cart.push(product); 
+        }
+        localStorage.setItem('avira_cart', JSON.stringify(cart)); 
+        updateCartCount(); 
+        showToast(product.name);
     }
 
     function parseCSV(text) {
@@ -250,21 +256,17 @@
       var subcatList = document.getElementById('subcatList');
       subcatList.innerHTML = '';
       
-      // ЛОГИКА СКРЫТИЯ ПУСТОГО БЛОКА
       if (cat) {
         var uniqueSubcats = [];
         filteredProducts.forEach(function(p) { if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) { uniqueSubcats.push(p.cat2); } });
         uniqueSubcats.sort();
-
         if (uniqueSubcats.length > 0) {
-            subcatList.style.display = 'grid'; // Показываем, если есть подкатегории
-            
+            subcatList.style.display = 'grid';
             var allBtn = document.createElement('a');
             allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
             allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
             allBtn.textContent = 'Показать все подкатегории';
             subcatList.appendChild(allBtn);
-
             uniqueSubcats.forEach(function(sc) {
               var btn = document.createElement('a');
               btn.href = 'search.html?cat=' + encodeURIComponent(cat) + '&subcat=' + encodeURIComponent(sc);
@@ -272,12 +274,8 @@
               btn.textContent = sc;
               subcatList.appendChild(btn);
             });
-        } else {
-            subcatList.style.display = 'none'; // Скрываем, если подкатегорий нет
-        }
-      } else {
-        subcatList.style.display = 'none'; // Скрываем, если поиск по слову (нет параметра cat)
-      }
+        } else { subcatList.style.display = 'none'; }
+      } else { subcatList.style.display = 'none'; }
 
       if (cat) { document.getElementById('resHeading').textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')'; } else { document.getElementById('resHeading').textContent = 'Найдено товаров: ' + filteredProducts.length; }
       
@@ -299,7 +297,9 @@
         var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
         var descHtml = p.desc ? '<div style="font-size: 12px; color: #64748b; margin-top: 5px;">' + p.desc + '</div>' : '';
         var priceHtml = p.price ? '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' : '<div style="font-size: 14px; font-weight: 600; color: #94a3b8;">Цена по запросу</div>';
-        var productData = encodeURIComponent(JSON.stringify({ art: p.art, name: p.name, price: p.price, img: p.img, brand: p.brand }));
+        
+        // ПЕРЕДАЕМ ТОЛЬКО АРТИКУЛ, чтобы избежать ошибок с кавычками в названии
+        var safeArt = (p.art || '').replace(/'/g, "\\'");
 
         card.innerHTML = 
           '<div class="list-img">' + imgHtml + '</div>' +
@@ -314,7 +314,7 @@
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<button onclick="addToCart(\'' + productData + '\')" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<button onclick="addToCartByArt(\'' + safeArt + '\')" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
           '</div>';
         
         list.appendChild(card);
