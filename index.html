@@ -17,8 +17,8 @@
     .image-banner .btn-image { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; padding: 10px 20px; border-radius: 6px; transition: 0.2s; }
     .image-banner .btn-image:hover { background: var(--accent-hover); }
 
-    /* Стили для блока случайных товаров */
-    .random-products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; }
+    /* Стили для блока случайных товаров (12 плиток) */
+    .random-products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; margin-bottom: 20px; }
     .promo-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
     .promo-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); border-color: var(--accent); }
     .promo-img { height: 150px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; margin-bottom: 10px; padding: 5px; }
@@ -116,16 +116,9 @@
           </div>
         </section>
 
-        <section class="promo-banner">
-          <div>
-            <span class="promo-tag">Выгодные условия • Акции</span>
-            <h3>Регулярные акции и специальные цены для строительных организаций</h3>
-            <p>Регулярно обновляем спецпредложения на популярный электроинструмент, оснастку, крепеж и расходные материалы. Уточняйте актуальные акционные позиции при расчете заявки!</p>
-          </div>
-          <a href="contacts.html" class="promo-link">Узнать об акциях →</a>
-        </section>
+        <!-- Блок акций УБРАН -->
 
-        <!-- НОВЫЙ БЛОК: РЕКЛАМА СЛУЧАЙНЫХ ТОВАРОВ -->
+        <!-- НОВЫЙ БЛОК: РЕКЛАМА СЛУЧАЙНЫХ ТОВАРОВ (12 ПЛИТОК) -->
         <section>
           <div class="sec-head">
             <h2>Рекомендуем к покупке</h2>
@@ -301,9 +294,9 @@
           return;
       }
 
-      // Перемешиваем массив (берем 4 случайных товара)
+      // Перемешиваем массив (берем 12 случайных товаров)
       goodProducts.sort(function() { return 0.5 - Math.random(); });
-      var randomItems = goodProducts.slice(0, 4);
+      var randomItems = goodProducts.slice(0, 12); // <--- ИЗМЕНЕНО НА 12
 
       var html = '';
       randomItems.forEach(function(p) {
