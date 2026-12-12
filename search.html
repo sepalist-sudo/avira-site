@@ -104,7 +104,6 @@
       var commas = (firstLine.match(/,/g) || []).length;
       var tabs = (firstLine.match(/\t/g) || []).length;
       
-      // Умное определение разделителя (включая табуляцию)
       var delimiter = ';';
       if (commas > semicolons && commas > tabs) delimiter = ',';
       if (tabs > semicolons && tabs > commas) delimiter = '\t';
@@ -162,10 +161,7 @@
         var idxCat1 = findIndex(['parentid_name1', 'название основго раздела', 'название основного раздела', 'группа товаров']);
         var idxCat2 = findIndex(['parentid_name2', 'название раздела', 'подкатегория']);
 
-        if (idxName === -1 || idxArt === -1) {
-            console.warn('Файл ' + sourceName + ': не найдены колонки наименования или артикула!');
-            return result;
-        }
+        if (idxName === -1 || idxArt === -1) return result;
 
         for (var i = 1; i < rows.length; i++) {
           var r = rows[i];
@@ -191,7 +187,6 @@
             img: imgUrl
           });
         }
-        console.log('Загружено из ' + sourceName + ': ' + result.length + ' товаров.');
       } catch(e) {
         console.error('Ошибка при чтении ' + sourceName, e);
       }
@@ -235,6 +230,14 @@
       loadFile('./price.csv', function(toolsText) {
         var toolsArr = processCSVToArray(toolsText, 'tools.by');
         allProducts = allProducts.concat(toolsArr);
+        
+        // ВЫВОД ПРИМЕРА ТОВАРА В КОНСОЛЬ ДЛЯ ПРОВЕРКИ
+        if (toolsArr.length > 0) {
+            console.log('ПРИМЕР ТОВАРА ИЗ price.csv (tools.by):');
+            console.log('Название: ' + toolsArr[0].name);
+            console.log('Артикул: ' + toolsArr[0].art);
+            console.log('Бренд: ' + toolsArr[0].brand);
+        }
         
         loadFile('./price_bifaces.csv', function(bifacesText) {
           var bifacesArr = processCSVToArray(bifacesText, 'BifAces');
