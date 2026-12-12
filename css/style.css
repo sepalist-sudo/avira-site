@@ -36,36 +36,9 @@ a { text-decoration: none; color: inherit; }
 /* =========================================
    НОВЫЙ ЛОГОТИП (ПЛАШКИ)
    ========================================= */
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px; /* Расстояние между плашками */
-  text-decoration: none;
-}
-
-.logo-badge-blue {
-  background: #3b4a7a; /* Ваш сине-серый */
-  color: #fff;
-  font-family: 'Montserrat', 'Arial Black', Impact, sans-serif;
-  font-weight: 900;
-  font-size: 20px;
-  padding: 6px 12px;
-  border-radius: 4px 0 0 4px; /* Скругляем только левые углы */
-  line-height: 1;
-  letter-spacing: 0.5px;
-}
-
-.logo-badge-purple {
-  background: #7c5295; /* Ваш фиолетовый */
-  color: #fff;
-  font-family: 'Montserrat', 'Arial Black', Impact, sans-serif;
-  font-weight: 900;
-  font-size: 20px;
-  padding: 6px 12px;
-  border-radius: 0 4px 4px 0; /* Скругляем только правые углы */
-  line-height: 1;
-  letter-spacing: 0.5px;
-}
+.logo { display: inline-flex; align-items: center; gap: 2px; text-decoration: none; }
+.logo-badge-blue { background: #3b4a7a; color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 4px 0 0 4px; line-height: 1; letter-spacing: 0.5px; }
+.logo-badge-purple { background: #7c5295; color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0 4px 4px 0; line-height: 1; letter-spacing: 0.5px; }
 
 /* =========================================
    МЕНЮ И ПОИСК
@@ -79,10 +52,17 @@ a { text-decoration: none; color: inherit; }
 .search-wrap button { background: var(--primary); border: none; padding: 0 20px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; transition: 0.2s; }
 .search-wrap button:hover { background: var(--primary-hover); }
 
-.header-info { text-align: right; }
+.header-info { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 15px; }
 .header-info .phone { font-size: 17px; font-weight: 800; color: var(--dark); display: block; }
 .header-info .hours { font-size: 11.5px; color: var(--muted); }
 .header-info a { color: var(--accent); font-weight: 700; }
+
+/* =========================================
+   КОРЗИНА В ШАПКЕ
+   ========================================= */
+.cart-link { display: flex; align-items: center; gap: 5px; font-weight: 700; color: var(--primary); text-decoration: none; background: var(--light-blue); padding: 8px 14px; border-radius: 20px; transition: 0.2s; white-space: nowrap; }
+.cart-link:hover { background: var(--primary); color: #fff; }
+.cart-count { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 7px; border-radius: 12px; }
 
 /* =========================================
    ОСНОВНАЯ СЕТКА
@@ -135,14 +115,12 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
 @media (max-width: 1100px) { 
   .header-row { grid-template-columns: 1fr 1fr; } 
   .search-wrap { grid-column: span 2; } 
-  .header-info { text-align: left; } 
+  .header-info { justify-content: flex-start; } 
 }
 
 @media (max-width: 980px) { 
   .main-grid { grid-template-columns: 1fr; } 
   .dir-grid { grid-template-columns: 1fr 1fr; } 
-  
-  /* Уменьшаем логотип для планшетов */
   .logo-badge-blue, .logo-badge-purple { font-size: 18px; padding: 5px 10px; }
 }
 
@@ -152,40 +130,12 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
   .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 15px; width: 100%; }
   .nav a { font-size: 14px; padding: 5px 0; }
   .search-wrap { width: 100%; margin-top: 5px; }
-  .header-info { text-align: center; width: 100%; }
+  .header-info { flex-direction: column; text-align: center; width: 100%; gap: 10px; }
   .header-info .phone { font-size: 16px; white-space: nowrap; }
   .header-info .hours { font-size: 11px; display: block; margin-top: 2px; }
-  
-  /* Уменьшаем логотип для телефонов */
   .logo-badge-blue, .logo-badge-purple { font-size: 16px; padding: 4px 8px; }
-  
   .dir-grid { grid-template-columns: 1fr; } 
   .hero-box { padding: 24px 20px; } 
   .hero-box h1 { font-size: 22px; } 
   .results-grid, .screenshot-grid { grid-template-columns: 1fr !important; }
-
-/* Стили для корзины в шапке */
-.cart-link { 
-  display: flex; 
-  align-items: center; 
-  gap: 5px; 
-  font-weight: 700; 
-  color: var(--primary); 
-  margin-left: 15px; 
-  text-decoration: none; 
-  background: var(--light-blue); 
-  padding: 6px 12px; 
-  border-radius: 20px; 
-  transition: 0.2s;
-}
-.cart-link:hover { 
-  background: var(--primary); 
-  color: #fff; 
-}
-.cart-count { 
-  background: var(--accent); 
-  color: #fff; 
-  font-size: 12px; 
-  padding: 2px 6px; 
-  border-radius: 10px; 
 }
