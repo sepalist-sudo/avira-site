@@ -6,6 +6,7 @@
   <title>ЧТУП «АвираГруппСтрой» — Оптовые поставки инструмента, запчастей и стройматериалов в Бресте</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
+    /* Стили для баннера с болгаркой */
     .image-banner { position: relative; border-radius: 8px; overflow: hidden; min-height: 280px; display: flex; align-items: flex-end; padding: 30px; margin-top: 10px; background-image: url('img/bull.jpg'); background-size: cover; background-position: center; }
     .image-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); z-index: 1; }
     .banner-logo { position: absolute; top: 20px; left: 20px; z-index: 3; display: flex; gap: 2px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
@@ -15,7 +16,28 @@
     .image-banner p { font-size: 14px; color: #cbd5e1; margin-bottom: 15px; }
     .image-banner .btn-image { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; padding: 10px 20px; border-radius: 6px; transition: 0.2s; }
     .image-banner .btn-image:hover { background: var(--accent-hover); }
-    @media (max-width: 600px) { .image-banner { padding: 20px; min-height: 220px; } .image-banner h2 { font-size: 20px; } .banner-logo { top: 10px; left: 10px; } }
+
+    /* Стили для блока случайных товаров */
+    .random-products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; }
+    .promo-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+    .promo-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); border-color: var(--accent); }
+    .promo-img { height: 150px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; margin-bottom: 10px; padding: 5px; }
+    .promo-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .promo-brand { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; }
+    .promo-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; flex-grow: 1; }
+    .promo-price { font-size: 18px; font-weight: 900; color: #2e7d32; margin-bottom: 12px; }
+    .promo-btn { background: var(--accent); color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.2s; width: 100%; }
+    .promo-btn:hover { background: var(--accent-hover); }
+
+    /* Уведомление (Toast) */
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    .toast-notification.show { transform: translateY(0); opacity: 1; }
+    .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
+
+    /* Адаптив */
+    @media (max-width: 1100px) { .random-products-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .random-products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .random-products-grid { grid-template-columns: 1fr; } .image-banner { padding: 20px; min-height: 220px; } .image-banner h2 { font-size: 20px; } .banner-logo { top: 10px; left: 10px; } }
   </style>
 </head>
 <body>
@@ -103,6 +125,16 @@
           <a href="contacts.html" class="promo-link">Узнать об акциях →</a>
         </section>
 
+        <!-- НОВЫЙ БЛОК: РЕКЛАМА СЛУЧАЙНЫХ ТОВАРОВ -->
+        <section>
+          <div class="sec-head">
+            <h2>Рекомендуем к покупке</h2>
+          </div>
+          <div class="random-products-grid" id="randomProducts">
+            <div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted); padding: 20px;">Загрузка товаров...</div>
+          </div>
+        </section>
+
         <section>
           <div class="sec-head">
             <h2>Популярные направления поставок</h2>
@@ -155,14 +187,140 @@
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
     </div>
   </footer>
+
+  <div id="toast" class="toast-notification">
+    <strong>Успешно!</strong>
+    <span id="toastText">Товар добавлен в корзину</span>
+  </div>
+
   <script>
+    var allProducts = [];
+    
+    // Логика корзины
+    function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
+    function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
+    function showToast(productName) {
+        var toast = document.getElementById('toast'); var toastText = document.getElementById('toastText');
+        var displayName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
+        toastText.textContent = '"' + displayName + '" добавлен в корзину';
+        toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 3000);
+    }
+    function addToCartByArt(art) {
+        var product = allProducts.find(function(item) { return item.art === art; });
+        if (!product) return;
+        var cart = getCart();
+        var existingItem = cart.find(function(item) { return item.art === product.art; });
+        if (existingItem) { existingItem.qty += 1; } else { product.qty = 1; cart.push(product); }
+        localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
+    }
+
+    // Логика чтения CSV
+    function parseCSV(text) {
+      var firstLine = text.split('\n')[0];
+      var semicolons = (firstLine.match(/;/g) || []).length; var commas = (firstLine.match(/,/g) || []).length; var tabs = (firstLine.match(/\t/g) || []).length;
+      var delimiter = ';'; if (commas > semicolons && commas > tabs) delimiter = ','; if (tabs > semicolons && tabs > commas) delimiter = '\t';
+      var rows = []; var row = []; var cur = ''; var inQuotes = false;
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i]; var next = text[i + 1];
+        if (ch === '"') { if (inQuotes && next === '"') { cur += '"'; i++; } else { inQuotes = !inQuotes; } } 
+        else if (ch === delimiter && !inQuotes) { row.push(cur.trim()); cur = ''; } 
+        else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) { if (ch === '\r') i++; row.push(cur.trim()); if (row.length > 1) rows.push(row); row = []; cur = ''; } 
+        else { cur += ch; }
+      }
+      if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows;
+    }
+
+    function processCSVToArray(csvText, sourceName) {
+      var result = [];
+      try {
+        var rows = parseCSV(csvText); if (rows.length < 2) return result;
+        var headers = rows[0].map(function(h) { return h.replace(/^\ufeff/, '').trim().toLowerCase(); });
+        function getIdx(exactNames, partialNames) {
+            for (var i = 0; i < exactNames.length; i++) { var idx = headers.indexOf(exactNames[i]); if (idx !== -1) return idx; }
+            if (partialNames) { for (var i = 0; i < headers.length; i++) { for (var j = 0; j < partialNames.length; j++) { if (headers[i].indexOf(partialNames[j]) !== -1) return i; } } }
+            return -1;
+        }
+        var idxName = getIdx(['name', 'наименование элемента', 'наименование'], ['наименование']);
+        var idxArt = getIdx(['vendor_code', 'артикул'], ['артикул']);
+        var idxBrand = getIdx(['brand', 'бренд', 'производитель'], ['бренд', 'производитель']);
+        var idxPrice = getIdx(['цена "розничная цена"', 'цена рц', 'price', 'цена'], ['цена']);
+        var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
+        
+        if (idxName === -1 || idxArt === -1) return result;
+        for (var i = 1; i < rows.length; i++) {
+          var r = rows[i]; if (!r[idxName]) continue;
+          var imgUrl = idxImg >= 0 ? r[idxImg] : ''; if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
+          result.push({ name: r[idxName], art: r[idxArt], brand: idxBrand >= 0 ? r[idxBrand] : '', price: idxPrice >= 0 ? r[idxPrice] : '', img: imgUrl });
+        }
+      } catch(e) { console.error('Ошибка при чтении ' + sourceName, e); } return result;
+    }
+
+    function loadFile(url, callback) {
+      var xhr = new XMLHttpRequest(); xhr.open('GET', url, true); xhr.responseType = 'arraybuffer';
+      xhr.onload = function() {
+        if (xhr.status === 200 || xhr.status === 0) {
+          try { var text = ''; try { text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response); } catch (e) { text = new TextDecoder('windows-1251').decode(xhr.response); } callback(text); } 
+          catch (e) { callback(''); }
+        } else { callback(''); }
+      }; xhr.onerror = function() { callback(''); }; xhr.send();
+    }
+
+    // Загрузка данных и вывод случайных товаров
     window.addEventListener('DOMContentLoaded', function() {
-      var cart = localStorage.getItem('avira_cart');
-      var count = 0;
-      if (cart) { var items = JSON.parse(cart); items.forEach(function(item) { count += item.qty; }); }
-      var badge = document.getElementById('cartCount');
-      if (badge) badge.textContent = count;
+      updateCartCount(); // Обновляем счетчик корзины
+
+      loadFile('./price.csv', function(toolsText) {
+        allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools'));
+        loadFile('./price_bifaces.csv', function(bifacesText) {
+          allProducts = allProducts.concat(processCSVToArray(bifacesText, 'bifaces'));
+          loadFile('./price_tpro.csv', function(tproPriceText) {
+            var tproPrices = processCSVToArray(tproPriceText, 'tpro'); 
+            var tproMap = {}; tproPrices.forEach(function(item) { if (item.art) tproMap[item.art] = item.price; });
+            
+            loadFile('./price_tpro_img.csv', function(tproImgText) {
+              var tproImgs = processCSVToArray(tproImgText, 'tpro_img');
+              tproImgs.forEach(function(item) { if (item.art && tproMap[item.art]) { item.price = tproMap[item.art]; } allProducts.push(item); });
+              
+              renderRandomProducts();
+            });
+          });
+        });
+      });
     });
+
+    function renderRandomProducts() {
+      var container = document.getElementById('randomProducts');
+      
+      // Фильтруем товары: нам нужны только те, у которых ЕСТЬ картинка И цена
+      var goodProducts = allProducts.filter(function(p) { 
+          return p.img && p.img.length > 5 && p.price && p.price !== '0' && p.price !== '0.00'; 
+      });
+
+      if (goodProducts.length === 0) {
+          container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет товаров с фото и ценой для отображения.</div>';
+          return;
+      }
+
+      // Перемешиваем массив (берем 4 случайных товара)
+      goodProducts.sort(function() { return 0.5 - Math.random(); });
+      var randomItems = goodProducts.slice(0, 4);
+
+      var html = '';
+      randomItems.forEach(function(p) {
+        var safeArt = (p.art || '').replace(/'/g, "\\'");
+        
+        html += 
+          '<div class="promo-card">' +
+            '<div class="promo-img"><img src="' + p.img + '" onerror="this.style.display=\'none\'"></div>' +
+            '<div class="promo-brand">' + (p.brand || 'Товар') + '</div>' +
+            '<div class="promo-title">' + p.name + '</div>' +
+            '<div class="promo-price">' + p.price + ' руб.</div>' +
+            '<button onclick="addToCartByArt(\'' + safeArt + '\')" class="promo-btn">В корзину</button>' +
+          '</div>';
+      });
+
+      container.innerHTML = html;
+    }
   </script>
 </body>
 </html>
