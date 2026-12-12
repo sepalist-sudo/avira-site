@@ -6,27 +6,7 @@
   <title>ЧТУП «АвираГруппСтрой» — Оптовые поставки инструмента, запчастей и стройматериалов в Бресте</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* --- НОВЫЙ СТИЛЬ ПОИСКА --- */
-    .search-form { display: flex; height: 44px; border: 1px solid var(--line); border-radius: 4px; background: #fff; overflow: hidden; width: 100%; }
-    .search-input-container { flex-grow: 1; display: flex; align-items: center; padding: 0 15px; border-right: 1px solid var(--line); }
-    .search-input-container input { border: none; outline: none; width: 100%; font-size: 15px; color: var(--dark); }
-    .search-icons { display: flex; gap: 10px; color: #94a3b8; }
-    .search-icons svg { width: 20px; height: 20px; cursor: pointer; transition: 0.2s; }
-    .search-icons svg:hover { color: var(--primary); }
-    
-    .search-category { display: flex; align-items: center; background: #f8fafc; padding: 0 10px; }
-    .search-category select { border: none; outline: none; background: transparent; font-size: 14px; color: var(--text); cursor: pointer; max-width: 150px; }
-    
-    .search-form button { background: var(--accent); color: #fff; border: none; padding: 0 30px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; }
-    .search-form button:hover { background: var(--accent-hover); }
-
-    /* На мобильных прячем категории, чтобы не сжимать поле ввода */
-    @media (max-width: 900px) {
-      .search-category { display: none; }
-      .search-input-container { border-right: none; }
-    }
-
-    /* --- Стили для баннера с болгаркой --- */
+    /* Стили для баннера с болгаркой */
     .image-banner { position: relative; border-radius: 8px; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; padding: 30px; background-image: url('img/bull.jpg'); background-size: cover; background-position: center; }
     .image-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); z-index: 1; }
     .banner-logo { position: absolute; top: 20px; left: 20px; z-index: 3; display: flex; gap: 2px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
@@ -37,7 +17,7 @@
     .image-banner .btn-image { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; padding: 12px 24px; border-radius: 6px; transition: 0.2s; }
     .image-banner .btn-image:hover { background: var(--accent-hover); }
 
-    /* --- Стили для блока случайных товаров --- */
+    /* Стили для блока случайных товаров */
     .random-products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; margin-bottom: 20px; }
     .promo-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
     .promo-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); border-color: var(--accent); }
@@ -55,6 +35,7 @@
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
+    /* Адаптив */
     @media (max-width: 1100px) { .random-products-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) { .random-products-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 500px) { .random-products-grid { grid-template-columns: 1fr; } .image-banner { padding: 20px; min-height: 250px; } .image-banner h2 { font-size: 22px; } .banner-logo { top: 10px; left: 10px; } }
@@ -81,24 +62,10 @@
         <a href="contacts.html">Контакты</a>
       </nav>
       
-      <!-- НОВЫЙ БЛОК ПОИСКА -->
-      <form class="search-form" action="search.html" method="get">
-        <div class="search-input-container">
-          <input type="text" name="q" placeholder="Что ищете?" />
-          <div class="search-icons">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          </div>
-        </div>
-        <div class="search-category">
-          <select name="cat">
-            <option value="">Все категории</option>
-            <option value="Электроинструмент">Электроинструмент</option>
-            <option value="Садовая техника">Садовая техника</option>
-            <option value="Ручной инструмент">Ручной инструмент</option>
-            <option value="Крепеж">Крепеж</option>
-          </select>
-        </div>
-        <button type="submit">НАЙТИ</button>
+      <!-- ВЕРНУЛИ СТАРЫЙ ПРОСТОЙ ПОИСК -->
+      <form class="search-wrap" action="search.html" method="get">
+        <input type="text" name="q" placeholder="Поиск по каталогу..." />
+        <button type="submit">Поиск</button>
       </form>
       
       <div class="header-info">
@@ -180,7 +147,6 @@
   </div>
 
   <script>
-    // ... (скрипт остался без изменений) ...
     var allProducts = [];
     function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
     function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
