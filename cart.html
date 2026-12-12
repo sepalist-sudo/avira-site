@@ -51,6 +51,11 @@
     .cart-link:hover { background: var(--primary); color: #fff; }
     .cart-count { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 10px; }
 
+    /* Сообщение об успехе */
+    .success-message { background: #e8f5e9; border: 1px solid #a5d6a7; color: #2e7d32; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; display: none; }
+    .success-message h2 { margin-bottom: 10px; font-size: 22px; }
+    .success-message p { font-size: 15px; }
+
     @media (max-width: 900px) {
       .cart-layout { grid-template-columns: 1fr; }
       .checkout-box { position: static; }
@@ -102,7 +107,13 @@
       <a href="index.html">Главная</a> / <span>Корзина</span>
     </div>
 
-    <h1 class="page-title">Оформление заказа</h1>
+    <!-- Сообщение об успехе -->
+    <div class="success-message" id="successMessage">
+      <h2>Спасибо! Ваш заказ отправлен.</h2>
+      <p>Мы получили вашу заявку и свяжемся с вами в ближайшее время для уточнения деталей.</p>
+    </div>
+
+    <h1 class="page-title" id="pageTitle">Оформление заказа</h1>
 
     <div class="cart-layout">
       
@@ -123,7 +134,8 @@
           <!-- Скрытые поля для настройки FormSubmit -->
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/"> <!-- Куда перекинуть после успеха -->
+          <!-- ВАЖНО: _next ведет обратно на эту же страницу, но с параметром success=1 -->
+          <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
           
           <!-- Сюда JS положит список товаров в виде текста -->
           <input type="hidden" name="Состав заказа" id="orderDetailsInput" value="">
@@ -160,6 +172,10 @@
   </footer>
 
   <script>
+    // Проверяем, есть ли в URL параметр success=1
+    var urlParams = new URLSearchParams(window.location.search);
+    var isSuccess = urlParams.get('success') === '1';
+
     // Получаем корзину из памяти браузера
     function getCart() {
         var cart = localStorage.getItem('avira_cart');
@@ -209,6 +225,18 @@
         var checkoutBox = document.getElementById('checkoutBox');
         var totalSum = document.getElementById('totalSum');
 
+        // Если это страница успеха, показываем сообщение и прячем остальное
+        if (isSuccess) {
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('pageTitle').style.display = 'none';
+            checkoutBox.style.display = 'none';
+            container.innerHTML = ''; // Очищаем контейнер от товаров
+            // Очищаем память
+            localStorage.removeItem('avira_cart');
+            updateCartCount();
+            return;
+        }
+
         if (cart.length === 0) {
             container.innerHTML = '<div class="empty-cart">Ваша корзина пока пуста. Перейдите в <a href="catalog.html" style="color:var(--primary);font-weight:bold;">каталог</a>, чтобы добавить товары.</div>';
             checkoutBox.style.display = 'none';
@@ -221,7 +249,7 @@
         var total = 0;
 
         cart.forEach(function(item) {
-            // Извлекаем цену как число, убираем пробелы и запятые
+            // Извлекаем цену как число
             var priceVal = 0;
             if (item.price) {
                 var cleanPrice = String(item.price).replace(/[^0-9.,]/g, '').replace(',', '.');
@@ -231,7 +259,7 @@
             var itemTotal = priceVal * item.qty;
             total += itemTotal;
 
-            var imgSrc = item.img ? item.img : 'img/no-photo.png'; // Заглушка, если нет фото
+            var imgSrc = item.img ? item.img : 'https://via.placeholder.com/80?text=Нет+фото';
 
             html += 
               '<div class="cart-item">' +
@@ -253,7 +281,6 @@
         html += '</div>';
         container.innerHTML = html;
 
-        // Выводим итоговую сумму (округленную)
         totalSum.textContent = total.toFixed(2) + ' руб.';
     }
 
@@ -274,17 +301,10 @@
         var total = document.getElementById('totalSum').textContent;
         text += '\nИТОГО: ' + total;
 
-        // Записываем текст в скрытое поле
         document.getElementById('orderDetailsInput').value = text;
         
-        // Блокируем кнопку, чтобы не нажали дважды
         document.getElementById('submitBtn').textContent = 'Отправка...';
         document.getElementById('submitBtn').disabled = true;
-        
-        // Очищаем корзину после отправки (с задержкой, чтобы не сбить отправку формы)
-        setTimeout(function() {
-            localStorage.removeItem('avira_cart');
-        }, 2000);
     });
 
     // Инициализация при загрузке
