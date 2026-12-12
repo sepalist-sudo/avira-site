@@ -47,10 +47,6 @@
     
     .empty-cart { padding: 40px; text-align: center; color: var(--muted); font-size: 16px; background: var(--white); border-radius: 8px; border: 1px solid var(--line); }
     
-    .cart-link { display: flex; align-items: center; gap: 5px; font-weight: 700; color: var(--primary); margin-left: 15px; text-decoration: none; background: var(--light-blue); padding: 6px 12px; border-radius: 20px; transition: 0.2s;}
-    .cart-link:hover { background: var(--primary); color: #fff; }
-    .cart-count { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 10px; }
-
     /* Сообщение об успехе */
     .success-message { background: #e8f5e9; border: 1px solid #a5d6a7; color: #2e7d32; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; display: none; }
     .success-message h2 { margin-bottom: 10px; font-size: 22px; }
@@ -134,6 +130,7 @@
           <!-- Скрытые поля для настройки FormSubmit -->
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table"> <!-- Красивая таблица в письме -->
           <!-- ВАЖНО: _next ведет обратно на эту же страницу, но с параметром success=1 -->
           <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
           
@@ -172,17 +169,14 @@
   </footer>
 
   <script>
-    // Проверяем, есть ли в URL параметр success=1
     var urlParams = new URLSearchParams(window.location.search);
     var isSuccess = urlParams.get('success') === '1';
 
-    // Получаем корзину из памяти браузера
     function getCart() {
         var cart = localStorage.getItem('avira_cart');
         return cart ? JSON.parse(cart) : [];
     }
 
-    // Обновляем счетчик в шапке
     function updateCartCount() {
         var cart = getCart();
         var count = 0;
@@ -190,48 +184,39 @@
         document.getElementById('cartCount').textContent = count;
     }
 
-    // Сохраняем изменения
     function saveCart(cart) {
         localStorage.setItem('avira_cart', JSON.stringify(cart));
-        renderCart(); // Перерисовываем страницу
+        renderCart();
     }
 
-    // Изменение количества (+ / -)
     function changeQty(art, delta) {
         var cart = getCart();
         var item = cart.find(function(i) { return i.art === art; });
         if (item) {
             item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(function(i) { return i.art !== art; });
-            }
+            if (item.qty <= 0) { cart = cart.filter(function(i) { return i.art !== art; }); }
             saveCart(cart);
         }
     }
 
-    // Удаление товара
     function removeItem(art) {
         var cart = getCart();
         cart = cart.filter(function(i) { return i.art !== art; });
         saveCart(cart);
     }
 
-    // Отрисовка корзины
     function renderCart() {
         updateCartCount();
-        
         var cart = getCart();
         var container = document.getElementById('cartContainer');
         var checkoutBox = document.getElementById('checkoutBox');
         var totalSum = document.getElementById('totalSum');
 
-        // Если это страница успеха, показываем сообщение и прячем остальное
         if (isSuccess) {
             document.getElementById('successMessage').style.display = 'block';
             document.getElementById('pageTitle').style.display = 'none';
             checkoutBox.style.display = 'none';
-            container.innerHTML = ''; // Очищаем контейнер от товаров
-            // Очищаем память
+            container.innerHTML = ''; 
             localStorage.removeItem('avira_cart');
             updateCartCount();
             return;
@@ -244,21 +229,17 @@
         }
 
         checkoutBox.style.display = 'block';
-        
         var html = '<div class="cart-items">';
         var total = 0;
 
         cart.forEach(function(item) {
-            // Извлекаем цену как число
             var priceVal = 0;
             if (item.price) {
                 var cleanPrice = String(item.price).replace(/[^0-9.,]/g, '').replace(',', '.');
                 priceVal = parseFloat(cleanPrice) || 0;
             }
-            
             var itemTotal = priceVal * item.qty;
             total += itemTotal;
-
             var imgSrc = item.img ? item.img : 'https://via.placeholder.com/80?text=Нет+фото';
 
             html += 
@@ -280,11 +261,9 @@
 
         html += '</div>';
         container.innerHTML = html;
-
         totalSum.textContent = total.toFixed(2) + ' руб.';
     }
 
-    // При отправке формы собираем текстовый список товаров
     document.getElementById('orderForm').addEventListener('submit', function(e) {
         var cart = getCart();
         if (cart.length === 0) {
@@ -302,12 +281,10 @@
         text += '\nИТОГО: ' + total;
 
         document.getElementById('orderDetailsInput').value = text;
-        
         document.getElementById('submitBtn').textContent = 'Отправка...';
         document.getElementById('submitBtn').disabled = true;
     });
 
-    // Инициализация при загрузке
     window.addEventListener('DOMContentLoaded', renderCart);
   </script>
 </body>
