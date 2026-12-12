@@ -25,15 +25,36 @@
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
-    
-    /* Стили для корзины в шапке */
-    .cart-link { display: flex; align-items: center; gap: 5px; font-weight: 700; color: var(--primary); margin-left: 15px; text-decoration: none; background: var(--light-blue); padding: 6px 12px; border-radius: 20px; transition: 0.2s;}
-    .cart-link:hover { background: var(--primary); color: #fff; }
-    .cart-count { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 10px; }
 
-    @media (max-width: 1080px) { .item-card { width: calc(33.333% - 11px) !important; } }
-    @media (max-width: 768px) { .item-card { width: calc(50% - 8px) !important; } }
-    @media (max-width: 500px) { .item-card { width: 100% !important; } }
+    /* --- СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО УВЕДОМЛЕНИЯ (TOAST) --- */
+    .toast-notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1e2235;
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 8px;
+      border-left: 5px solid #2e7d32; /* Зеленая полоска успеха */
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 1000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .toast-notification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-notification strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: #a5d6a7;
+    }
   </style>
 </head>
 <body>
@@ -60,15 +81,12 @@
         <input type="text" name="q" id="qInput" placeholder="Поиск по артикулу или названию..." />
         <button type="submit">Поиск</button>
       </form>
-      <div class="header-info" style="display:flex; align-items:center;">
+      <div class="header-info">
         <div>
           <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
           <span class="hours">Офис: +375 (162) 25-72-68</span>
         </div>
-        <!-- Ссылка на корзину -->
-        <a href="cart.html" class="cart-link">
-          🛒 Корзина <span id="cartCount" class="cart-count">0</span>
-        </a>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
       </div>
     </div>
   </header>
@@ -103,6 +121,12 @@
     </div>
   </footer>
 
+  <!-- Блок для всплывающего уведомления -->
+  <div id="toast" class="toast-notification">
+    <strong>Успешно!</strong>
+    <span id="toastText">Товар добавлен в корзину</span>
+  </div>
+
   <script>
     var allProducts = [];
     var filteredProducts = [];
@@ -122,6 +146,21 @@
         document.getElementById('cartCount').textContent = count;
     }
 
+    function showToast(productName) {
+        var toast = document.getElementById('toast');
+        var toastText = document.getElementById('toastText');
+        
+        // Обрезаем длинное название, если оно не влезает
+        var displayName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
+        toastText.textContent = '"' + displayName + '" добавлен в корзину';
+        
+        toast.classList.add('show');
+        
+        setTimeout(function() {
+            toast.classList.remove('show');
+        }, 3000); // Уведомление исчезнет через 3 секунды
+    }
+
     function addToCart(productJson) {
         var product = JSON.parse(decodeURIComponent(productJson));
         var cart = getCart();
@@ -137,8 +176,8 @@
         localStorage.setItem('avira_cart', JSON.stringify(cart));
         updateCartCount();
         
-        // Визуальный отклик
-        alert('Товар "' + product.name + '" добавлен в корзину!');
+        // Вызываем красивое уведомление вместо alert
+        showToast(product.name);
     }
     // -----------------------
 
@@ -412,7 +451,6 @@
 
         var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
 
-        // Кодируем объект товара для передачи в функцию addToCart
         var productData = encodeURIComponent(JSON.stringify({
             art: p.art,
             name: p.name,
