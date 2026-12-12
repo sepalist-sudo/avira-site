@@ -14,77 +14,37 @@
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
     
-    /* НОВЫЙ СТИЛЬ ДЛЯ ПОДКАТЕГОРИЙ (СПИСОК) */
-    .subcat-list { 
-      display: grid; 
-      grid-template-columns: repeat(4, 1fr); 
-      gap: 5px 20px; 
-      margin-bottom: 25px; 
-      background: var(--white); 
-      border: 1px solid var(--line); 
-      border-radius: 8px; 
-      padding: 15px 20px;
-      max-height: 250px; /* Ограничиваем высоту */
-      overflow-y: auto; /* Добавляем скролл, если не влезает */
-    }
-    
-    .subcat-btn { 
-      background: none; 
-      border: none; 
-      color: var(--primary); 
-      font-size: 13px; 
-      font-weight: 500; 
-      cursor: pointer; 
-      text-decoration: none; 
-      text-align: left;
-      padding: 4px 0;
-      transition: 0.2s; 
-      display: block;
-    }
-    .subcat-btn:hover { 
-      color: var(--accent); 
-      text-decoration: underline;
-    }
-    .subcat-btn.active { 
-      font-weight: 800; 
-      color: var(--accent); 
-    }
-    
-    /* Кнопка "Все" на всю ширину */
-    .subcat-btn-all {
-      grid-column: 1 / -1;
-      font-weight: 800;
-      color: var(--dark);
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 8px;
-      margin-bottom: 5px;
-    }
+    .subcat-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px 20px; margin-bottom: 25px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 15px 20px; max-height: 250px; overflow-y: auto; }
+    .subcat-btn { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; text-align: left; padding: 4px 0; transition: 0.2s; display: block; }
+    .subcat-btn:hover { color: var(--accent); text-decoration: underline; }
+    .subcat-btn.active { font-weight: 800; color: var(--accent); }
+    .subcat-btn-all { grid-column: 1 / -1; font-weight: 800; color: var(--dark); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 5px; }
 
     .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
-    .results-grid { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 30px; align-items: stretch; }
+    .results-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 30px; }
     
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
 
-    /* Всплывающее уведомление */
+    /* Стили для всплывающего уведомления */
     .toast-notification {
       position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none;
     }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
-    /* Адаптив для списка подкатегорий */
-    @media (max-width: 1100px) { .item-card { width: calc(33.333% - 11px) !important; } .subcat-list { grid-template-columns: repeat(3, 1fr); } }
+    /* Адаптив */
+    @media (max-width: 1100px) { .subcat-list { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) { 
-      .item-card { width: calc(50% - 8px) !important; } 
       .subcat-list { grid-template-columns: repeat(2, 1fr); }
+      /* На телефоне список превращается в карточки */
+      .list-item { flex-direction: column; align-items: flex-start; }
+      .list-img { width: 100%; height: 200px; margin-right: 0; margin-bottom: 15px; }
+      .list-actions { width: 100%; text-align: left; align-items: flex-start; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
     }
-    @media (max-width: 500px) { 
-      .item-card { width: 100% !important; } 
-      .subcat-list { grid-template-columns: 1fr; max-height: 200px; }
-    }
+    @media (max-width: 500px) { .subcat-list { grid-template-columns: 1fr; max-height: 200px; } }
   </style>
 </head>
 <body>
@@ -135,11 +95,13 @@
       </div>
     </div>
 
-    <!-- Панель подкатегорий (теперь выглядит как список) -->
     <div class="subcat-list" id="subcatList"></div>
 
     <div class="status-box" id="statusBox">Подождите, загружаем прайс-листы...</div>
-    <div class="results-grid" id="resultsGrid"></div>
+    
+    <!-- КОНТЕЙНЕР ДЛЯ СПИСКА -->
+    <div class="results-list" id="resultsList"></div>
+    
     <div class="load-more-wrap" id="moreWrap" style="display:none;">
       <button type="button" class="btn-more" onclick="showMore()">Показать еще товары</button>
     </div>
@@ -281,16 +243,14 @@
       if (cat) {
         var uniqueSubcats = [];
         filteredProducts.forEach(function(p) { if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) { uniqueSubcats.push(p.cat2); } });
-        uniqueSubcats.sort(); // СОРТИРОВКА ПО АЛФАВИТУ
+        uniqueSubcats.sort();
 
-        // Кнопка "Все"
         var allBtn = document.createElement('a');
         allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
         allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
         allBtn.textContent = 'Показать все подкатегории';
         subcatList.appendChild(allBtn);
 
-        // Остальные подкатегории
         uniqueSubcats.forEach(function(sc) {
           var btn = document.createElement('a');
           btn.href = 'search.html?cat=' + encodeURIComponent(cat) + '&subcat=' + encodeURIComponent(sc);
@@ -304,41 +264,63 @@
       
       document.getElementById('statusBox').style.display = 'none';
       shownCount = 0;
-      document.getElementById('resultsGrid').innerHTML = '';
+      document.getElementById('resultsList').innerHTML = '';
       showMore();
     }
 
     function showMore() {
-      var grid = document.getElementById('resultsGrid');
+      var list = document.getElementById('resultsList');
       var toShow = filteredProducts.slice(shownCount, shownCount + PAGE_SIZE);
       
       toShow.forEach(function(p) {
         var card = document.createElement('div');
-        card.className = 'item-card';
+        card.className = 'list-item';
         
-        card.style.width = 'calc(25% - 12px)'; card.style.minWidth = '240px'; card.style.boxSizing = 'border-box'; card.style.display = 'flex'; card.style.flexDirection = 'column'; card.style.backgroundColor = '#fff'; card.style.border = '1px solid #d1d6e8'; card.style.borderRadius = '8px'; card.style.padding = '14px';
+        // Стили для строки списка
+        card.style.display = 'flex';
+        card.style.alignItems = 'center';
+        card.style.gap = '20px';
+        card.style.background = '#fff';
+        card.style.border = '1px solid #d1d6e8';
+        card.style.borderRadius = '8px';
+        card.style.padding = '15px';
         
+        // 1. Картинка
         var imgHtml = p.img ? '<img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-        var imgWrapStyle = "height: 170px; min-height: 170px; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-bottom: 1px solid #f1f5f9; border-radius: 4px; margin-bottom: 10px; padding: 5px;";
-        var priceHtml = p.price ? '<div style="font-size: 18px; font-weight: 900; color: #2e7d32; margin: 10px 0 15px 0;">' + p.price + ' руб.</div>' : '<div style="font-size: 13px; font-weight: 600; color: #94a3b8; margin: 10px 0 15px 0;">Цена по запросу</div>';
+        
+        // 2. Блок с информацией
         var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
+        var descHtml = p.desc ? '<div style="font-size: 12px; color: #64748b; margin-top: 5px;">' + p.desc + '</div>' : '';
 
+        // 3. Блок с ценой и кнопкой
+        var priceHtml = p.price ? '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' : '<div style="font-size: 14px; font-weight: 600; color: #94a3b8;">Цена по запросу</div>';
+        
         var productData = encodeURIComponent(JSON.stringify({ art: p.art, name: p.name, price: p.price, img: p.img, brand: p.brand }));
 
         card.innerHTML = 
-          '<div style="flex-grow: 1; display: flex; flex-direction: column;">' +
-            '<div style="' + imgWrapStyle + '">' + imgHtml + '</div>' +
-            '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px;">' +
-              '<span style="background: #eaecf5; color: #3b4a7a; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
-              '<span style="color: #6a7a8a; font-family: monospace; font-size: 11.5px;">' + (p.art || '') + '</span>' +
-            '</div>' +
-            '<div style="font-size: 11px; color: #94a3b8; margin-bottom: 4px;">' + catDisplay + '</div>' +
-            '<div style="font-size: 14px; font-weight: 700; color: #1e2235; margin-bottom: 6px; line-height: 1.3; flex-grow: 1;">' + p.name + '</div>' +
-            priceHtml +
+          // Левая колонка: Картинка
+          '<div class="list-img" style="width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; padding: 5px;">' + 
+            imgHtml + 
           '</div>' +
-          '<button onclick="addToCart(\'' + productData + '\')" style="display: block; width: 100%; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s; margin-top: auto;">Добавить в корзину</button>';
+          
+          // Центральная колонка: Информация
+          '<div style="flex-grow: 1; display: flex; flex-direction: column;">' +
+            '<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">' +
+              '<span style="background: #eaecf5; color: #3b4a7a; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
+              '<span style="color: #94a3b8; font-size: 12px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + (p.art || '') + '</span></span>' +
+            '</div>' +
+            '<div style="font-size: 16px; font-weight: 700; color: #1e2235; line-height: 1.3;">' + p.name + '</div>' +
+            '<div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">' + catDisplay + '</div>' +
+            descHtml +
+          '</div>' +
+
+          // Правая колонка: Цена и кнопка
+          '<div class="list-actions" style="width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center;">' +
+            priceHtml +
+            '<button onclick="addToCart(\'' + productData + '\')" style="margin-top: 10px; width: 100%; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
+          '</div>';
         
-        grid.appendChild(card);
+        list.appendChild(card);
       });
       shownCount += toShow.length;
       if (shownCount < filteredProducts.length) { document.getElementById('moreWrap').style.display = 'block'; } else { document.getElementById('moreWrap').style.display = 'none'; }
