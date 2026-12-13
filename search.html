@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Поиск товаров по каталогу — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
-    .breadcrumbs a { color: var(--primary); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
     .breadcrumbs a:hover { text-decoration: underline; }
     
     .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
@@ -29,6 +30,10 @@
     .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 0; padding: 5px; border: 1px solid #f1f5f9; }
     .list-info { flex-grow: 1; display: flex; flex-direction: column; }
     .list-actions { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+    
+    /* ЦВЕТ ЦЕНЫ ИЗМЕНЕН НА ФИОЛЕТОВО-СЕРЫЙ */
+    .list-price { font-size: 20px; font-weight: 900; color: #55435e; }
+    .list-price-none { font-size: 14px; font-weight: 600; color: #94a3b8; }
     
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
     .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 0; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
@@ -118,11 +123,9 @@
     <span id="toastText">Товар добавлен в корзину</span>
   </div>
 
-  <!-- ПОДКЛЮЧАЕМ ОБЩИЕ СКРИПТЫ -->
   <script src="js/cart.js"></script>
   <script src="js/catalog.js"></script>
   
-  <!-- УНИКАЛЬНЫЙ СКРИПТ ДЛЯ СТРАНИЦЫ ПОИСКА -->
   <script>
     window.allProducts = [];
     var filteredProducts = [];
@@ -139,7 +142,6 @@
       document.getElementById('qInput').value = qParam; 
       if (catParam) { document.getElementById('breadcrumbCat').textContent = catParam; }
 
-      // Загружаем товары через общую функцию
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
         
@@ -150,7 +152,7 @@
           var bf = document.getElementById('brandFilter');
           brands.forEach(function(b) { var opt = document.createElement('option'); opt.value = b; opt.textContent = b; bf.appendChild(opt); });
           
-          runSearch(); // Запускаем поиск после загрузки
+          runSearch();
         } else { 
           document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>'; 
         }
@@ -163,7 +165,7 @@
       var cat = new URLSearchParams(window.location.search).get('cat') || ''; 
       var subcat = new URLSearchParams(window.location.search).get('subcat') || '';
 
-        filteredProducts = allProducts.filter(function(p) {
+      filteredProducts = allProducts.filter(function(p) {
         var matchCat = !cat || (p.cat1 || '').toLowerCase().indexOf(cat.toLowerCase()) !== -1 || (p.cat2 || '').toLowerCase().indexOf(cat.toLowerCase()) !== -1;
         var matchSubcat = !subcat || (p.cat2 || '').toLowerCase() === subcat.toLowerCase();
         var matchQ = !q || (p.name || '').toLowerCase().indexOf(q) !== -1 || (p.art || '').toLowerCase().indexOf(q) !== -1 || (p.brand || '').toLowerCase().indexOf(q) !== -1;
@@ -212,9 +214,14 @@
         card.className = 'list-item';
         
         var imgHtml = p.img ? '<a href="product.html?art=' + encodeURIComponent(p.art) + '"><img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-        var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
+        var catDisplay = (p.cat1 || p.cat2) ? (p.cat1 || '') + ' / ' + (p.cat2 || '') : 'Разное';
         var descHtml = p.desc ? '<div style="font-size: 12px; color: #64748b; margin-top: 5px;">' + p.desc + '</div>' : '';
-        var priceHtml = (p.price && p.price !== '0' && p.price !== '0.00') ? '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' : '<div style="font-size: 14px; font-weight: 600; color: #94a3b8;">Цена по запросу</div>';
+        
+        // ЦВЕТ ЦЕНЫ ИЗМЕНЕН НА ФИОЛЕТОВО-СЕРЫЙ
+        var priceHtml = (p.price && p.price !== '0' && p.price !== '0.00') 
+          ? '<div class="list-price">' + p.price + ' руб.</div>' 
+          : '<div class="list-price-none">Цена по запросу</div>';
+          
         var safeArt = (p.art || '').replace(/'/g, "\\'");
 
         card.innerHTML = 
@@ -230,8 +237,7 @@
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            // Передаем массив window.allProducts
-            '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s; width: 100%;">В корзину</button>' +
           '</div>';
         
         list.appendChild(card);
