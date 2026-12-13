@@ -9,12 +9,16 @@
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); }
     .breadcrumbs a:hover { text-decoration: underline; }
+    
     .page-head { margin-bottom: 20px; margin-top: 20px; }
     .page-head h1 { font-size: 26px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
     .page-head p { font-size: 14px; color: var(--muted); }
+    
     .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; padding-bottom: 30px; }
-    .b-card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 18px 14px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .15s, transform .15s, box-shadow .15s; text-decoration: none; }
+    
+    .b-card { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 18px 14px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .15s, transform .15s, box-shadow .15s; text-decoration: none; }
     .b-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.05); }
+    
     .b-name { font-size: 17px; font-weight: 900; color: var(--dark); letter-spacing: .3px; margin-bottom: 6px; display: block; }
     .b-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; flex-grow: 1; }
     .b-link { font-size: 12px; font-weight: 700; color: var(--accent); }
@@ -56,10 +60,12 @@
 
   <div class="container">
     <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Торговые марки и бренды</span></div>
+    
     <div class="page-head">
       <h1>Бренды и торговые марки в нашем ассортименте</h1>
       <p>Нажмите на любую карточку бренда, чтобы отправить запрос на прайс или счет по безналичному расчету</p>
     </div>
+    
     <div class="brands-grid">
       <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MAKITA" class="b-card"><span class="b-name">MAKITA</span><span class="b-desc">Профессиональный электроинструмент, оснастка и запчасти</span><span class="b-link">Запросить счет →</span></a>
       <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BOSCH" class="b-card"><span class="b-name">BOSCH</span><span class="b-desc">Электроинструмент, оснастка и запасные части</span><span class="b-link">Запросить счет →</span></a>
@@ -100,6 +106,7 @@
       <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
     </div>
   </footer>
+  
   <script>
     window.addEventListener('DOMContentLoaded', function() {
       var cart = localStorage.getItem('avira_cart');
