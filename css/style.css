@@ -17,12 +17,28 @@
 }
 
 /* =========================================
-   СБРОС И БАЗОВЫЕ СТИЛИ
+   СБРОС И БАЗОВЫЕ СТИЛИ + ПРИЛИПАЮЩИЙ ПОДВАЛ
    ========================================= */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; overflow-y: scroll; }
+
+html { height: 100%; }
+
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+  background: var(--bg); 
+  color: var(--text); 
+  line-height: 1.5; 
+  overflow-y: scroll; 
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 a { text-decoration: none; color: inherit; }
-.container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 16px; width: 100%; }
+
+/* Основной контейнер растягивается, выталкивая подвал вниз */
+body > .container { flex: 1 0 auto; }
 
 /* =========================================
    ВЕРХНЯЯ ПАНЕЛЬ И ШАПКА
@@ -58,7 +74,7 @@ a { text-decoration: none; color: inherit; }
 .header-info a { color: var(--accent); font-weight: 700; }
 
 /* =========================================
-   КОРЗИНА В ШАПКЕ (БЕЗ СКРУГЛЕНИЙ)
+   КОРЗИНА В ШАПКЕ
    ========================================= */
 .cart-link { display: flex; align-items: center; gap: 5px; font-weight: 700; color: var(--primary); text-decoration: none; background: #f1f5f9; padding: 8px 14px; border-radius: 0; transition: 0.2s; white-space: nowrap; border: 1px solid transparent; }
 .cart-link:hover { background: #fff; border-color: var(--primary); }
@@ -76,12 +92,6 @@ a { text-decoration: none; color: inherit; }
 .partner-arrow { font-size: 18px; font-weight: bold; margin-left: 10px; transition: transform 0.2s; }
 .partner-link:hover .partner-arrow { transform: translateX(5px); }
 
-@media (max-width: 768px) {
-  .partner-link { flex-direction: column; gap: 5px; text-align: center; }
-  .partner-text { font-size: 13px; }
-  .partner-arrow { display: none; }
-}
-
 /* =========================================
    ОСНОВНАЯ СЕТКА И САЙДБАР
    ========================================= */
@@ -97,7 +107,7 @@ a { text-decoration: none; color: inherit; }
 .content-col { display: flex; flex-direction: column; gap: 20px; }
 
 /* =========================================
-   БЛОКИ, БАННЕРЫ И КНОПКИ (БЕЗ СКРУГЛЕНИЙ)
+   БЛОКИ, БАННЕРЫ И КНОПКИ
    ========================================= */
 .hero-box { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; border-radius: 0; padding: 34px 36px; position: relative; overflow: hidden; }
 .hero-badge { display: inline-block; background: rgba(124, 82, 149, 0.2); color: #e2e8f0; border: 1px solid rgba(124, 82, 149, 0.4); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 0; margin-bottom: 14px; }
@@ -128,7 +138,33 @@ a { text-decoration: none; color: inherit; }
 .dir-more { font-size: 13px; font-weight: 700; color: var(--dark); }
 .dir-card:hover .dir-more { color: var(--accent); }
 
-footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13px; margin-top: 40px; }
+/* =========================================
+   ПОДВАЛ (ПРИЖАТ К НИЗУ)
+   ========================================= */
+footer { 
+  background: var(--dark); 
+  color: #94a3b8; 
+  padding: 24px 0; 
+  font-size: 13px; 
+  margin-top: 40px; 
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ЛОГОТИПЫ БРЕНДОВ
+   ========================================= */
+.b-logo { 
+  height: 70px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: flex-start; 
+  margin-bottom: 15px; 
+}
+.b-logo img { 
+  max-height: 100%; 
+  max-width: 100%; 
+  object-fit: contain; 
+}
 
 /* =========================================
    АДАПТИВНОСТЬ
@@ -159,24 +195,8 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
   .hero-box { padding: 24px 20px; } 
   .hero-box h1 { font-size: 22px; } 
   .results-grid, .screenshot-grid { grid-template-columns: 1fr !important; }
-}
-/* --- ПРИЛИПАЮЩИЙ ПОДВАЛ --- */
-html {
-  height: 100%;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* Основной контейнер с контентом будет растягиваться на все свободное место */
-body > .container {
-  flex: 1 0 auto;
-}
-
-/* Подвал остается своего размера и не сжимается */
-footer {
-  flex-shrink: 0;
+  
+  .partner-link { flex-direction: column; gap: 5px; text-align: center; }
+  .partner-text { font-size: 13px; }
+  .partner-arrow { display: none; }
 }
