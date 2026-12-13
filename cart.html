@@ -109,6 +109,7 @@
 
     <h1 class="page-title">Ваша корзина</h1>
 
+    <!-- Экран успеха (показывается, если в URL есть ?success=1) -->
     <div id="successBlock" class="success-message">
       <h2>Спасибо! Ваш заказ отправлен.</h2>
       <p>Менеджер свяжется с вами в ближайшее время для подтверждения.</p>
@@ -125,12 +126,14 @@
           <div class="total-price" id="cartTotal">0 руб.</div>
         </div>
         
-        <!-- Указываем action и method для страховки (обычная отправка) -->
+        <!-- СТАНДАРТНАЯ ФОРМА (Без AJAX) -->
         <form id="orderForm" action="https://formsubmit.co/aviragrupp@mail.ru" method="POST">
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
+          <!-- Ссылка, куда вернется юзер после отправки -->
           <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
+          
           <input type="hidden" name="orderDetailsInput" id="orderDetailsInput" value="">
 
           <div class="form-group">
@@ -172,12 +175,15 @@
   <script src="js/cart.js"></script>
   
   <script>
+    // 1. Проверяем, вернулся ли пользователь после успешной отправки
     if (window.location.search.indexOf('success=1') !== -1) {
       localStorage.removeItem('avira_cart');
       document.getElementById('cartLayout').style.display = 'none';
       document.getElementById('successBlock').style.display = 'block';
       document.querySelector('.page-title').style.display = 'none';
+      updateCartCount();
     } else {
+      // 2. Обычная загрузка страницы
       window.addEventListener('DOMContentLoaded', function() {
         updateCartCount();
         renderCart();
@@ -248,12 +254,14 @@
     function initForm() {
       var form = document.getElementById('orderForm');
       
+      // Перехватываем отправку ТОЛЬКО чтобы подставить список товаров
       form.addEventListener('submit', function(e) {
-        // Блокируем стандартную отправку, чтобы попробовать AJAX
-        e.preventDefault();
-        
         var cart = getCart();
-        if (cart.length === 0) return;
+        
+        if (cart.length === 0) {
+          e.preventDefault(); // Не отправляем пустую форму
+          return;
+        }
 
         var submitBtn = document.getElementById('submitBtn');
         submitBtn.disabled = true;
@@ -264,44 +272,10 @@
           details += '• ' + (item.name || 'Товар') + ' (Арт: ' + (item.art || '') + ')\n';
           details += '  ' + item.qty + ' шт. x ' + (item.price || '0') + ' руб.\n\n';
         });
+        
+        // Подставляем данные в скрытое поле. 
+        // preventDefault() НЕ ВЫЗЫВАЕМ, поэтому форма отправится сама!
         document.getElementById('orderDetailsInput').value = details;
-
-        var formData = new FormData(form);
-
-        // Создаем контроллер для отмены запроса, если он зависнет (15 сек)
-        var controller = new AbortController();
-        var timeoutId = setTimeout(function() { controller.abort(); }, 15000);
-
-        fetch('https://formsubmit.co/ajax/aviragrupp@mail.ru', {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' },
-          signal: controller.signal
-        })
-        .then(function(response) {
-          clearTimeout(timeoutId);
-          if (response.ok) {
-            return response.json();
-          } else {
-            throw new Error('Ошибка сервера: ' + response.status);
-          }
-        })
-        .then(function(data) {
-          // Если дошли сюда — заказ улетел
-          localStorage.removeItem('avira_cart');
-          document.getElementById('cartLayout').style.display = 'none';
-          document.getElementById('successBlock').style.display = 'block';
-          document.querySelector('.page-title').style.display = 'none';
-          updateCartCount();
-        })
-        .catch(function(error) {
-          clearTimeout(timeoutId);
-          console.warn('AJAX не сработал:', error);
-          
-          // СТРАХОВКА: Если AJAX упал или завис, отправляем форму обычным способом (с перезагрузкой)
-          alert('Происходит перенаправление на страницу подтверждения...');
-          form.submit(); // Это вызовет обычную отправку (сработает action="https://formsubmit.co/...")
-        });
       });
     }
   </script>
