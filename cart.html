@@ -3,62 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Корзина — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <title>Корзина и оформление заказа — ЧТУП «АвираГруппСтрой»</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
-    .breadcrumbs a { color: var(--primary); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
     .breadcrumbs a:hover { text-decoration: underline; }
-    
-    .page-title { font-size: 26px; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
-    
-    .cart-layout { display: grid; grid-template-columns: 1fr 350px; gap: 20px; align-items: start; margin-bottom: 50px; }
-    
-    /* Список товаров */
-    .cart-items { background: var(--white); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
-    .cart-item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid var(--line); gap: 15px; }
-    .cart-item:last-child { border-bottom: none; }
-    
-    .cart-img { width: 80px; height: 80px; object-fit: contain; background: #f8fafc; border-radius: 0; flex-shrink: 0; border: 1px solid #f1f5f9; }
-    .cart-info { flex-grow: 1; }
-    .cart-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
-    .cart-art { font-size: 12px; color: var(--muted); font-family: monospace; }
-    .cart-price { font-size: 16px; font-weight: 900; color: #2e7d32; margin-top: 5px; }
-    
-    .cart-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-    .qty-btn { background: var(--light-blue); border: 1px solid var(--line); width: 28px; height: 28px; border-radius: 0; cursor: pointer; font-weight: bold; font-size: 16px; color: var(--primary); transition: 0.2s; }
-    .qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .qty-val { font-weight: 700; min-width: 20px; text-align: center; }
-    .remove-btn { background: none; border: none; color: #d92b2b; font-size: 12px; cursor: pointer; margin-left: 10px; text-decoration: underline; }
-    
-    /* Блок оформления */
-    .checkout-box { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 20px; position: sticky; top: 100px; }
-    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
-    .total-label { font-size: 15px; color: var(--muted); }
-    .total-price { font-size: 22px; font-weight: 900; color: var(--dark); }
-    
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 0; font-family: inherit; font-size: 14px; outline: none; }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
-    
-    .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 0; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; margin-top: 10px; }
-    .btn-submit:hover { background: var(--accent-hover); }
-    
-    .empty-cart { padding: 40px; text-align: center; color: var(--muted); font-size: 16px; background: var(--white); border-radius: 0; border: 1px solid var(--line); }
-    
-    /* Сообщение об успехе */
-    .success-message { background: #e8f5e9; border: 1px solid #a5d6a7; color: #2e7d32; padding: 30px; border-radius: 0; text-align: center; margin-bottom: 30px; display: none; }
-    .success-message h2 { margin-bottom: 10px; font-size: 22px; }
-    .success-message p { font-size: 15px; }
 
-    @media (max-width: 900px) {
+    .page-title { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
+    
+    .cart-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; margin-bottom: 50px; align-items: start; }
+    
+    .cart-items { background: #fff; border: 1px solid var(--line); border-radius: 0; }
+    .cart-item { display: flex; align-items: center; gap: 20px; padding: 15px 20px; border-bottom: 1px solid var(--line); }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-img { width: 80px; height: 80px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border: 1px solid #f1f5f9; }
+    .cart-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .cart-info { flex-grow: 1; min-width: 0; }
+    .cart-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .cart-art { font-size: 12px; color: var(--muted); }
+    .cart-price { font-size: 16px; font-weight: 900; color: #2e7d32; margin-top: 6px; }
+    
+    .cart-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .qty-btn { width: 32px; height: 32px; background: var(--primary); color: #fff; border: none; border-radius: 0; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .qty-btn:hover { background: var(--primary-hover); }
+    .qty-val { width: 40px; text-align: center; font-size: 15px; font-weight: 700; color: var(--dark); }
+    .remove-btn { background: none; border: none; color: #ef4444; font-size: 20px; cursor: pointer; padding: 0 10px; transition: 0.2s; }
+    .remove-btn:hover { color: #dc2626; transform: scale(1.1); }
+
+    .checkout-box { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 24px; position: sticky; top: 100px; }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .total-label { font-size: 15px; font-weight: 700; color: var(--muted); }
+    .total-price { font-size: 24px; font-weight: 900; color: var(--dark); }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0; font-family: inherit; font-size: 14px; transition: 0.2s; box-sizing: border-box; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    
+    .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 0; padding: 15px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; }
+    .btn-submit:hover { background: var(--accent-hover); }
+    .btn-submit:disabled { background: var(--muted); cursor: not-allowed; }
+    
+    .empty-cart { padding: 50px 20px; text-align: center; background: #fff; border: 1px solid var(--line); }
+    .empty-cart h2 { font-size: 22px; color: var(--dark); margin-bottom: 10px; font-weight: 800; }
+    .empty-cart p { color: var(--muted); margin-bottom: 20px; }
+    .empty-cart a { display: inline-block; background: var(--primary); color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; transition: 0.2s; }
+    .empty-cart a:hover { background: var(--primary-hover); }
+    
+    .success-message { display: none; padding: 40px; text-align: center; background: #f0fdf4; border: 1px solid #bbf7d0; margin-bottom: 40px; }
+    .success-message h2 { color: #166534; font-size: 24px; margin-bottom: 10px; font-weight: 800; }
+    .success-message p { color: #15803d; font-size: 15px; }
+
+    @media (max-width: 980px) {
       .cart-layout { grid-template-columns: 1fr; }
       .checkout-box { position: static; }
     }
-    @media (max-width: 500px) {
-      .cart-item { flex-direction: column; align-items: flex-start; }
-      .cart-img { width: 100%; height: 150px; }
+    @media (max-width: 600px) {
+      .cart-item { flex-wrap: wrap; }
+      .cart-controls { width: 100%; justify-content: space-between; margin-top: 10px; }
     }
   </style>
 </head>
@@ -83,17 +87,15 @@
         <a href="contacts.html">Контакты</a>
       </nav>
       <form class="search-wrap" action="search.html" method="get">
-        <input type="text" name="q" placeholder="Поиск по артикулу или названию..." />
+        <input type="text" name="q" placeholder="Поиск по каталогу..." />
         <button type="submit">Поиск</button>
       </form>
-      <div class="header-info" style="display:flex; align-items:center;">
+      <div class="header-info">
         <div>
           <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
           <span class="hours">Офис: +375 (162) 25-72-68</span>
         </div>
-        <a href="cart.html" class="cart-link">
-          🛒 Корзина <span id="cartCount" class="cart-count">0</span>
-        </a>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
       </div>
     </div>
   </header>
@@ -103,34 +105,32 @@
       <a href="index.html">Главная</a> / <span>Корзина</span>
     </div>
 
-    <!-- Сообщение об успехе -->
-    <div class="success-message" id="successMessage">
+    <h1 class="page-title">Ваша корзина</h1>
+
+    <div id="successBlock" class="success-message">
       <h2>Спасибо! Ваш заказ отправлен.</h2>
-      <p>Мы получили вашу заявку и свяжемся с вами в ближайшее время для уточнения деталей.</p>
+      <p>Менеджер свяжется с вами в ближайшее время для подтверждения.</p>
+      <br>
+      <a href="catalog.html" style="display:inline-block; background:var(--primary); color:#fff; padding:10px 20px; text-decoration:none; font-weight:700;">Вернуться в каталог</a>
     </div>
 
-    <h1 class="page-title" id="pageTitle">Оформление заказа</h1>
+    <div class="cart-layout" id="cartLayout">
+      <div class="cart-items" id="cartItems">
+        <!-- Сюда рендерятся товары -->
+      </div>
 
-    <div class="cart-layout">
-      
-      <!-- ЛЕВАЯ ЧАСТЬ: СПИСОК ТОВАРОВ -->
-      <div id="cartContainer"></div>
-
-      <!-- ПРАВАЯ ЧАСТЬ: ФОРМА -->
       <div class="checkout-box" id="checkoutBox">
         <div class="total-row">
-          <span class="total-label">Итого:</span>
-          <span class="total-price" id="totalSum">0 руб.</span>
+          <div class="total-label">Итого к оплате:</div>
+          <div class="total-price" id="cartTotal">0 руб.</div>
         </div>
-
-        <!-- ФОРМА ОТПРАВКИ НА ПОЧТУ -->
-        <form action="https://formsubmit.co/aviragrupp@mail.ru" method="POST" id="orderForm">
+        
+        <form id="orderForm">
+          <!-- Скрытые поля для FormSubmit -->
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table"> 
-          <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
-          
-          <input type="hidden" name="Состав заказа" id="orderDetailsInput" value="">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="orderDetailsInput" id="orderDetailsInput" value="">
 
           <div class="form-group">
             <label>Ваше имя *</label>
@@ -138,21 +138,26 @@
           </div>
           <div class="form-group">
             <label>Телефон *</label>
-            <input type="tel" name="Телефон" required placeholder="+375 (29) 000-00-00">
+            <input type="tel" name="Телефон" required placeholder="+375 (__) ___-__-__">
           </div>
           <div class="form-group">
-            <label>Название организации</label>
-            <input type="text" name="Компания" placeholder="ООО Стройка">
+            <label>Email (необязательно)</label>
+            <input type="email" name="Email" placeholder="email@example.com">
           </div>
           <div class="form-group">
-            <label>Комментарий</label>
-            <textarea name="Комментарий" rows="3" placeholder="Адрес доставки или ваши пожелания..."></textarea>
+            <label>Комментарий к заказу</label>
+            <textarea name="Комментарий" placeholder="Адрес доставки, пожелания и т.д."></textarea>
           </div>
-
+          
           <button type="submit" class="btn-submit" id="submitBtn">Отправить заказ</button>
         </form>
       </div>
+    </div>
 
+    <div id="emptyBlock" class="empty-cart" style="display: none;">
+      <h2>Ваша корзина пока пуста</h2>
+      <p>Перейдите в каталог, чтобы выбрать нужные товары.</p>
+      <a href="catalog.html">Перейти в каталог</a>
     </div>
   </div>
 
@@ -163,156 +168,135 @@
     </div>
   </footer>
 
+  <!-- ПОДКЛЮЧАЕМ ОБЩИЙ СКРИПТ КОРЗИНЫ -->
+  <script src="js/cart.js"></script>
+  
+  <!-- УНИКАЛЬНЫЙ СКРИПТ ДЛЯ СТРАНИЦЫ КОРЗИНЫ -->
   <script>
-    var urlParams = new URLSearchParams(window.location.search);
-    var isSuccess = urlParams.get('success') === '1';
-
-    function getCart() {
-        var cart = localStorage.getItem('avira_cart');
-        return cart ? JSON.parse(cart) : [];
-    }
-
-    function updateCartCount() {
-        var cart = getCart();
-        var count = 0;
-        cart.forEach(function(item) { count += item.qty; });
-        document.getElementById('cartCount').textContent = count;
-    }
-
-    function saveCart(cart) {
-        localStorage.setItem('avira_cart', JSON.stringify(cart));
-        renderCart();
-    }
-
-    function changeQty(art, delta) {
-        var cart = getCart();
-        var item = cart.find(function(i) { return i.art === art; });
-        if (item) {
-            item.qty += delta;
-            if (item.qty <= 0) { cart = cart.filter(function(i) { return i.art !== art; }); }
-            saveCart(cart);
-        }
-    }
-
-    function removeItem(art) {
-        var cart = getCart();
-        cart = cart.filter(function(i) { return i.art !== art; });
-        saveCart(cart);
-    }
-
-    function renderCart() {
+    // Проверка на успешную отправку (если юзер вернулся по ссылке ?success=1)
+    if (window.location.search.indexOf('success=1') !== -1) {
+      localStorage.removeItem('avira_cart'); // Очищаем корзину
+      document.getElementById('cartLayout').style.display = 'none';
+      document.getElementById('successBlock').style.display = 'block';
+      document.querySelector('.page-title').style.display = 'none';
+    } else {
+      // Обычная загрузка страницы
+      window.addEventListener('DOMContentLoaded', function() {
         updateCartCount();
-        var cart = getCart();
-        var container = document.getElementById('cartContainer');
-        var checkoutBox = document.getElementById('checkoutBox');
-        var totalSum = document.getElementById('totalSum');
-
-        if (isSuccess) {
-            document.getElementById('successMessage').style.display = 'block';
-            document.getElementById('pageTitle').style.display = 'none';
-            checkoutBox.style.display = 'none';
-            container.innerHTML = ''; 
-            return;
-        }
-
-        if (cart.length === 0) {
-            container.innerHTML = '<div class="empty-cart">Ваша корзина пока пуста. Перейдите в <a href="catalog.html" style="color:var(--primary);font-weight:bold;">каталог</a>, чтобы добавить товары.</div>';
-            checkoutBox.style.display = 'none';
-            return;
-        }
-
-        checkoutBox.style.display = 'block';
-        var html = '<div class="cart-items">';
-        var total = 0;
-
-        cart.forEach(function(item) {
-            var priceVal = 0;
-            var priceDisplay = 'По запросу';
-            
-            if (item.price) {
-                var cleanPrice = String(item.price).replace(/[^0-9.,]/g, '').replace(',', '.');
-                priceVal = parseFloat(cleanPrice) || 0;
-                priceDisplay = item.price + ' руб.';
-            }
-            
-            var itemTotal = priceVal * item.qty;
-            total += itemTotal;
-            var imgSrc = item.img ? item.img : 'https://via.placeholder.com/80?text=Нет+фото';
-
-            html += 
-              '<div class="cart-item">' +
-                '<img src="' + imgSrc + '" class="cart-img" onerror="this.src=\'https://via.placeholder.com/80?text=Нет+фото\'">' +
-                '<div class="cart-info">' +
-                  '<div class="cart-name">' + item.name + '</div>' +
-                  '<div class="cart-art">Артикул: ' + item.art + '</div>' +
-                  '<div class="cart-price">' + priceDisplay + '</div>' +
-                  '<div class="cart-controls">' +
-                    '<button class="qty-btn" onclick="changeQty(\'' + item.art + '\', -1)">-</button>' +
-                    '<span class="qty-val">' + item.qty + '</span>' +
-                    '<button class="qty-btn" onclick="changeQty(\'' + item.art + '\', 1)">+</button>' +
-                    '<button class="remove-btn" onclick="removeItem(\'' + item.art + '\')">Удалить</button>' +
-                  '</div>' +
-                '</div>' +
-              '</div>';
-        });
-
-        html += '</div>';
-        container.innerHTML = html;
-        totalSum.textContent = total.toFixed(2) + ' руб.';
+        renderCart();
+        initForm();
+      });
     }
 
-    // ОТПРАВКА С ЗАГОЛОВКОМ ACCEPT
-    document.getElementById('orderForm').addEventListener('submit', function(e) {
-        e.preventDefault(); 
+    // Вспомогательная функция для безопасного парсинга цены
+    function getNumericPrice(priceStr) {
+      if (!priceStr) return 0;
+      // Убираем все кроме цифр, точки и запятой. Заменяем запятую на точку.
+      var cleaned = String(priceStr).replace(/\s/g, '').replace(',', '.');
+      var num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
+    }
+
+    // Функция рендера корзины (вызывается из js/cart.js при изменениях)
+    window.renderCart = function() {
+      var cart = getCart();
+      var container = document.getElementById('cartItems');
+      var emptyBlock = document.getElementById('emptyBlock');
+      var cartLayout = document.getElementById('cartLayout');
+
+      if (cart.length === 0) {
+        cartLayout.style.display = 'none';
+        emptyBlock.style.display = 'block';
+        return;
+      }
+
+      cartLayout.style.display = 'grid';
+      emptyBlock.style.display = 'none';
+      container.innerHTML = '';
+
+      var total = 0;
+
+      cart.forEach(function(item) {
+        var priceNum = getNumericPrice(item.price);
+        var itemTotal = priceNum * item.qty;
+        total += itemTotal;
+
+        var safeArt = (item.art || '').replace(/'/g, "\\'");
+        var imgHtml = item.img 
+          ? '<img src="' + item.img + '" onerror="this.style.display=\'none\'">' 
+          : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
+        
+        var priceText = priceNum > 0 ? itemTotal + ' руб.' : 'По запросу';
+
+        var div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = 
+          '<div class="cart-img">' + imgHtml + '</div>' +
+          '<div class="cart-info">' +
+            '<div class="cart-name">' + (item.name || 'Товар') + '</div>' +
+            '<div class="cart-art">Арт: ' + (item.art || '') + ' | ' + (item.brand || '') + '</div>' +
+            '<div class="cart-price">' + priceText + '</div>' +
+          '</div>' +
+          '<div class="cart-controls">' +
+            '<button class="qty-btn" onclick="changeQty(\'' + safeArt + '\', -1)">−</button>' +
+            '<div class="qty-val">' + item.qty + '</div>' +
+            '<button class="qty-btn" onclick="changeQty(\'' + safeArt + '\', 1)">+</button>' +
+            '<button class="remove-btn" onclick="removeItem(\'' + safeArt + '\')" title="Удалить">×</button>' +
+          '</div>';
+        container.appendChild(div);
+      });
+
+      document.getElementById('cartTotal').textContent = total > 0 ? total + ' руб.' : 'По запросу';
+    };
+
+    // Инициализация и отправка формы
+    function initForm() {
+      var form = document.getElementById('orderForm');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
         
         var cart = getCart();
-        if (cart.length === 0) { alert('Корзина пуста!'); return; }
+        if (cart.length === 0) return;
 
-        var text = 'СОСТАВ ЗАКАЗА:\n\n';
+        var submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+
+        // Формируем текстовый список товаров для письма
+        var details = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) {
-            var priceText = item.price ? item.price + ' руб.' : 'по запросу';
-            text += '• ' + item.name + ' (Арт: ' + item.art + ') — ' + item.qty + ' шт. × ' + priceText + '\n';
+          details += '• ' + (item.name || 'Товар') + ' (Арт: ' + (item.art || '') + ')\n';
+          details += '  ' + item.qty + ' шт. x ' + (item.price || '0') + ' руб.\n\n';
         });
-        text += '\nИТОГО: ' + document.getElementById('totalSum').textContent;
-        document.getElementById('orderDetailsInput').value = text;
+        document.getElementById('orderDetailsInput').value = details;
 
-        var btn = document.getElementById('submitBtn');
-        btn.textContent = 'Отправка...';
-        btn.disabled = true;
+        // Собираем данные формы
+        var formData = new FormData(form);
 
-        var formData = new FormData(this);
-
+        // Отправка через AJAX FormSubmit
         fetch('https://formsubmit.co/ajax/aviragrupp@mail.ru', {
-            method: 'POST',
-            headers: {
-                'Accept': 'application/json'
-            },
-            body: formData
+          method: 'POST',
+          body: formData
         })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok: ' + response.status);
-            }
-            return response.json();
-        })
-        .then(data => {
+        .then(function(response) {
+          if (response.ok) {
             // Успех
-            document.getElementById('pageTitle').style.display = 'none';
-            document.getElementById('checkoutBox').style.display = 'none';
-            document.getElementById('cartContainer').innerHTML = '';
-            document.getElementById('successMessage').style.display = 'block';
             localStorage.removeItem('avira_cart');
+            document.getElementById('cartLayout').style.display = 'none';
+            document.getElementById('successBlock').style.display = 'block';
+            document.querySelector('.page-title').style.display = 'none';
             updateCartCount();
+          } else {
+            throw new Error('Ошибка сервера');
+          }
         })
-        .catch(error => {
-            console.error('Ошибка отправки:', error);
-            alert('Ошибка при отправке заказа. Пожалуйста, попробуйте еще раз или позвоните нам.');
-            btn.textContent = 'Отправить заказ';
-            btn.disabled = false;
+        .catch(function(error) {
+          alert('Не удалось отправить заказ. Пожалуйста, проверьте интернет или свяжитесь с нами по телефону.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Отправить заказ';
         });
-    });
-
-    window.addEventListener('DOMContentLoaded', renderCart);
+      });
+    }
   </script>
 </body>
 </html>
