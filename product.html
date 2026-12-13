@@ -10,111 +10,81 @@
     .breadcrumbs a { color: var(--primary); }
     .breadcrumbs a:hover { text-decoration: underline; }
 
-    .product-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 30px;
-      margin-bottom: 40px;
-    }
+    /* Основная сетка страницы товара */
+    .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start; }
 
-    .product-image-box {
-      height: 400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 20px;
+    /* Левая колонка: Картинка */
+    .product-image-box { 
+      background: #fff; 
+      border: 1px solid var(--line); 
+      border-radius: 0; 
+      padding: 20px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      height: 450px;
+      position: sticky;
+      top: 100px;
     }
+    .product-image-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    /* Правая колонка: Информация */
+    .product-info-box { display: flex; flex-direction: column; }
     
-    .product-image-box img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
+    .product-brand { font-size: 13px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .product-title { font-size: 26px; font-weight: 800; color: var(--dark); line-height: 1.3; margin-bottom: 15px; }
+    
+    .product-meta { font-size: 13.5px; color: var(--muted); margin-bottom: 25px; border-bottom: 1px solid var(--line); padding-bottom: 15px; }
+    .product-meta span { font-family: monospace; color: var(--dark); font-weight: 600; }
 
-    .product-info-box {
-      display: flex;
-      flex-direction: column;
-    }
+    /* Блок с ценой */
+    .product-price-block { background: #fff; border: 1px solid var(--line); padding: 20px; margin-bottom: 25px; }
+    .product-price { font-size: 32px; font-weight: 900; color: #2e7d32; margin-bottom: 15px; }
+    .product-price-none { font-size: 20px; font-weight: 700; color: var(--muted); margin-bottom: 15px; }
+    
+    .product-availability { font-size: 13.5px; color: var(--dark); margin-bottom: 15px; }
+    .product-availability span { color: #2e7d32; font-weight: 700; }
 
-    .product-brand {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .product-title {
-      font-size: 28px;
-      font-weight: 800;
-      color: var(--dark);
-      line-height: 1.3;
-      margin-bottom: 15px;
-    }
-
-    .product-art {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .product-price {
-      font-size: 32px;
-      font-weight: 900;
-      color: #2e7d32;
-      margin-bottom: 25px;
-    }
-
-    .product-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 15px 30px;
-      border-radius: 6px;
-      font-weight: 800;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.2s;
+    .product-btn { 
+      background: var(--accent); 
+      color: #fff; 
+      border: none; 
+      padding: 15px 30px; 
+      border-radius: 0; 
+      font-weight: 800; 
+      font-size: 16px; 
+      cursor: pointer; 
+      transition: 0.2s; 
       width: 100%;
-      max-width: 300px;
-      margin-bottom: 30px;
+      text-transform: uppercase;
     }
+    .product-btn:hover { background: var(--accent-hover); }
 
-    .product-btn:hover {
-      background: var(--accent-hover);
-    }
+    /* Блок описания и характеристик */
+    .product-tabs { background: #fff; border: 1px solid var(--line); margin-bottom: 40px; }
+    .tabs-header { display: flex; border-bottom: 1px solid var(--line); background: #f8fafc; }
+    .tab-btn { padding: 15px 25px; font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; border: none; background: transparent; border-bottom: 2px solid transparent; }
+    .tab-btn.active { color: var(--dark); border-bottom-color: var(--accent); background: #fff; }
+    
+    .tab-content { padding: 25px; font-size: 14.5px; color: var(--text); line-height: 1.6; }
+    
+    /* Таблица характеристик */
+    .specs-table { width: 100%; border-collapse: collapse; }
+    .specs-table tr { border-bottom: 1px solid var(--line); }
+    .specs-table tr:last-child { border-bottom: none; }
+    .specs-table td { padding: 12px 0; }
+    .specs-table td:first-child { color: var(--muted); width: 40%; }
+    .specs-table td:last-child { font-weight: 600; color: var(--dark); }
 
-    .product-desc-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--dark);
-      margin-bottom: 10px;
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
-    }
-
-    .product-desc-text {
-      font-size: 14px;
-      color: #475569;
-      line-height: 1.6;
-    }
-
-    /* Уведомление (Toast) */
-    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    /* Уведомление */
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
     @media (max-width: 900px) {
-      .product-layout { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
-      .product-image-box { height: 300px; }
+      .product-layout { grid-template-columns: 1fr; gap: 20px; }
+      .product-image-box { height: 300px; position: static; }
       .product-title { font-size: 22px; }
-      .product-btn { max-width: 100%; }
     }
   </style>
 </head>
@@ -157,6 +127,7 @@
       <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="breadcrumbName">Товар</span>
     </div>
 
+    <!-- Сюда будет загружен товар -->
     <div id="productContainer">
       <div style="text-align: center; padding: 50px; color: var(--muted);">Загрузка данных о товаре...</div>
     </div>
@@ -177,6 +148,7 @@
   <script>
     var allProducts = [];
     
+    // Логика корзины
     function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
     function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
     function showToast(productName) {
@@ -194,6 +166,7 @@
         localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
     }
 
+    // Логика чтения CSV
     function parseCSV(text) {
       var firstLine = text.split('\n')[0];
       var semicolons = (firstLine.match(/;/g) || []).length; var commas = (firstLine.match(/,/g) || []).length; var tabs = (firstLine.match(/\t/g) || []).length;
@@ -208,7 +181,6 @@
       }
       if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows;
     }
-
     function processCSVToArray(csvText, sourceName) {
       var result = [];
       try {
@@ -225,25 +197,26 @@
         var idxPrice = getIdx(['цена "розничная цена"', 'цена рц', 'price', 'цена'], ['цена']);
         var idxDesc = getIdx(['description_short', 'детальное описание', 'описание'], ['описание']);
         var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
-        
+        var idxCat1 = getIdx(['parentid_name1', 'название основго раздела', 'группа товаров'], ['раздел', 'категория']);
+        var idxCat2 = getIdx(['parentid_name2', 'название раздела', 'подкатегория'], ['подкатегория']);
         if (idxName === -1 || idxArt === -1) return result;
         for (var i = 1; i < rows.length; i++) {
           var r = rows[i]; if (!r[idxName]) continue;
+          var descText = idxDesc >= 0 ? r[idxDesc] : ''; descText = descText.replace(/<[^>]*>?/gm, ''); descText = descText.replace(/\s+/g, ' ').trim();
           var imgUrl = idxImg >= 0 ? r[idxImg] : ''; if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
-          var descText = idxDesc >= 0 ? r[idxDesc] : ''; descText = descText.replace(/<[^>]*>?/gm, '').trim();
-          
           result.push({ 
               name: r[idxName], 
               art: r[idxArt], 
               brand: idxBrand >= 0 ? r[idxBrand] : '', 
               price: idxPrice >= 0 ? r[idxPrice] : '', 
-              desc: descText,
-              img: imgUrl
+              desc: descText, 
+              img: imgUrl,
+              cat1: idxCat1 >= 0 ? r[idxCat1] : '',
+              cat2: idxCat2 >= 0 ? r[idxCat2] : ''
           });
         }
       } catch(e) { console.error('Ошибка при чтении ' + sourceName, e); } return result;
     }
-
     function loadFile(url, callback) {
       var xhr = new XMLHttpRequest(); xhr.open('GET', url, true); xhr.responseType = 'arraybuffer';
       xhr.onload = function() {
@@ -254,6 +227,7 @@
       }; xhr.onerror = function() { callback(''); }; xhr.send();
     }
 
+    // Загрузка и отрисовка
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
       
@@ -261,11 +235,10 @@
       var targetArt = urlParams.get('art');
 
       if (!targetArt) {
-        document.getElementById('productContainer').innerHTML = '<div style="text-align:center; padding: 50px;">Товар не найден. Не указан артикул.</div>';
+        document.getElementById('productContainer').innerHTML = '<div style="text-align:center; padding: 50px; font-size: 18px;">Товар не найден. Не указан артикул.</div>';
         return;
       }
 
-      // Загружаем данные
       loadFile('./price.csv', function(toolsText) {
         allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools'));
         loadFile('./price_bifaces.csv', function(bifacesText) {
@@ -293,29 +266,70 @@
         return;
       }
 
+      // Обновляем title и хлебные крошки
       document.title = product.name + ' — АвираГруппСтрой';
       document.getElementById('breadcrumbName').textContent = product.name;
 
       var imgHtml = product.img ? '<img src="' + product.img + '" onerror="this.src=\'https://via.placeholder.com/400?text=Нет+фото\'">' : '<span style="color:#cbd5e1;font-size:16px;">Нет фото</span>';
       var priceHtml = product.price ? product.price + ' руб.' : 'Цена по запросу';
+      var priceClass = product.price ? 'product-price' : 'product-price-none';
       var descHtml = product.desc ? product.desc : 'Описание для этого товара пока не добавлено.';
+      var catDisplay = (product.cat1 || product.cat2) ? product.cat1 + ' / ' + product.cat2 : 'Разное';
       var safeArt = (product.art || '').replace(/'/g, "\\'");
 
       var html = 
         '<div class="product-layout">' +
+          // Левая колонка (Картинка)
           '<div class="product-image-box">' + imgHtml + '</div>' +
+          
+          // Правая колонка (Инфо)
           '<div class="product-info-box">' +
             '<div class="product-brand">' + (product.brand || 'Бренд не указан') + '</div>' +
             '<h1 class="product-title">' + product.name + '</h1>' +
-            '<div class="product-art">Артикул: <b>' + product.art + '</b></div>' +
-            '<div class="product-price">' + priceHtml + '</div>' +
-            '<button onclick="addToCartByArt(\'' + safeArt + '\')" class="product-btn">Добавить в корзину</button>' +
-            '<div class="product-desc-title">Описание товара</div>' +
-            '<div class="product-desc-text">' + descHtml + '</div>' +
+            '<div class="product-meta">' +
+              'Артикул: <span>' + product.art + '</span> &nbsp;|&nbsp; Категория: ' + catDisplay +
+            '</div>' +
+            
+            '<div class="product-price-block">' +
+              '<div class="' + priceClass + '">' + priceHtml + '</div>' +
+              '<div class="product-availability">Наличие: <span>Есть на складе</span></div>' +
+              '<button onclick="addToCartByArt(\'' + safeArt + '\')" class="product-btn">Добавить в корзину</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        // Нижняя часть (Описание и Характеристики)
+        '<div class="product-tabs">' +
+          '<div class="tabs-header">' +
+            '<button class="tab-btn active" onclick="switchTab(\'desc\', this)">Описание</button>' +
+            '<button class="tab-btn" onclick="switchTab(\'specs\', this)">Характеристики</button>' +
+          '</div>' +
+          
+          '<div id="tab-desc" class="tab-content">' +
+            '<p>' + descHtml + '</p>' +
+          '</div>' +
+
+          '<div id="tab-specs" class="tab-content" style="display:none;">' +
+            '<table class="specs-table">' +
+              '<tr><td>Бренд / Производитель</td><td>' + (product.brand || '—') + '</td></tr>' +
+              '<tr><td>Артикул</td><td>' + product.art + '</td></tr>' +
+              '<tr><td>Раздел каталога</td><td>' + (product.cat1 || '—') + '</td></tr>' +
+              '<tr><td>Подкатегория</td><td>' + (product.cat2 || '—') + '</td></tr>' +
+            '</table>' +
+            '<p style="margin-top: 15px; font-size: 13px; color: var(--muted);">Полные технические характеристики уточняйте у менеджера или в прилагаемой документации производителя.</p>' +
           '</div>' +
         '</div>';
 
       container.innerHTML = html;
+    }
+
+    // Переключение вкладок
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-content').forEach(function(c) { c.style.display = 'none'; });
+        
+        btn.classList.add('active');
+        document.getElementById('tab-' + tabId).style.display = 'block';
     }
   </script>
 </body>
