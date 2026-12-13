@@ -129,6 +129,7 @@
           <div class="total-price" id="cartTotal">0 руб.</div>
         </div>
         
+        <!-- НАТИВНАЯ ФОРМА (без AJAX) -->
         <form id="orderForm" action="https://formsubmit.co/aviragrupp@mail.ru" method="POST">
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
@@ -252,24 +253,31 @@
 
     function initForm() {
       var form = document.getElementById('orderForm');
+      
       form.addEventListener('submit', function(e) {
         var cart = getCart();
+        
         if (cart.length === 0) {
-          e.preventDefault();
+          e.preventDefault(); 
           return;
         }
 
+        // Блокируем кнопку, чтобы не нажали дважды
         var submitBtn = document.getElementById('submitBtn');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
 
+        // Собираем список товаров и кладем в скрытое поле
         var details = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) {
           details += '• ' + (item.name || 'Товар') + ' (Арт: ' + (item.art || '') + ')\n';
           details += '  ' + item.qty + ' шт. x ' + (item.price || '0') + ' руб.\n\n';
         });
-        
         document.getElementById('orderDetailsInput').value = details;
+
+        // ВАЖНО: мы НЕ пишем e.preventDefault()!
+        // Браузер сам заберет данные формы и отправит их на formsubmit.co.
+        // А после ответа сервер перекинет нас на cart.html?success=1
       });
     }
   </script>
