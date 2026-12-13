@@ -24,7 +24,7 @@
     .cart-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
     .cart-art { font-size: 12px; color: var(--muted); }
     
-    /* ИЗМЕНЕН ЦВЕТ ЦЕНЫ */
+    /* Цвет цены */
     .cart-price { font-size: 15px; font-weight: 900; color: #55435e; margin-top: 6px; }
     
     .cart-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -38,7 +38,7 @@
     .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); gap: 10px; }
     .total-label { font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; }
     
-    /* ИЗМЕНЕН ЦВЕТ ИТОГОВОЙ СУММЫ */
+    /* Цвет итоговой суммы */
     .total-price { font-size: 24px; font-weight: 900; color: #55435e; text-align: right; }
     
     .form-group { margin-bottom: 15px; }
@@ -129,7 +129,6 @@
           <div class="total-price" id="cartTotal">0 руб.</div>
         </div>
         
-        <!-- НАТИВНАЯ ФОРМА (без AJAX) -->
         <form id="orderForm" action="https://formsubmit.co/aviragrupp@mail.ru" method="POST">
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
@@ -256,28 +255,21 @@
       
       form.addEventListener('submit', function(e) {
         var cart = getCart();
-        
         if (cart.length === 0) {
           e.preventDefault(); 
           return;
         }
 
-        // Блокируем кнопку, чтобы не нажали дважды
         var submitBtn = document.getElementById('submitBtn');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
 
-        // Собираем список товаров и кладем в скрытое поле
         var details = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) {
           details += '• ' + (item.name || 'Товар') + ' (Арт: ' + (item.art || '') + ')\n';
           details += '  ' + item.qty + ' шт. x ' + (item.price || '0') + ' руб.\n\n';
         });
         document.getElementById('orderDetailsInput').value = details;
-
-        // ВАЖНО: мы НЕ пишем e.preventDefault()!
-        // Браузер сам заберет данные формы и отправит их на formsubmit.co.
-        // А после ответа сервер перекинет нас на cart.html?success=1
       });
     }
   </script>
