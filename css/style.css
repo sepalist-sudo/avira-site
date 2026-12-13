@@ -160,3 +160,23 @@ footer { background: var(--dark); color: #94a3b8; padding: 24px 0; font-size: 13
   .hero-box h1 { font-size: 22px; } 
   .results-grid, .screenshot-grid { grid-template-columns: 1fr !important; }
 }
+/* --- ПРИЛИПАЮЩИЙ ПОДВАЛ --- */
+html {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Основной контейнер с контентом будет растягиваться на все свободное место */
+body > .container {
+  flex: 1 0 auto;
+}
+
+/* Подвал остается своего размера и не сжимается */
+footer {
+  flex-shrink: 0;
+}
