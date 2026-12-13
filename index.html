@@ -155,7 +155,7 @@
           <div class="image-banner-content">
             <h2>Садовая техника и инструмент</h2>
             <p>Бензопилы, мотокосы, культиваторы, газонокосилки и садовый инвентарь от надежных производителей.</p>
-            <a href="search.html?cat=Садовая техника" class="btn-image">Смотреть садовую технику</a>
+            <a href="search.html?cat=Садовый инструмент" class="btn-image">Смотреть садовую технику</a>
           </div>
         </section>
 
@@ -191,93 +191,28 @@
     <span id="toastText">Товар добавлен в корзину</span>
   </div>
 
+  <!-- ПОДКЛЮЧАЕМ НАШИ НОВЫЕ ОБЩИЕ СКРИПТЫ -->
+  <script src="js/cart.js"></script>
+  <script src="js/catalog.js"></script>
+  
+  <!-- УНИКАЛЬНЫЙ СКРИПТ ДЛЯ ГЛАВНОЙ -->
   <script>
-    var allProducts = [];
-    function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
-    function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
-    function showToast(productName) {
-        var toast = document.getElementById('toast'); var toastText = document.getElementById('toastText');
-        var displayName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
-        toastText.textContent = '"' + displayName + '" добавлен в корзину';
-        toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 3000);
-    }
-    function addToCartByArt(art) {
-        var product = allProducts.find(function(item) { return item.art === art; });
-        if (!product) return;
-        var cart = getCart();
-        var existingItem = cart.find(function(item) { return item.art === product.art; });
-        if (existingItem) { existingItem.qty += 1; } else { product.qty = 1; cart.push(product); }
-        localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
-    }
-    function parseCSV(text) {
-      var firstLine = text.split('\n')[0];
-      var semicolons = (firstLine.match(/;/g) || []).length; var commas = (firstLine.match(/,/g) || []).length; var tabs = (firstLine.match(/\t/g) || []).length;
-      var delimiter = ';'; if (commas > semicolons && commas > tabs) delimiter = ','; if (tabs > semicolons && tabs > commas) delimiter = '\t';
-      var rows = []; var row = []; var cur = ''; var inQuotes = false;
-      for (var i = 0; i < text.length; i++) {
-        var ch = text[i]; var next = text[i + 1];
-        if (ch === '"') { if (inQuotes && next === '"') { cur += '"'; i++; } else { inQuotes = !inQuotes; } } 
-        else if (ch === delimiter && !inQuotes) { row.push(cur.trim()); cur = ''; } 
-        else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) { if (ch === '\r') i++; row.push(cur.trim()); if (row.length > 1) rows.push(row); row = []; cur = ''; } 
-        else { cur += ch; }
-      }
-      if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows;
-    }
-    function processCSVToArray(csvText, sourceName) {
-      var result = [];
-      try {
-        var rows = parseCSV(csvText); if (rows.length < 2) return result;
-        var headers = rows[0].map(function(h) { return h.replace(/^\ufeff/, '').trim().toLowerCase(); });
-        function getIdx(exactNames, partialNames) {
-            for (var i = 0; i < exactNames.length; i++) { var idx = headers.indexOf(exactNames[i]); if (idx !== -1) return idx; }
-            if (partialNames) { for (var i = 0; i < headers.length; i++) { for (var j = 0; j < partialNames.length; j++) { if (headers[i].indexOf(partialNames[j]) !== -1) return i; } } }
-            return -1;
-        }
-        var idxName = getIdx(['name', 'наименование элемента', 'наименование'], ['наименование']);
-        var idxArt = getIdx(['vendor_code', 'артикул'], ['артикул']);
-        var idxBrand = getIdx(['brand', 'бренд', 'производитель'], ['бренд', 'производитель']);
-        var idxPrice = getIdx(['цена "розничная цена"', 'цена рц', 'price', 'цена'], ['цена']);
-        var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
-        var idxCat1 = getIdx(['parentid_name1', 'название основго раздела', 'группа товаров'], ['раздел', 'категория']);
-        var idxCat2 = getIdx(['parentid_name2', 'название раздела', 'подкатегория'], ['подкатегория']);
-        if (idxName === -1 || idxArt === -1) return result;
-        for (var i = 1; i < rows.length; i++) {
-          var r = rows[i]; if (!r[idxName]) continue;
-          var imgUrl = idxImg >= 0 ? r[idxImg] : ''; if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
-          result.push({ name: r[idxName], art: r[idxArt], brand: idxBrand >= 0 ? r[idxBrand] : '', price: idxPrice >= 0 ? r[idxPrice] : '', img: imgUrl, cat1: idxCat1 >= 0 ? r[idxCat1] : '', cat2: idxCat2 >= 0 ? r[idxCat2] : '' });
-        }
-      } catch(e) { console.error('Ошибка при чтении ' + sourceName, e); } return result;
-    }
-    function loadFile(url, callback) {
-      var xhr = new XMLHttpRequest(); xhr.open('GET', url, true); xhr.responseType = 'arraybuffer';
-      xhr.onload = function() {
-        if (xhr.status === 200 || xhr.status === 0) {
-          try { var text = ''; try { text = new TextDecoder('utf-8', { fatal: true }).decode(xhr.response); } catch (e) { text = new TextDecoder('windows-1251').decode(xhr.response); } callback(text); } 
-          catch (e) { callback(''); }
-        } else { callback(''); }
-      }; xhr.onerror = function() { callback(''); }; xhr.send();
-    }
+    window.allProducts = [];
+
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
-      loadFile('./price.csv', function(toolsText) {
-        allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools'));
-        loadFile('./price_bifaces.csv', function(bifacesText) {
-          allProducts = allProducts.concat(processCSVToArray(bifacesText, 'bifaces'));
-          loadFile('./price_tpro.csv', function(tproPriceText) {
-            var tproPrices = processCSVToArray(tproPriceText, 'tpro'); 
-            var tproMap = {}; tproPrices.forEach(function(item) { if (item.art) tproMap[item.art] = item.price; });
-            loadFile('./price_tpro_img.csv', function(tproImgText) {
-              var tproImgs = processCSVToArray(tproImgText, 'tpro_img');
-              tproImgs.forEach(function(item) { if (item.art && tproMap[item.art]) { item.price = tproMap[item.art]; } allProducts.push(item); });
-              renderRandomProducts();
-            });
-          });
-        });
+      
+      // Вызываем функцию из catalog.js
+      loadAllProducts(function(loadedProducts) {
+        window.allProducts = loadedProducts; // Сохраняем в глобальную переменную
+        renderRandomProducts();
       });
     });
+
     function renderRandomProducts() {
       var container = document.getElementById('randomProducts');
       var allowedCategories = ["Электроинструмент","Садовый инструмент","Климатическое оборудование","Пневматическое","Очистители","Сварочное","Автомобильные товары","Строительное оборудование","Строительные и отделочные материалы"];
+      
       var goodProducts = allProducts.filter(function(p) { 
           var hasImgAndPrice = p.img && p.img.length > 5 && p.price && p.price !== '0' && p.price !== '0.00';
           if (!hasImgAndPrice) return false;
@@ -285,10 +220,16 @@
           var isAllowed = allowedCategories.some(function(allowed) { return catString.indexOf(allowed.toLowerCase()) !== -1; });
           return isAllowed;
       });
-      if (goodProducts.length === 0) { container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет подходящих товаров.</div>'; return; }
+      
+      if (goodProducts.length === 0) { 
+          container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет подходящих товаров.</div>'; 
+          return; 
+      }
+      
       goodProducts.sort(function() { return 0.5 - Math.random(); });
       var randomItems = goodProducts.slice(0, 12);
       var html = '';
+      
       randomItems.forEach(function(p) {
         var safeArt = (p.art || '').replace(/'/g, "\\'");
         html += 
@@ -297,7 +238,8 @@
             '<div class="promo-brand">' + (p.brand || 'Товар') + '</div>' +
             '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-title">' + p.name + '</a>' +
             '<div class="promo-price">' + p.price + ' руб.</div>' +
-            '<button onclick="addToCartByArt(\'' + safeArt + '\')" class="promo-btn">В корзину</button>' +
+            // Передаем массив window.allProducts в функцию корзины
+            '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" class="promo-btn">В корзину</button>' +
           '</div>';
       });
       container.innerHTML = html;
