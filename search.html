@@ -15,7 +15,7 @@
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 0; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
     
-    /* НОВЫЙ СТИЛЬ ПОДКАТЕГОРИЙ (ТЕКСТОВЫЙ СПИСОК В КОЛОНКАХ) */
+    /* СТИЛЬ ПОДКАТЕГОРИЙ (СПИСОК В КОЛОНКАХ) */
     .subcat-list { 
       column-count: 4; 
       column-gap: 20px; 
@@ -278,7 +278,7 @@
         filteredProducts.forEach(function(p) { if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) { uniqueSubcats.push(p.cat2); } });
         uniqueSubcats.sort();
         if (uniqueSubcats.length > 0) {
-            subcatList.style.display = 'block'; /* Изменено на block для колонок */
+            subcatList.style.display = 'block'; 
             var allBtn = document.createElement('a');
             allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
             allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
