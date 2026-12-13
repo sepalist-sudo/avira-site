@@ -9,44 +9,44 @@
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); }
     .breadcrumbs a:hover { text-decoration: underline; }
-    .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    
+    .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
     .search-panel h1 { font-size: 22px; font-weight: 800; color: var(--dark); }
     .filter-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .brand-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
+    .brand-select { padding: 8px 12px; border: 1px solid var(--line); border-radius: 0; font-size: 13.5px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
     
-    .subcat-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px 20px; margin-bottom: 25px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 15px 20px; max-height: 250px; overflow-y: auto; }
-    .subcat-btn { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; text-align: left; padding: 4px 0; transition: 0.2s; display: block; }
-    .subcat-btn:hover { color: var(--accent); text-decoration: underline; }
-    .subcat-btn.active { font-weight: 800; color: var(--accent); }
-    .subcat-btn-all { grid-column: 1 / -1; font-weight: 800; color: var(--dark); border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 5px; }
+    /* Список подкатегорий (без скруглений) */
+    .subcat-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+    .subcat-btn { background: #fff; border: 1px solid var(--line); color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; padding: 10px 16px; border-radius: 0; transition: 0.2s; display: inline-block; }
+    .subcat-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .subcat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+    .subcat-btn-all { font-weight: 700; color: var(--dark); }
 
-    .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .status-box { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 30px; text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 20px; }
     
     .results-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 30px; }
     
-    .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 15px; transition: 0.2s; }
-    .list-item:hover { border-color: var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-    .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 6px; padding: 5px; }
+    /* Карточка товара (без скруглений) */
+    .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 15px; transition: 0.2s; }
+    .list-item:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 0; padding: 5px; border: 1px solid #f1f5f9; }
     .list-info { flex-grow: 1; display: flex; flex-direction: column; }
     .list-actions { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
 
     .load-more-wrap { text-align: center; padding-bottom: 40px; }
-    .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+    .btn-more { background: var(--primary); color: #fff; border: none; padding: 12px 30px; border-radius: 0; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-more:hover { background: var(--primary-hover); }
 
-    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 8px; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
-    @media (max-width: 1100px) { .subcat-list { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) { 
-      .subcat-list { grid-template-columns: repeat(2, 1fr); }
       .list-item { flex-direction: column; align-items: flex-start; }
       .list-img { width: 100%; height: 200px; margin-bottom: 15px; }
       .list-actions { width: 100%; text-align: left; align-items: flex-start; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
       .list-actions button { width: 100%; }
     }
-    @media (max-width: 500px) { .subcat-list { grid-template-columns: 1fr; max-height: 200px; } }
   </style>
 </head>
 <body>
@@ -139,18 +139,10 @@
     function addToCartByArt(art) {
         var product = allProducts.find(function(item) { return item.art === art; });
         if (!product) return;
-
         var cart = getCart();
         var existingItem = cart.find(function(item) { return item.art === product.art; });
-        if (existingItem) { 
-            existingItem.qty += 1; 
-        } else { 
-            product.qty = 1; 
-            cart.push(product); 
-        }
-        localStorage.setItem('avira_cart', JSON.stringify(cart)); 
-        updateCartCount(); 
-        showToast(product.name);
+        if (existingItem) { existingItem.qty += 1; } else { product.qty = 1; cart.push(product); }
+        localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
     }
 
     function parseCSV(text) {
@@ -260,11 +252,11 @@
         filteredProducts.forEach(function(p) { if (p.cat2 && uniqueSubcats.indexOf(p.cat2) === -1) { uniqueSubcats.push(p.cat2); } });
         uniqueSubcats.sort();
         if (uniqueSubcats.length > 0) {
-            subcatList.style.display = 'grid';
+            subcatList.style.display = 'flex';
             var allBtn = document.createElement('a');
             allBtn.href = 'search.html?cat=' + encodeURIComponent(cat);
             allBtn.className = 'subcat-btn subcat-btn-all' + (!subcat ? ' active' : '');
-            allBtn.textContent = 'Показать все подкатегории';
+            allBtn.textContent = 'Все разделы';
             subcatList.appendChild(allBtn);
             uniqueSubcats.forEach(function(sc) {
               var btn = document.createElement('a');
@@ -292,30 +284,26 @@
         var card = document.createElement('div');
         card.className = 'list-item';
         
-        // КАРТИНКА ТЕПЕРЬ ССЫЛКА
         var imgHtml = p.img ? '<a href="product.html?art=' + encodeURIComponent(p.art) + '"><img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-        
         var catDisplay = (p.cat1 || p.cat2) ? p.cat1 + ' / ' + p.cat2 : 'Разное';
         var descHtml = p.desc ? '<div style="font-size: 12px; color: #64748b; margin-top: 5px;">' + p.desc + '</div>' : '';
         var priceHtml = p.price ? '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' : '<div style="font-size: 14px; font-weight: 600; color: #94a3b8;">Цена по запросу</div>';
-        
         var safeArt = (p.art || '').replace(/'/g, "\\'");
 
         card.innerHTML = 
           '<div class="list-img">' + imgHtml + '</div>' +
           '<div class="list-info">' +
             '<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">' +
-              '<span style="background: #eaecf5; color: #3b4a7a; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
+              '<span style="background: #f1f5f9; color: #3b4a7a; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 0; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
               '<span style="color: #94a3b8; font-size: 12px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + (p.art || '') + '</span></span>' +
             '</div>' +
-            // НАЗВАНИЕ ТЕПЕРЬ ССЫЛКА
             '<a href="product.html?art=' + encodeURIComponent(p.art) + '" style="font-size: 16px; font-weight: 700; color: #1e2235; line-height: 1.3; text-decoration: none; display: block; transition: color 0.2s;" onmouseover="this.style.color=\'var(--accent)\'" onmouseout="this.style.color=\'#1e2235\'">' + p.name + '</a>' +
             '<div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">' + catDisplay + '</div>' +
             descHtml +
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<button onclick="addToCartByArt(\'' + safeArt + '\')" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 6px; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<button onclick="addToCartByArt(\'' + safeArt + '\')" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
           '</div>';
         
         list.appendChild(card);
