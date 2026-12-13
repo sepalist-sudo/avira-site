@@ -14,7 +14,7 @@
       align-items: center; 
       justify-content: center; 
       background: var(--white); 
-      border: 1px solid var(--line); /* Тонкая рамка */
+      border: 1px solid var(--line); 
       padding: 12px 20px; 
       text-decoration: none; 
       color: var(--text); 
@@ -63,7 +63,10 @@
     .promo-brand { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; }
     .promo-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; flex-grow: 1; display: block; text-decoration: none; transition: color 0.2s; }
     .promo-title:hover { color: var(--accent); }
-    .promo-price { font-size: 18px; font-weight: 900; color: #2e7d32; margin-bottom: 12px; }
+    
+    /* ЦВЕТ ЦЕНЫ ИЗМЕНЕН НА ФИОЛЕТОВО-СЕРЫЙ */
+    .promo-price { font-size: 18px; font-weight: 900; color: #55435e; margin-bottom: 12px; }
+    
     .promo-btn { background: var(--primary); color: #fff; border: none; padding: 10px; border-radius: 0; font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.2s; width: 100%; }
     .promo-btn:hover { background: var(--primary-hover); }
 
@@ -111,7 +114,6 @@
     </div>
   </header>
 
-  <!-- ПАРТНЕРСКИЙ БЛОК -->
   <div class="partner-strip">
     <div class="container">
       <a href="https://www.loremgrup.by/" target="_blank" class="partner-link">
@@ -207,20 +209,17 @@
     <span id="toastText">Товар добавлен в корзину</span>
   </div>
 
-  <!-- ПОДКЛЮЧАЕМ НАШИ НОВЫЕ ОБЩИЕ СКРИПТЫ -->
   <script src="js/cart.js"></script>
   <script src="js/catalog.js"></script>
   
-  <!-- УНИКАЛЬНЫЙ СКРИПТ ДЛЯ ГЛАВНОЙ -->
   <script>
     window.allProducts = [];
 
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
       
-      // Вызываем функцию из catalog.js
       loadAllProducts(function(loadedProducts) {
-        window.allProducts = loadedProducts; // Сохраняем в глобальную переменную
+        window.allProducts = loadedProducts; 
         renderRandomProducts();
       });
     });
