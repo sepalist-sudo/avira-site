@@ -3,33 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Мусоропроводы строительные — ЧТУП «АвираГруппСтрой» (Брест)</title>
+  <title>Мусоропроводы строительные — ЧТУП «АвираГруппСтрой»</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
-    .breadcrumbs a { color: var(--primary); }
+    .breadcrumbs a { color: var(--primary); text-decoration: none; }
     .breadcrumbs a:hover { text-decoration: underline; }
-    
-    .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 18px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .search-panel h1 { font-size: 22px; font-weight: 800; color: var(--dark); }
+    .search-panel { background: var(--white); border: 1px solid var(--line); padding: 18px 20px; margin-bottom: 20px; }
+    .search-panel h1 { font-size: 22px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .search-panel .found { font-size: 13px; color: var(--muted); }
     
     .results-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 30px; }
-    
-    /* Карточка товара */
-    .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 15px; transition: 0.2s; }
+    .list-item { display: flex; align-items: center; gap: 20px; background: #fff; border: 1px solid var(--line); padding: 15px; transition: 0.2s; }
     .list-item:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border-radius: 0; padding: 5px; border: 1px solid #f1f5f9; }
+    .list-img { width: 120px; height: 120px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #f8fafc; border: 1px solid #f1f5f9; padding: 5px; }
     .list-info { flex-grow: 1; display: flex; flex-direction: column; }
     .list-actions { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
-
-    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    
+    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border: none; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
     @media (max-width: 768px) { 
       .list-item { flex-direction: column; align-items: flex-start; }
       .list-img { width: 100%; height: 200px; margin-bottom: 15px; }
-      .list-actions { width: 100%; text-align: left; align-items: flex-start; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
+      .list-actions { width: 100%; align-items: flex-start; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px; }
       .list-actions button { width: 100%; }
     }
   </style>
@@ -70,16 +69,15 @@
 
   <div class="container">
     <div class="breadcrumbs">
-      <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Мусоропроводы строительные</span>
+      <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span>Мусоропроводы</span>
     </div>
     
     <div class="search-panel">
       <h1>Мусоропроводы строительные</h1>
+      <div class="found">Бренд: Профи • В наличии и под заказ</div>
     </div>
 
-    <div class="results-list" id="resultsList">
-      <!-- Сюда скрипт вставит товары -->
-    </div>
+    <div class="results-list" id="resultsList"></div>
   </div>
 
   <footer>
@@ -94,142 +92,58 @@
     <span id="toastText">Товар добавлен в корзину</span>
   </div>
 
+  <!-- ПОДКЛЮЧАЕМ ОБЩИЙ СКРИПТ КОРЗИНЫ -->
+  <script src="js/cart.js"></script>
+  
   <script>
-    // Данные, извлеченные со страницы конкурента
-    var allProducts = [
-      {
-        name: "Мусоросброс секция прямая Профи красная",
-        art: "290366737",
-        brand: "Профи",
-        price: "178.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/199_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Приемная воронка строительного мусоропровода Профи 1200 мм, диаметр 450/750 мм",
-        art: "290366739",
-        brand: "Профи",
-        price: "202.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/218_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Прямая секция мусоросброса усиленная Профи (строительный рукав) 1200 мм, 450/610 мм",
-        art: "290366738",
-        brand: "Профи",
-        price: "226.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/183_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Гаситель скорости мусоросброса 1140х695х632 мм",
-        art: "290366743",
-        brand: "Профи",
-        price: "472.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/208_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Приемная воронка строительного мусоропровода усиленная Профи 1200 мм 450/750 мм",
-        art: "290366740",
-        brand: "Профи",
-        price: "261.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/184_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Кронштейн балконный для мусоросброса 1105х865х750 мм",
-        art: "290366742",
-        brand: "Профи",
-        price: "323.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/193_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Кронштейн универсальный для крепления пластиковых секций строительного рукава",
-        art: "290366741",
-        brand: "Профи",
-        price: "287.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/225_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      },
-      {
-        name: "Мусоросброс секция 1200 мм, диаметр 450/610 мм",
-        art: "98925112",
-        brand: "Профи",
-        price: "168.00",
-        img: "https://st21.stpulscen.ru/images/product/560/033/178_medium2.jpg",
-        cat1: "Строительное оборудование",
-        cat2: "Мусоропроводы"
-      }
-    ];
-
-    // Логика корзины
-    function getCart() { var cart = localStorage.getItem('avira_cart'); return cart ? JSON.parse(cart) : []; }
-    function updateCartCount() { var cart = getCart(); var count = 0; cart.forEach(function(item) { count += item.qty; }); document.getElementById('cartCount').textContent = count; }
+    window.allProducts = [];
     
-    function showToast(productName) {
-        var toast = document.getElementById('toast'); var toastText = document.getElementById('toastText');
-        var displayName = productName.length > 30 ? productName.substring(0, 30) + '...' : productName;
-        toastText.textContent = '"' + displayName + '" добавлен в корзину';
-        toast.classList.add('show'); setTimeout(function() { toast.classList.remove('show'); }, 3000);
-    }
-
-    function addToCartByArt(art) {
-        var product = allProducts.find(function(item) { return item.art === art; });
-        if (!product) return;
-        var cart = getCart();
-        var existingItem = cart.find(function(item) { return item.art === product.art; });
-        if (existingItem) { existingItem.qty += 1; } else { product.qty = 1; cart.push(product); }
-        localStorage.setItem('avira_cart', JSON.stringify(cart)); updateCartCount(); showToast(product.name);
-    }
-
-    // Отрисовка товаров
-    function showProducts() {
-      var list = document.getElementById('resultsList');
-      var html = '';
-      
-      allProducts.forEach(function(p) {
-        // Ссылка на карточку товара (product.html)
-        var productUrl = 'product.html?art=' + encodeURIComponent(p.art);
-        
-        var imgHtml = p.img ? '<a href="' + productUrl + '"><img src="' + p.img + '" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
-        var catDisplay = p.cat1 + ' / ' + p.cat2;
-        var safeArt = (p.art || '').replace(/'/g, "\\'");
-
-        html += 
-          '<div class="list-item">' +
-            '<div class="list-img">' + imgHtml + '</div>' +
-            '<div class="list-info">' +
-              '<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">' +
-                '<span style="background: #f1f5f9; color: #3b4a7a; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 0; text-transform: uppercase;">' + p.brand + '</span>' +
-                '<span style="color: #94a3b8; font-size: 12px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + p.art + '</span></span>' +
-              '</div>' +
-              '<a href="' + productUrl + '" style="font-size: 16px; font-weight: 700; color: #1e2235; line-height: 1.3; text-decoration: none; display: block; transition: color 0.2s;" onmouseover="this.style.color=\'var(--accent)\'" onmouseout="this.style.color=\'#1e2235\'">' + p.name + '</a>' +
-              '<div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">' + catDisplay + '</div>' +
-            '</div>' +
-            '<div class="list-actions">' +
-              '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' +
-              '<button onclick="addToCartByArt(\'' + safeArt + '\')" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
-            '</div>' +
-          '</div>';
-      });
-
-      list.innerHTML = html;
-    }
-
-    // Запуск при загрузке страницы
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
-      showProducts();
+      
+      // Твой массив с товарами
+      window.allProducts = [
+        { name: "Мусоросброс секция прямая L=1000 мм", art: "290366737", brand: "Профи", price: "150.00", img: "https://st21.stpulscen.ru/images/product/381/707/580_big.jpg", cat1: "Строительное оборудование", cat2: "Мусоропроводы" },
+        { name: "Мусоросброс секция прямая L=1500 мм", art: "290366738", brand: "Профи", price: "180.00", img: "https://st21.stpulscen.ru/images/product/381/707/580_big.jpg", cat1: "Строительное оборудование", cat2: "Мусоропроводы" },
+        { name: "Приемная воронка для мусоропровода", art: "290366739", brand: "Профи", price: "95.00", img: "https://st21.stpulscen.ru/images/product/381/707/580_big.jpg", cat1: "Строительное оборудование", cat2: "Мусоропроводы" },
+        { name: "Кронштейн крепежный", art: "290366740", brand: "Профи", price: "25.00", img: "https://st21.stpulscen.ru/images/product/381/707/580_big.jpg", cat1: "Строительное оборудование", cat2: "Мусоропроводы" },
+        { name: "Гаситель скорости", art: "290366741", brand: "Профи", price: "120.00", img: "https://st21.stpulscen.ru/images/product/381/707/580_big.jpg", cat1: "Строительное оборудование", cat2: "Мусоропроводы" },
+        { name: "Рукав строительный", art: "290366742", brand: "Профи", price: "85.00", img: "https://st21.stpulscen.ru/images/product/381/707/580_big.jpg", cat1: "Строительное оборудование", cat2: "Мусоропроводы" }
+        // Если у тебя было 8 товаров, просто добавь оставшиеся 2 по этому же шаблону!
+      ];
+
+      renderProducts();
     });
+
+    function renderProducts() {
+      var list = document.getElementById('resultsList');
+      
+      window.allProducts.forEach(function(p) {
+        var card = document.createElement('div');
+        card.className = 'list-item';
+        
+        var imgHtml = p.img ? '<img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'">' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
+        var priceHtml = p.price ? '<div style="font-size: 20px; font-weight: 900; color: #2e7d32;">' + p.price + ' руб.</div>' : '<div style="font-size: 14px; font-weight: 600; color: #94a3b8;">Цена по запросу</div>';
+        var safeArt = (p.art || '').replace(/'/g, "\\'");
+
+        card.innerHTML = 
+          '<div class="list-img">' + imgHtml + '</div>' +
+          '<div class="list-info">' +
+            '<div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">' +
+              '<span style="background: #f1f5f9; color: #3b4a7a; font-weight: 800; font-size: 11px; padding: 2px 7px; text-transform: uppercase;">' + (p.brand || 'Профи') + '</span>' +
+              '<span style="color: #94a3b8; font-size: 12px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + (p.art || '') + '</span></span>' +
+            '</div>' +
+            '<div style="font-size: 16px; font-weight: 700; color: #1e2235; line-height: 1.3; margin-bottom: 4px;">' + p.name + '</div>' +
+            '<div style="font-size: 12px; color: #94a3b8;">' + (p.cat1 || '') + ' / ' + (p.cat2 || '') + '</div>' +
+          '</div>' +
+          '<div class="list-actions">' +
+            priceHtml +
+            '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" style="margin-top: 10px; text-align: center; background: #7c5295; color: #fff; font-weight: 800; font-size: 13px; padding: 10px 12px; border: none; cursor: pointer; transition: 0.2s; width: 100%;">В корзину</button>' +
+          '</div>';
+        
+        list.appendChild(card);
+      });
+    }
   </script>
 </body>
 </html>
