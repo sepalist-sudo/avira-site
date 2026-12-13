@@ -12,7 +12,6 @@
     .breadcrumbs a:hover { text-decoration: underline; }
 
     .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; align-items: start; }
-    
     .product-image-box { background: #fff; border: 1px solid var(--line); border-radius: 0; height: 450px; display: flex; align-items: center; justify-content: center; padding: 20px; position: sticky; top: 100px; }
     .product-image-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
@@ -23,10 +22,7 @@
     .product-meta strong { color: var(--text); }
 
     .product-price-block { margin-bottom: 25px; }
-    
-    /* Цвет цены */
     .product-price { font-size: 32px; font-weight: 900; color: #55435e; margin-bottom: 8px; }
-    
     .product-price-none { font-size: 20px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
     .product-availability { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
     .product-btn { background: var(--accent); color: #fff; border: none; border-radius: 0; width: 100%; padding: 15px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -91,7 +87,6 @@
     <div class="breadcrumbs">
       <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="breadcrumbName">Загрузка...</span>
     </div>
-
     <div id="productContainer">
       <div style="text-align: center; padding: 50px; color: var(--muted);">Загрузка данных о товаре...</div>
     </div>
@@ -119,20 +114,12 @@
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
       var art = new URLSearchParams(window.location.search).get('art');
-      
-      if (!art) {
-        showEmpty('Артикул товара не указан в адресе страницы.');
-        return;
-      }
+      if (!art) { showEmpty('Артикул товара не указан в адресе страницы.'); return; }
 
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
         currentProduct = allProducts.find(function(p) { return p.art === art; });
-
-        if (!currentProduct) {
-          showEmpty('Товар с артикулом <strong>' + art + '</strong> не найден в базе.');
-          return;
-        }
+        if (!currentProduct) { showEmpty('Товар с артикулом <strong>' + art + '</strong> не найден в базе.'); return; }
         renderProduct(currentProduct);
       });
     });
@@ -141,8 +128,7 @@
       document.getElementById('breadcrumbName').textContent = 'Товар не найден';
       document.getElementById('productContainer').innerHTML = 
         '<div style="padding: 40px; text-align: center; color: var(--muted); background: #fff; border: 1px solid var(--line); margin-bottom: 40px;">' +
-          '<h2 style="margin-bottom: 15px; color: var(--dark); font-weight: 800;">Ой, что-то пошло не так</h2>' +
-          '<p>' + msg + '</p>' +
+          '<h2 style="margin-bottom: 15px; color: var(--dark); font-weight: 800;">Ой, что-то пошло не так</h2><p>' + msg + '</p>' +
           '<a href="catalog.html" style="display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; padding: 10px 20px; font-weight: 700; text-decoration: none;">← Вернуться в каталог</a>' +
         '</div>';
     }
@@ -152,49 +138,22 @@
       document.getElementById('breadcrumbName').textContent = p.name || 'Товар';
 
       var hasPrice = p.price && p.price !== '0' && p.price !== '0.00';
-      var priceHtml = hasPrice 
-        ? '<div class="product-price">' + p.price + ' руб.</div>' 
-        : '<div class="product-price-none">Цена по запросу</div>';
-
-      var imgHtml = p.img 
-        ? '<img src="' + p.img + '" onerror="this.style.display=\'none\'; document.getElementById(\'noPhotoMsg\').style.display=\'block\';"><div id="noPhotoMsg" style="display:none; color: #cbd5e1; font-size: 14px;">Нет фото</div>' 
-        : '<div style="color: #cbd5e1; font-size: 14px;">Нет фото</div>';
-
+      var priceHtml = hasPrice ? '<div class="product-price">' + p.price + ' руб.</div>' : '<div class="product-price-none">Цена по запросу</div>';
+      var imgHtml = p.img ? '<img src="' + p.img + '" onerror="this.style.display=\'none\'; document.getElementById(\'noPhotoMsg\').style.display=\'block\';"><div id="noPhotoMsg" style="display:none; color: #cbd5e1; font-size: 14px;">Нет фото</div>' : '<div style="color: #cbd5e1; font-size: 14px;">Нет фото</div>';
       var safeArt = (p.art || '').replace(/'/g, "\\'");
 
       var html = 
-        '<div class="product-layout">' +
-          '<div class="product-image-box">' + imgHtml + '</div>' +
-          '<div class="product-info-box">' +
-            '<div class="product-brand">' + (p.brand || 'Без бренда') + '</div>' +
-            '<h1 class="product-title">' + (p.name || '') + '</h1>' +
+        '<div class="product-layout"><div class="product-image-box">' + imgHtml + '</div><div class="product-info-box">' +
+            '<div class="product-brand">' + (p.brand || 'Без бренда') + '</div><h1 class="product-title">' + (p.name || '') + '</h1>' +
             '<div class="product-meta">Артикул: <strong>' + (p.art || '') + '</strong> • Раздел: ' + (p.cat1 || 'Разное') + ' / ' + (p.cat2 || 'Разное') + '</div>' +
-            '<div class="product-price-block">' +
-              priceHtml +
-              '<div class="product-availability">Наличие: <strong style="color:#2e7d32;">Есть на складе</strong></div>' +
-              '<button class="product-btn" onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)">Добавить в корзину</button>' +
-            '</div>' +
-            '<div class="product-tabs">' +
-              '<div class="tabs-header">' +
-                '<button class="tab-btn active" onclick="switchTab(\'desc\', this)">Описание</button>' +
-                '<button class="tab-btn" onclick="switchTab(\'specs\', this)">Характеристики</button>' +
-              '</div>' +
-              '<div id="tab-desc" class="tab-content" style="display: block;">' +
-                (p.desc ? '<p>' + p.desc + '</p>' : '<p style="color: var(--muted);">Описание для этого товара пока не добавлено.</p>') +
-              '</div>' +
-              '<div id="tab-specs" class="tab-content" style="display: none;">' +
-                '<table class="specs-table">' +
-                  '<tr><td>Бренд</td><td>' + (p.brand || '—') + '</td></tr>' +
-                  '<tr><td>Артикул</td><td>' + (p.art || '—') + '</td></tr>' +
-                  '<tr><td>Раздел</td><td>' + (p.cat1 || '—') + '</td></tr>' +
-                  '<tr><td>Подкатегория</td><td>' + (p.cat2 || '—') + '</td></tr>' +
-                '</table>' +
-                '<p style="font-size: 12.5px; color: var(--muted); margin-top: 15px;">* Точные характеристики и комплектацию уточняйте у менеджера</p>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-
+            '<div class="product-price-block">' + priceHtml + '<div class="product-availability">Наличие: <strong style="color:#2e7d32;">Есть на складе</strong></div>' +
+              '<button class="product-btn" onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)">Добавить в корзину</button></div>' +
+            '<div class="product-tabs"><div class="tabs-header"><button class="tab-btn active" onclick="switchTab(\'desc\', this)">Описание</button><button class="tab-btn" onclick="switchTab(\'specs\', this)">Характеристики</button></div>' +
+              '<div id="tab-desc" class="tab-content" style="display: block;">' + (p.desc ? '<p>' + p.desc + '</p>' : '<p style="color: var(--muted);">Описание для этого товара пока не добавлено.</p>') + '</div>' +
+              '<div id="tab-specs" class="tab-content" style="display: none;"><table class="specs-table">' +
+                  '<tr><td>Бренд</td><td>' + (p.brand || '—') + '</td></tr><tr><td>Артикул</td><td>' + (p.art || '—') + '</td></tr>' +
+                  '<tr><td>Раздел</td><td>' + (p.cat1 || '—') + '</td></tr><tr><td>Подкатегория</td><td>' + (p.cat2 || '—') + '</td></tr>' +
+                '</table><p style="font-size: 12.5px; color: var(--muted); margin-top: 15px;">* Точные характеристики и комплектацию уточняйте у менеджера</p></div></div></div></div>';
       document.getElementById('productContainer').innerHTML = html;
     }
 
