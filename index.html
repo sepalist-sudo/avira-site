@@ -6,20 +6,38 @@
   <title>ЧТУП «АвираГруппСтрой» — Оптовые поставки инструмента, запчастей и стройматериалов в Бресте</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* Баннеры */
+    /* --- СТИЛИ ДЛЯ ПАРТНЕРСКОГО БЛОКА --- */
+    .partner-strip { background: #f8fafc; border-bottom: 1px solid var(--line); padding: 8px 0; }
+    .partner-link { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--white); border: 2px solid var(--accent); border-radius: 0; padding: 8px 15px; text-decoration: none; color: var(--dark); font-weight: 600; transition: 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .partner-link:hover { background: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(124, 82, 149, 0.3); }
+    .partner-icon { font-size: 20px; }
+    .partner-text { font-size: 14px; line-height: 1.4; text-align: center; }
+    .partner-text strong { color: var(--primary); transition: 0.2s; }
+    .partner-link:hover .partner-text strong { color: #fff; }
+    .partner-arrow { font-size: 18px; font-weight: bold; margin-left: 5px; transition: transform 0.2s; }
+    .partner-link:hover .partner-arrow { transform: translateX(5px); }
+
+    @media (max-width: 768px) {
+      .partner-link { padding: 10px; text-align: center; flex-direction: column; gap: 5px; }
+      .partner-text { font-size: 13px; }
+      .partner-arrow { display: none; }
+    }
+
+    /* --- Стили для баннеров --- */
     .image-banner { position: relative; border-radius: 0; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; padding: 30px; background-size: cover; background-position: center; margin-bottom: 16px; background-color: var(--dark); border: 1px solid var(--line); }
     .image-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); }
+    
     .banner-1 { background-image: url('img/bull.jpg'); }
     .banner-2 { background-image: url('img/garden.jpg'); }
     .banner-3 { background-image: url('img/welding.jpg'); }
-    
+
     .image-banner-content { position: relative; z-index: 2; color: #fff; max-width: 600px; }
     .image-banner h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
     .image-banner p { font-size: 15px; color: #cbd5e1; margin-bottom: 20px; }
     .image-banner .btn-image { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; padding: 12px 24px; border-radius: 0; transition: 0.2s; text-decoration: none; }
     .image-banner .btn-image:hover { background: var(--accent-hover); }
 
-    /* Случайные товары */
+    /* --- Стили для блока случайных товаров --- */
     .random-products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; margin-bottom: 20px; }
     .promo-card { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 15px; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
     .promo-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); border-color: var(--primary); }
@@ -104,6 +122,10 @@
           <li><a href="search.html?cat=Строительные и отделочные материалы"><span>Строительные и отделочные материалы</span><span>▸</span></a></li>
           <li><a href="search.html?cat=Крепеж"><span>Крепеж и метизы</span><span>▸</span></a></li>
           <li><a href="search.html?cat=Строительное оборудование"><span>Строительное оборудование и Сплитстоун</span><span>▸</span></a></li>
+          
+          <!-- НОВЫЙ ПУНКТ В МЕНЮ -->
+          <li><a href="musoroprovod.html"><span>Мусоропроводы строительные</span><span>▸</span></a></li>
+
           <li><a href="search.html?cat=Нагреватели"><span>Климатическое оборудование</span><span>▸</span></a></li>
           <li><a href="search.html?cat=Электротехническая продукция"><span>Электротехническая продукция</span><span>▸</span></a></li>
           <li><a href="search.html?cat=Хозтовары"><span>Хозтовары</span><span>▸</span></a></li>
