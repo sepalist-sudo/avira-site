@@ -10,29 +10,14 @@
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
     .breadcrumbs a { color: var(--primary); text-decoration: none; }
     .breadcrumbs a:hover { text-decoration: underline; }
-    
     .page-head { margin-bottom: 24px; }
     .page-head h1 { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
     .page-head p { font-size: 14px; color: var(--muted); }
-    
     .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-bottom: 50px; }
     .b-card { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 20px; display: flex; flex-direction: column; transition: 0.2s; text-decoration: none; }
     .b-card:hover { border-color: var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transform: translateY(-2px); }
-    
-    /* Стили для логотипов */
-    .b-logo { 
-      height: 70px; 
-      display: flex; 
-      align-items: center; 
-      justify-content: flex-start; 
-      margin-bottom: 15px; 
-    }
-    .b-logo img { 
-      max-height: 100%; 
-      max-width: 100%; 
-      object-fit: contain; 
-    }
-    
+    .b-logo { height: 70px; display: flex; align-items: center; justify-content: flex-start; margin-bottom: 15px; }
+    .b-logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
     .b-name { font-size: 16px; font-weight: 900; color: var(--dark); margin-bottom: 6px; line-height: 1.2; }
     .b-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; flex-grow: 1; margin-bottom: 15px; }
     .b-link { font-size: 13px; font-weight: 800; color: var(--accent); }
@@ -48,224 +33,49 @@
 
   <header class="header-main">
     <div class="container header-row">
-      <a href="index.html" class="logo">
-        <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
-      </a>
+      <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
       <nav class="nav">
-        <a href="index.html">Главная</a>
-        <a href="catalog.html">Каталог</a>
-        <a href="brands.html" class="active">Бренды</a>
-        <a href="about.html">О компании</a>
-        <a href="contacts.html">Контакты</a>
+        <a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="brands.html" class="active">Бренды</a><a href="about.html">О компании</a><a href="contacts.html">Контакты</a>
       </nav>
-      <form class="search-wrap" action="search.html" method="get">
-        <input type="text" name="q" placeholder="Поиск по каталогу..." />
-        <button type="submit">Поиск</button>
-      </form>
+      <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по каталогу..." /><button type="submit">Поиск</button></form>
       <div class="header-info">
-        <div>
-          <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
-          <span class="hours">Офис: +375 (162) 25-72-68</span>
-        </div>
+        <div><a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a><span class="hours">Офис: +375 (162) 25-72-68</span></div>
         <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
       </div>
     </div>
   </header>
 
   <div class="container">
-    <div class="breadcrumbs">
-      <a href="index.html">Главная</a> / <span>Бренды</span>
-    </div>
-
-    <div class="page-head">
-      <h1>Торговые марки</h1>
-      <p>Мы работаем только с проверенными производителями профессионального инструмента и оборудования.</p>
-    </div>
+    <div class="breadcrumbs"><a href="index.html">Главная</a> / <span>Бренды</span></div>
+    <div class="page-head"><h1>Торговые марки</h1><p>Мы работаем только с проверенными производителями профессионального инструмента и оборудования.</p></div>
 
     <div class="brands-grid">
-      
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BINZEL" class="b-card">
-        <div class="b-logo"><img src="img/brands/binzel.png" alt="BINZEL"></div>
-        <div class="b-name">BINZEL</div>
-        <div class="b-desc">Сварочные горелки, резаки и комплектующие премиум-класса.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BOSCH" class="b-card">
-        <div class="b-logo"><img src="img/brands/bosch.png" alt="BOSCH"></div>
-        <div class="b-name">BOSCH</div>
-        <div class="b-desc">Профессиональный электроинструмент, измерительная техника, аксессуары.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BULL" class="b-card">
-        <div class="b-logo"><img src="img/brands/bull.png" alt="BULL"></div>
-        <div class="b-name">BULL</div>
-        <div class="b-desc">Садовая и строительная техника, бензоинструмент.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20CHAMPION" class="b-card">
-        <div class="b-logo"><img src="img/brands/champion.png" alt="CHAMPION"></div>
-        <div class="b-name">CHAMPION</div>
-        <div class="b-desc">Бензо- и электроинструмент, генераторы, садовая техника.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20DCK" class="b-card">
-        <div class="b-logo"><img src="img/brands/dck.png" alt="DCK"></div>
-        <div class="b-name">DCK</div>
-        <div class="b-desc">Электроинструмент и оборудование для строительства и ремонта.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20DGM" class="b-card">
-        <div class="b-logo"><img src="img/brands/dgm.png" alt="DGM"></div>
-        <div class="b-name">DGM</div>
-        <div class="b-desc">Садовая, коммунальная техника и силовое оборудование.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ECO" class="b-card">
-        <div class="b-logo"><img src="img/brands/eco.png" alt="ECO"></div>
-        <div class="b-name">ECO</div>
-        <div class="b-desc">Очистители высокого давления, насосное оборудование.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELAND" class="b-card">
-        <div class="b-logo"><img src="img/brands/eland.png" alt="ELAND"></div>
-        <div class="b-name">ELAND</div>
-        <div class="b-desc">Электроинструмент, бензотехника и строительное оборудование.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELITECH" class="b-card">
-        <div class="b-logo"><img src="img/brands/elitech.png" alt="ELITECH"></div>
-        <div class="b-name">ELITECH</div>
-        <div class="b-desc">Электроинструмент, станки и строительное оборудование.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELITECH%20HD" class="b-card">
-        <div class="b-logo"><img src="img/brands/elitechhd.png" alt="ELITECH HD"></div>
-        <div class="b-name">ELITECH HD</div>
-        <div class="b-desc">Профессиональная линейка инструмента для тяжелых условий.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20EXPERT" class="b-card">
-        <div class="b-logo"><img src="img/brands/expert.png" alt="EXPERT"></div>
-        <div class="b-name">EXPERT</div>
-        <div class="b-desc">Ручной инструмент, оснастка и средства индивидуальной защиты.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20FISKARS" class="b-card">
-        <div class="b-logo"><img src="img/brands/fiskars.png" alt="FISKARS"></div>
-        <div class="b-name">FISKARS</div>
-        <div class="b-desc">Премиальный садовый инструмент и инвентарь.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20GEPARD" class="b-card">
-        <div class="b-logo"><img src="img/brands/gepard.png" alt="GEPARD"></div>
-        <div class="b-name">GEPARD</div>
-        <div class="b-desc">Электроинструмент, садовая и силовая техника.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20HDC" class="b-card">
-        <div class="b-logo"><img src="img/brands/hdc.png" alt="HDC"></div>
-        <div class="b-name">HDC</div>
-        <div class="b-desc">Строительное оборудование и техника для бетона.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20KAPRO" class="b-card">
-        <div class="b-logo"><img src="img/brands/kapro.png" alt="KAPRO"></div>
-        <div class="b-name">KAPRO</div>
-        <div class="b-desc">Измерительный, разметочный и строительный инструмент.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MAKITA" class="b-card">
-        <div class="b-logo"><img src="img/brands/makita.png" alt="MAKITA"></div>
-        <div class="b-name">MAKITA</div>
-        <div class="b-desc">Электро- и аккумуляторный инструмент для строительства и ремонта.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MARKAL" class="b-card">
-        <div class="b-logo"><img src="img/brands/markal.png" alt="MARKAL"></div>
-        <div class="b-name">MARKAL</div>
-        <div class="b-desc">Профессиональные маркеры, мелки и маркировочные материалы.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20QBRICK" class="b-card">
-        <div class="b-logo"><img src="img/brands/qbrick.png" alt="QBRICK"></div>
-        <div class="b-name">QBRICK</div>
-        <div class="b-desc">Модульные системы хранения, ящики и органайзеры.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SKIL" class="b-card">
-        <div class="b-logo"><img src="img/brands/skil.png" alt="SKIL"></div>
-        <div class="b-name">SKIL</div>
-        <div class="b-desc">Электроинструмент для дома, дачи и мастерской.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLA" class="b-card">
-        <div class="b-logo"><img src="img/brands/sola.png" alt="SOLA"></div>
-        <div class="b-name">SOLA</div>
-        <div class="b-desc">Высокоточные измерительные приборы (уровни, рулетки).</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLARIS" class="b-card">
-        <div class="b-logo"><img src="img/brands/solaris.png" alt="SOLARIS"></div>
-        <div class="b-name">SOLARIS</div>
-        <div class="b-desc">Садовая техника, бензоинструмент и силовое оборудование.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLIDE" class="b-card">
-        <div class="b-logo"><img src="img/brands/solide.png" alt="SOLIDE"></div>
-        <div class="b-name">SOLIDE</div>
-        <div class="b-desc">Оснастка, расходные материалы и строительный крепеж.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SPLITSTONE" class="b-card">
-        <div class="b-logo"><img src="img/brands/splitsown.png" alt="SPLITSTONE"></div>
-        <div class="b-name">SPLITSTONE</div>
-        <div class="b-desc">Оборудование для бетонных работ и строительной индустрии.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20STIHL" class="b-card">
-        <div class="b-logo"><img src="img/brands/stihl.png" alt="STIHL"></div>
-        <div class="b-name">STIHL</div>
-        <div class="b-desc">Бензопилы, триммеры и профессиональная садовая техника.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20TOPTUL" class="b-card">
-        <div class="b-logo"><img src="img/brands/toptul.png" alt="TOPTUL"></div>
-        <div class="b-name">TOPTUL</div>
-        <div class="b-desc">Профессиональный ручной инструмент и наборы для автосервисов.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
-      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20WORTEX" class="b-card">
-        <div class="b-logo"><img src="img/brands/wortex.png" alt="WORTEX"></div>
-        <div class="b-name">WORTEX</div>
-        <div class="b-desc">Надежный инструмент и оборудование для дома и дачи.</div>
-        <div class="b-link">Запросить счет →</div>
-      </a>
-
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BINZEL" class="b-card"><div class="b-logo"><img src="img/brands/binzel.png" alt="BINZEL"></div><div class="b-name">BINZEL</div><div class="b-desc">Сварочные горелки, резаки и комплектующие премиум-класса.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BOSCH" class="b-card"><div class="b-logo"><img src="img/brands/bosch.png" alt="BOSCH"></div><div class="b-name">BOSCH</div><div class="b-desc">Профессиональный электроинструмент, измерительная техника, аксессуары.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20BULL" class="b-card"><div class="b-logo"><img src="img/brands/bull.png" alt="BULL"></div><div class="b-name">BULL</div><div class="b-desc">Садовая и строительная техника, бензоинструмент.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20CHAMPION" class="b-card"><div class="b-logo"><img src="img/brands/champion.png" alt="CHAMPION"></div><div class="b-name">CHAMPION</div><div class="b-desc">Бензо- и электроинструмент, генераторы, садовая техника.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20DCK" class="b-card"><div class="b-logo"><img src="img/brands/dck.png" alt="DCK"></div><div class="b-name">DCK</div><div class="b-desc">Электроинструмент и оборудование для строительства и ремонта.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20DGM" class="b-card"><div class="b-logo"><img src="img/brands/dgm.png" alt="DGM"></div><div class="b-name">DGM</div><div class="b-desc">Садовая, коммунальная техника и силовое оборудование.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ECO" class="b-card"><div class="b-logo"><img src="img/brands/eco.png" alt="ECO"></div><div class="b-name">ECO</div><div class="b-desc">Очистители высокого давления, насосное оборудование.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELAND" class="b-card"><div class="b-logo"><img src="img/brands/eland.png" alt="ELAND"></div><div class="b-name">ELAND</div><div class="b-desc">Электроинструмент, бензотехника и строительное оборудование.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELITECH" class="b-card"><div class="b-logo"><img src="img/brands/elitech.png" alt="ELITECH"></div><div class="b-name">ELITECH</div><div class="b-desc">Электроинструмент, станки и строительное оборудование.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20ELITECH%20HD" class="b-card"><div class="b-logo"><img src="img/brands/elitechhd.png" alt="ELITECH HD"></div><div class="b-name">ELITECH HD</div><div class="b-desc">Профессиональная линейка инструмента для тяжелых условий.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20EXPERT" class="b-card"><div class="b-logo"><img src="img/brands/expert.png" alt="EXPERT"></div><div class="b-name">EXPERT</div><div class="b-desc">Ручной инструмент, оснастка и средства индивидуальной защиты.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20FISKARS" class="b-card"><div class="b-logo"><img src="img/brands/fiskars.png" alt="FISKARS"></div><div class="b-name">FISKARS</div><div class="b-desc">Премиальный садовый инструмент и инвентарь.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20GEPARD" class="b-card"><div class="b-logo"><img src="img/brands/gepard.png" alt="GEPARD"></div><div class="b-name">GEPARD</div><div class="b-desc">Электроинструмент, садовая и силовая техника.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20HDC" class="b-card"><div class="b-logo"><img src="img/brands/hdc.png" alt="HDC"></div><div class="b-name">HDC</div><div class="b-desc">Строительное оборудование и техника для бетона.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20KAPRO" class="b-card"><div class="b-logo"><img src="img/brands/kapro.png" alt="KAPRO"></div><div class="b-name">KAPRO</div><div class="b-desc">Измерительный, разметочный и строительный инструмент.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MAKITA" class="b-card"><div class="b-logo"><img src="img/brands/makita.png" alt="MAKITA"></div><div class="b-name">MAKITA</div><div class="b-desc">Электро- и аккумуляторный инструмент для строительства и ремонта.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20MARKAL" class="b-card"><div class="b-logo"><img src="img/brands/markal.png" alt="MARKAL"></div><div class="b-name">MARKAL</div><div class="b-desc">Профессиональные маркеры, мелки и маркировочные материалы.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20QBRICK" class="b-card"><div class="b-logo"><img src="img/brands/qbrick.png" alt="QBRICK"></div><div class="b-name">QBRICK</div><div class="b-desc">Модульные системы хранения, ящики и органайзеры.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SKIL" class="b-card"><div class="b-logo"><img src="img/brands/skil.png" alt="SKIL"></div><div class="b-name">SKIL</div><div class="b-desc">Электроинструмент для дома, дачи и мастерской.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLA" class="b-card"><div class="b-logo"><img src="img/brands/sola.png" alt="SOLA"></div><div class="b-name">SOLA</div><div class="b-desc">Высокоточные измерительные приборы (уровни, рулетки).</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLARIS" class="b-card"><div class="b-logo"><img src="img/brands/solaris.png" alt="SOLARIS"></div><div class="b-name">SOLARIS</div><div class="b-desc">Садовая техника, бензоинструмент и силовое оборудование.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SOLIDE" class="b-card"><div class="b-logo"><img src="img/brands/solide.png" alt="SOLIDE"></div><div class="b-name">SOLIDE</div><div class="b-desc">Оснастка, расходные материалы и строительный крепеж.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20SPLITSTONE" class="b-card"><div class="b-logo"><img src="img/brands/splitsown.png" alt="SPLITSTONE"></div><div class="b-name">SPLITSTONE</div><div class="b-desc">Оборудование для бетонных работ и строительной индустрии.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20STIHL" class="b-card"><div class="b-logo"><img src="img/brands/stihl.png" alt="STIHL"></div><div class="b-name">STIHL</div><div class="b-desc">Бензопилы, триммеры и профессиональная садовая техника.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20TOPTUL" class="b-card"><div class="b-logo"><img src="img/brands/toptul.png" alt="TOPTUL"></div><div class="b-name">TOPTUL</div><div class="b-desc">Профессиональный ручной инструмент и наборы для автосервисов.</div><div class="b-link">Запросить счет →</div></a>
+      <a href="mailto:aviragrupp@mail.ru?subject=Запрос%20по%20бренду:%20WORTEX" class="b-card"><div class="b-logo"><img src="img/brands/wortex.png" alt="WORTEX"></div><div class="b-name">WORTEX</div><div class="b-desc">Надежный инструмент и оборудование для дома и дачи.</div><div class="b-link">Запросить счет →</div></a>
     </div>
   </div>
 
@@ -277,8 +87,6 @@
   </footer>
 
   <script src="js/cart.js"></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });
-  </script>
+  <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
 </body>
 </html>
