@@ -22,7 +22,7 @@
     .cart-info { flex-grow: 1; min-width: 0; }
     .cart-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
     .cart-art { font-size: 12px; color: var(--muted); }
-    .cart-price { font-size: 16px; font-weight: 900; color: #2e7d32; margin-top: 6px; }
+    .cart-price { font-size: 15px; font-weight: 900; color: #2e7d32; margin-top: 6px; }
     
     .cart-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .qty-btn { width: 32px; height: 32px; background: var(--primary); color: #fff; border: none; border-radius: 0; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
@@ -226,9 +226,9 @@
           ? '<img src="' + item.img + '" onerror="this.style.display=\'none\'">' 
           : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         
-        // ОКРУГЛЯЕМ ЦЕНУ ПОЗИЦИИ ДО 2 ЗНАКОВ
-        var roundedItemTotal = Math.round(itemTotal * 100) / 100;
-        var priceText = priceNum > 0 ? roundedItemTotal + ' руб.' : 'По запросу';
+        // ОКРУГЛЯЕМ ЦЕНУ ЗА 1 ШТУКУ (а не общую сумму)
+        var roundedUnitPrice = Math.round(priceNum * 100) / 100;
+        var priceText = priceNum > 0 ? roundedUnitPrice + ' руб. / шт.' : 'По запросу';
 
         var div = document.createElement('div');
         div.className = 'cart-item';
