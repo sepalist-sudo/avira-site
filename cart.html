@@ -15,40 +15,40 @@
     .cart-layout { display: grid; grid-template-columns: 1fr 350px; gap: 20px; align-items: start; margin-bottom: 50px; }
     
     /* Список товаров */
-    .cart-items { background: var(--white); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .cart-items { background: var(--white); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
     .cart-item { display: flex; align-items: center; padding: 15px; border-bottom: 1px solid var(--line); gap: 15px; }
     .cart-item:last-child { border-bottom: none; }
     
-    .cart-img { width: 80px; height: 80px; object-fit: contain; background: #f8fafc; border-radius: 6px; flex-shrink: 0; }
+    .cart-img { width: 80px; height: 80px; object-fit: contain; background: #f8fafc; border-radius: 0; flex-shrink: 0; border: 1px solid #f1f5f9; }
     .cart-info { flex-grow: 1; }
     .cart-name { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
     .cart-art { font-size: 12px; color: var(--muted); font-family: monospace; }
     .cart-price { font-size: 16px; font-weight: 900; color: #2e7d32; margin-top: 5px; }
     
     .cart-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-    .qty-btn { background: var(--light-blue); border: none; width: 28px; height: 28px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px; color: var(--primary); transition: 0.2s; }
-    .qty-btn:hover { background: var(--primary); color: #fff; }
+    .qty-btn { background: var(--light-blue); border: 1px solid var(--line); width: 28px; height: 28px; border-radius: 0; cursor: pointer; font-weight: bold; font-size: 16px; color: var(--primary); transition: 0.2s; }
+    .qty-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
     .qty-val { font-weight: 700; min-width: 20px; text-align: center; }
     .remove-btn { background: none; border: none; color: #d92b2b; font-size: 12px; cursor: pointer; margin-left: 10px; text-decoration: underline; }
     
     /* Блок оформления */
-    .checkout-box { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 20px; position: sticky; top: 100px; }
+    .checkout-box { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 20px; position: sticky; top: 100px; }
     .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
     .total-label { font-size: 15px; color: var(--muted); }
     .total-price { font-size: 22px; font-weight: 900; color: var(--dark); }
     
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font-family: inherit; font-size: 14px; outline: none; }
+    .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 0; font-family: inherit; font-size: 14px; outline: none; }
     .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
     
-    .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 6px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; margin-top: 10px; }
+    .btn-submit { width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px; border-radius: 0; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; margin-top: 10px; }
     .btn-submit:hover { background: var(--accent-hover); }
     
-    .empty-cart { padding: 40px; text-align: center; color: var(--muted); font-size: 16px; background: var(--white); border-radius: 8px; border: 1px solid var(--line); }
+    .empty-cart { padding: 40px; text-align: center; color: var(--muted); font-size: 16px; background: var(--white); border-radius: 0; border: 1px solid var(--line); }
     
     /* Сообщение об успехе */
-    .success-message { background: #e8f5e9; border: 1px solid #a5d6a7; color: #2e7d32; padding: 30px; border-radius: 8px; text-align: center; margin-bottom: 30px; display: none; }
+    .success-message { background: #e8f5e9; border: 1px solid #a5d6a7; color: #2e7d32; padding: 30px; border-radius: 0; text-align: center; margin-bottom: 30px; display: none; }
     .success-message h2 { margin-bottom: 10px; font-size: 22px; }
     .success-message p { font-size: 15px; }
 
@@ -227,10 +227,14 @@
 
         cart.forEach(function(item) {
             var priceVal = 0;
+            var priceDisplay = 'По запросу';
+            
             if (item.price) {
                 var cleanPrice = String(item.price).replace(/[^0-9.,]/g, '').replace(',', '.');
                 priceVal = parseFloat(cleanPrice) || 0;
+                priceDisplay = item.price + ' руб.';
             }
+            
             var itemTotal = priceVal * item.qty;
             total += itemTotal;
             var imgSrc = item.img ? item.img : 'https://via.placeholder.com/80?text=Нет+фото';
@@ -241,7 +245,7 @@
                 '<div class="cart-info">' +
                   '<div class="cart-name">' + item.name + '</div>' +
                   '<div class="cart-art">Артикул: ' + item.art + '</div>' +
-                  '<div class="cart-price">' + item.price + ' руб.</div>' +
+                  '<div class="cart-price">' + priceDisplay + '</div>' +
                   '<div class="cart-controls">' +
                     '<button class="qty-btn" onclick="changeQty(\'' + item.art + '\', -1)">-</button>' +
                     '<span class="qty-val">' + item.qty + '</span>' +
@@ -266,7 +270,8 @@
 
         var text = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) {
-            text += '• ' + item.name + ' (Арт: ' + item.art + ') — ' + item.qty + ' шт. × ' + item.price + ' руб.\n';
+            var priceText = item.price ? item.price + ' руб.' : 'по запросу';
+            text += '• ' + item.name + ' (Арт: ' + item.art + ') — ' + item.qty + ' шт. × ' + priceText + '\n';
         });
         text += '\nИТОГО: ' + document.getElementById('totalSum').textContent;
         document.getElementById('orderDetailsInput').value = text;
@@ -280,7 +285,7 @@
         fetch('https://formsubmit.co/ajax/aviragrupp@mail.ru', {
             method: 'POST',
             headers: {
-                'Accept': 'application/json' // <--- ВАЖНО: Говорим FormSubmit, что ждем JSON ответ
+                'Accept': 'application/json'
             },
             body: formData
         })
