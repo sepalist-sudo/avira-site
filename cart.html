@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Корзина и оформление заказа — ЧТУП «АвираГруппСтрой»</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
@@ -116,9 +117,7 @@
     </div>
 
     <div class="cart-layout" id="cartLayout">
-      <div class="cart-items" id="cartItems">
-        <!-- Сюда рендерятся товары -->
-      </div>
+      <div class="cart-items" id="cartItems"></div>
 
       <div class="checkout-box" id="checkoutBox">
         <div class="total-row">
@@ -126,11 +125,12 @@
           <div class="total-price" id="cartTotal">0 руб.</div>
         </div>
         
-        <form id="orderForm">
-          <!-- Скрытые поля для FormSubmit -->
+        <!-- Указываем action и method для страховки (обычная отправка) -->
+        <form id="orderForm" action="https://formsubmit.co/aviragrupp@mail.ru" method="POST">
           <input type="hidden" name="_subject" value="Новый заказ с сайта АвираГруппСтрой">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://sepalist-sudo.github.io/avira-site/cart.html?success=1">
           <input type="hidden" name="orderDetailsInput" id="orderDetailsInput" value="">
 
           <div class="form-group">
@@ -169,19 +169,15 @@
     </div>
   </footer>
 
-  <!-- ПОДКЛЮЧАЕМ ОБЩИЙ СКРИПТ КОРЗИНЫ -->
   <script src="js/cart.js"></script>
   
-  <!-- УНИКАЛЬНЫЙ СКРИПТ ДЛЯ СТРАНИЦЫ КОРЗИНЫ -->
   <script>
-    // Проверка на успешную отправку (если юзер вернулся по ссылке ?success=1)
     if (window.location.search.indexOf('success=1') !== -1) {
-      localStorage.removeItem('avira_cart'); // Очищаем корзину
+      localStorage.removeItem('avira_cart');
       document.getElementById('cartLayout').style.display = 'none';
       document.getElementById('successBlock').style.display = 'block';
       document.querySelector('.page-title').style.display = 'none';
     } else {
-      // Обычная загрузка страницы
       window.addEventListener('DOMContentLoaded', function() {
         updateCartCount();
         renderCart();
@@ -189,7 +185,6 @@
       });
     }
 
-    // Вспомогательная функция для безопасного парсинга цены
     function getNumericPrice(priceStr) {
       if (!priceStr) return 0;
       var cleaned = String(priceStr).replace(/\s/g, '').replace(',', '.');
@@ -197,7 +192,6 @@
       return isNaN(num) ? 0 : num;
     }
 
-    // Функция рендера корзины (вызывается из js/cart.js при изменениях)
     window.renderCart = function() {
       var cart = getCart();
       var container = document.getElementById('cartItems');
@@ -226,7 +220,6 @@
           ? '<img src="' + item.img + '" onerror="this.style.display=\'none\'">' 
           : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         
-        // ОКРУГЛЯЕМ ЦЕНУ ЗА 1 ШТУКУ (а не общую сумму)
         var roundedUnitPrice = Math.round(priceNum * 100) / 100;
         var priceText = priceNum > 0 ? roundedUnitPrice + ' руб. / шт.' : 'По запросу';
 
@@ -248,15 +241,15 @@
         container.appendChild(div);
       });
 
-      // ОКРУГЛЯЕМ ОБЩИЙ ИТОГ ДО 2 ЗНАКОВ
       var roundedTotal = Math.round(total * 100) / 100;
       document.getElementById('cartTotal').textContent = total > 0 ? roundedTotal + ' руб.' : 'По запросу';
     };
 
-    // Инициализация и отправка формы
     function initForm() {
       var form = document.getElementById('orderForm');
+      
       form.addEventListener('submit', function(e) {
+        // Блокируем стандартную отправку, чтобы попробовать AJAX
         e.preventDefault();
         
         var cart = getCart();
@@ -266,7 +259,6 @@
         submitBtn.disabled = true;
         submitBtn.textContent = 'Отправка...';
 
-        // Формируем текстовый список товаров для письма
         var details = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) {
           details += '• ' + (item.name || 'Товар') + ' (Арт: ' + (item.art || '') + ')\n';
@@ -274,30 +266,41 @@
         });
         document.getElementById('orderDetailsInput').value = details;
 
-        // Собираем данные формы
         var formData = new FormData(form);
 
-        // Отправка через AJAX FormSubmit
+        // Создаем контроллер для отмены запроса, если он зависнет (15 сек)
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function() { controller.abort(); }, 15000);
+
         fetch('https://formsubmit.co/ajax/aviragrupp@mail.ru', {
           method: 'POST',
-          body: formData
+          body: formData,
+          headers: { 'Accept': 'application/json' },
+          signal: controller.signal
         })
         .then(function(response) {
+          clearTimeout(timeoutId);
           if (response.ok) {
-            // Успех
-            localStorage.removeItem('avira_cart');
-            document.getElementById('cartLayout').style.display = 'none';
-            document.getElementById('successBlock').style.display = 'block';
-            document.querySelector('.page-title').style.display = 'none';
-            updateCartCount();
+            return response.json();
           } else {
-            throw new Error('Ошибка сервера');
+            throw new Error('Ошибка сервера: ' + response.status);
           }
         })
+        .then(function(data) {
+          // Если дошли сюда — заказ улетел
+          localStorage.removeItem('avira_cart');
+          document.getElementById('cartLayout').style.display = 'none';
+          document.getElementById('successBlock').style.display = 'block';
+          document.querySelector('.page-title').style.display = 'none';
+          updateCartCount();
+        })
         .catch(function(error) {
-          alert('Не удалось отправить заказ. Пожалуйста, проверьте интернет или свяжитесь с нами по телефону.');
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Отправить заказ';
+          clearTimeout(timeoutId);
+          console.warn('AJAX не сработал:', error);
+          
+          // СТРАХОВКА: Если AJAX упал или завис, отправляем форму обычным способом (с перезагрузкой)
+          alert('Происходит перенаправление на страницу подтверждения...');
+          form.submit(); // Это вызовет обычную отправку (сработает action="https://formsubmit.co/...")
         });
       });
     }
