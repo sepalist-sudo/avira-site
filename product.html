@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Карточка товара — ЧТУП «АвираГруппСтрой»</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .breadcrumbs { padding: 16px 0 8px; font-size: 12.5px; color: var(--muted); }
@@ -22,7 +23,10 @@
     .product-meta strong { color: var(--text); }
 
     .product-price-block { margin-bottom: 25px; }
-    .product-price { font-size: 32px; font-weight: 900; color: #2e7d32; margin-bottom: 8px; }
+    
+    /* Цвет цены */
+    .product-price { font-size: 32px; font-weight: 900; color: #55435e; margin-bottom: 8px; }
+    
     .product-price-none { font-size: 20px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
     .product-availability { font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
     .product-btn { background: var(--accent); color: #fff; border: none; border-radius: 0; width: 100%; padding: 15px; font-size: 15px; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -88,7 +92,6 @@
       <a href="index.html">Главная</a> / <a href="catalog.html">Каталог</a> / <span id="breadcrumbName">Загрузка...</span>
     </div>
 
-    <!-- Сюда скрипт вставит карточку товара -->
     <div id="productContainer">
       <div style="text-align: center; padding: 50px; color: var(--muted);">Загрузка данных о товаре...</div>
     </div>
@@ -106,18 +109,15 @@
     <span id="toastText">Товар добавлен в корзину</span>
   </div>
 
-  <!-- ПОДКЛЮЧАЕМ ОБЩИЕ СКРИПТЫ -->
   <script src="js/cart.js"></script>
   <script src="js/catalog.js"></script>
   
-  <!-- УНИКАЛЬНЫЙ СКРИПТ ДЛЯ КАРТОЧКИ ТОВАРА -->
   <script>
     window.allProducts = [];
     var currentProduct = null;
 
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
-      
       var art = new URLSearchParams(window.location.search).get('art');
       
       if (!art) {
@@ -125,18 +125,14 @@
         return;
       }
 
-      // Загружаем все товары
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
-        
-        // Ищем нужный товар по артикулу
         currentProduct = allProducts.find(function(p) { return p.art === art; });
 
         if (!currentProduct) {
-          showEmpty('Товар с артикулом <strong>' + art + '</strong> не найден в базе. Возможно, он снят с производства или артикул указан неверно.');
+          showEmpty('Товар с артикулом <strong>' + art + '</strong> не найден в базе.');
           return;
         }
-        
         renderProduct(currentProduct);
       });
     });
@@ -152,17 +148,14 @@
     }
 
     function renderProduct(p) {
-      // Обновляем заголовок вкладки и хлебные крошки
       document.title = (p.name || 'Товар') + ' — АвираГруппСтрой';
       document.getElementById('breadcrumbName').textContent = p.name || 'Товар';
 
-      // Проверка на нулевую цену
       var hasPrice = p.price && p.price !== '0' && p.price !== '0.00';
       var priceHtml = hasPrice 
         ? '<div class="product-price">' + p.price + ' руб.</div>' 
         : '<div class="product-price-none">Цена по запросу</div>';
 
-      // Безопасный вывод картинки (без внешних заглушек)
       var imgHtml = p.img 
         ? '<img src="' + p.img + '" onerror="this.style.display=\'none\'; document.getElementById(\'noPhotoMsg\').style.display=\'block\';"><div id="noPhotoMsg" style="display:none; color: #cbd5e1; font-size: 14px;">Нет фото</div>' 
         : '<div style="color: #cbd5e1; font-size: 14px;">Нет фото</div>';
@@ -172,29 +165,23 @@
       var html = 
         '<div class="product-layout">' +
           '<div class="product-image-box">' + imgHtml + '</div>' +
-          
           '<div class="product-info-box">' +
             '<div class="product-brand">' + (p.brand || 'Без бренда') + '</div>' +
             '<h1 class="product-title">' + (p.name || '') + '</h1>' +
             '<div class="product-meta">Артикул: <strong>' + (p.art || '') + '</strong> • Раздел: ' + (p.cat1 || 'Разное') + ' / ' + (p.cat2 || 'Разное') + '</div>' +
-            
             '<div class="product-price-block">' +
               priceHtml +
               '<div class="product-availability">Наличие: <strong style="color:#2e7d32;">Есть на складе</strong></div>' +
-              // Передаем массив в функцию корзины
               '<button class="product-btn" onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)">Добавить в корзину</button>' +
             '</div>' +
-            
             '<div class="product-tabs">' +
               '<div class="tabs-header">' +
                 '<button class="tab-btn active" onclick="switchTab(\'desc\', this)">Описание</button>' +
                 '<button class="tab-btn" onclick="switchTab(\'specs\', this)">Характеристики</button>' +
               '</div>' +
-              
               '<div id="tab-desc" class="tab-content" style="display: block;">' +
                 (p.desc ? '<p>' + p.desc + '</p>' : '<p style="color: var(--muted);">Описание для этого товара пока не добавлено.</p>') +
               '</div>' +
-              
               '<div id="tab-specs" class="tab-content" style="display: none;">' +
                 '<table class="specs-table">' +
                   '<tr><td>Бренд</td><td>' + (p.brand || '—') + '</td></tr>' +
@@ -211,14 +198,11 @@
       document.getElementById('productContainer').innerHTML = html;
     }
 
-    // Переключение вкладок
     function switchTab(tabId, btn) {
       var contents = document.querySelectorAll('.tab-content');
       for(var i = 0; i < contents.length; i++) { contents[i].style.display = 'none'; }
-      
       var buttons = document.querySelectorAll('.tab-btn');
       for(var i = 0; i < buttons.length; i++) { buttons[i].classList.remove('active'); }
-      
       document.getElementById('tab-' + tabId).style.display = 'block';
       btn.classList.add('active');
     }
