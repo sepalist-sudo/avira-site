@@ -32,9 +32,9 @@
     .remove-btn:hover { color: #dc2626; transform: scale(1.1); }
 
     .checkout-box { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 24px; position: sticky; top: 100px; }
-    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
-    .total-label { font-size: 15px; font-weight: 700; color: var(--muted); }
-    .total-price { font-size: 24px; font-weight: 900; color: var(--dark); }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--line); gap: 10px; }
+    .total-label { font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .total-price { font-size: 24px; font-weight: 900; color: var(--dark); text-align: right; }
     
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
@@ -63,6 +63,7 @@
     @media (max-width: 600px) {
       .cart-item { flex-wrap: wrap; }
       .cart-controls { width: 100%; justify-content: space-between; margin-top: 10px; }
+      .total-price { font-size: 20px; }
     }
   </style>
 </head>
@@ -191,7 +192,6 @@
     // Вспомогательная функция для безопасного парсинга цены
     function getNumericPrice(priceStr) {
       if (!priceStr) return 0;
-      // Убираем все кроме цифр, точки и запятой. Заменяем запятую на точку.
       var cleaned = String(priceStr).replace(/\s/g, '').replace(',', '.');
       var num = parseFloat(cleaned);
       return isNaN(num) ? 0 : num;
@@ -226,7 +226,9 @@
           ? '<img src="' + item.img + '" onerror="this.style.display=\'none\'">' 
           : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         
-        var priceText = priceNum > 0 ? itemTotal + ' руб.' : 'По запросу';
+        // ОКРУГЛЯЕМ ЦЕНУ ПОЗИЦИИ ДО 2 ЗНАКОВ
+        var roundedItemTotal = Math.round(itemTotal * 100) / 100;
+        var priceText = priceNum > 0 ? roundedItemTotal + ' руб.' : 'По запросу';
 
         var div = document.createElement('div');
         div.className = 'cart-item';
@@ -246,7 +248,9 @@
         container.appendChild(div);
       });
 
-      document.getElementById('cartTotal').textContent = total > 0 ? total + ' руб.' : 'По запросу';
+      // ОКРУГЛЯЕМ ОБЩИЙ ИТОГ ДО 2 ЗНАКОВ
+      var roundedTotal = Math.round(total * 100) / 100;
+      document.getElementById('cartTotal').textContent = total > 0 ? roundedTotal + ' руб.' : 'По запросу';
     };
 
     // Инициализация и отправка формы
