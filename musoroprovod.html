@@ -200,7 +200,7 @@
         // Ссылка на карточку товара (product.html)
         var productUrl = 'product.html?art=' + encodeURIComponent(p.art);
         
-        var imgHtml = p.img ? '<a href="' + productUrl + '"><img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
+        var imgHtml = p.img ? '<a href="' + productUrl + '"><img src="' + p.img + '" loading="lazy" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         var catDisplay = p.cat1 + ' / ' + p.cat2;
         var safeArt = (p.art || '').replace(/'/g, "\\'");
 
