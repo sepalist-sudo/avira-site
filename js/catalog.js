@@ -13,7 +13,7 @@ function parseCSV(text) {
         if (ch === '"') { if (inQuotes && next === '"') { cur += '"'; i++; } else { inQuotes = !inQuotes; } } 
         else if (ch === delimiter && !inQuotes) { row.push(cur.trim()); cur = ''; } 
         else if ((ch === '\n' || (ch === '\r' && next === '\n')) && !inQuotes) { if (ch === '\r') i++; row.push(cur.trim()); if (row.length > 1) rows.push(row); row = []; cur = ''; } 
-        else { cur += ch; }
+        else { cur += ch; } 
     }
     if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows;
 }
@@ -33,6 +33,7 @@ function processCSVToArray(csvText, sourceName) {
         var idxBrand = getIdx(['brand', 'бренд', 'производитель'], ['бренд', 'производитель']);
         var idxPrice = getIdx(['цена "розничная цена"', 'цена рц', 'price', 'цена'], ['цена']);
         var idxDesc = getIdx(['description_short', 'детальное описание', 'описание'], ['описание']);
+        var idxSpecs = getIdx(['specs', 'характеристики'], ['характеристик']);
         var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
         var idxCat1 = getIdx(['parentid_name1', 'название основго раздела', 'группа товаров'], ['раздел', 'категория']);
         var idxCat2 = getIdx(['parentid_name2', 'название раздела', 'подкатегория'], ['подкатегория']);
@@ -41,8 +42,27 @@ function processCSVToArray(csvText, sourceName) {
         
         for (var i = 1; i < rows.length; i++) {
             var r = rows[i]; if (!r[idxName]) continue;
+            
             var descText = idxDesc >= 0 ? r[idxDesc] : ''; 
             descText = descText.replace(/<[^>]*>?/gm, '').replace(/\s+/g, ' ').trim(); 
+            
+            var specsText = idxSpecs >= 0 ? r[idxSpecs] : '';
+            if (specsText) {
+                specsText = specsText
+                    .replace(/\r/g, '\n')
+                    .replace(/<br\s*\/?>/gi, '\n')
+                    .replace(/<\/t[rd]>/gi, '\n')
+                    .replace(/<[^>]*>?/gm, '')
+                    .replace(/&nbsp;/g, ' ')
+                    .replace(/[ \t]+/g, ' ')
+                    .replace(/\n[ \t]+/g, '\n')
+                    .replace(/\n{2,}/g, '\n')
+                    .trim();
+            }
+            
+            var priceVal = idxPrice >= 0 ? (r[idxPrice] || '') : '';
+            priceVal = priceVal.replace(/\.0+$/, '').replace(/\./g, ',');
+            
             var imgUrl = idxImg >= 0 ? r[idxImg] : ''; 
             if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; 
             if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
@@ -51,8 +71,9 @@ function processCSVToArray(csvText, sourceName) {
                 name: r[idxName], 
                 art: r[idxArt], 
                 brand: idxBrand >= 0 ? r[idxBrand] : '', 
-                price: idxPrice >= 0 ? r[idxPrice] : '', 
+                price: priceVal, 
                 desc: descText, 
+                specs: specsText,
                 img: imgUrl,
                 cat1: idxCat1 >= 0 ? r[idxCat1] : '',
                 cat2: idxCat2 >= 0 ? r[idxCat2] : ''
@@ -80,7 +101,6 @@ function loadFile(url, callback) {
     xhr.send();
 }
 
-// Главная функция загрузки всех прайсов
 function loadAllProducts(callback) {
     var allProducts = [];
     loadFile('./price.csv', function(toolsText) {
@@ -98,7 +118,10 @@ function loadAllProducts(callback) {
                         if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } 
                         allProducts.push(item); 
                     });
-                    callback(allProducts);
+                    loadFile('./price_eland.csv', function(elandText) {
+                        allProducts = allProducts.concat(processCSVToArray(elandText, 'eland'));
+                        callback(allProducts);
+                    });
                 });
             });
         });
