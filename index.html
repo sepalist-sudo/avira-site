@@ -109,7 +109,7 @@
           <li><a href="search.html?cat=Строительные и отделочные материалы"><span>Строительные и отделочные материалы</span><span>▸</span></a></li>
           <li><a href="search.html?cat=Крепеж"><span>Крепеж и метизы</span><span>▸</span></a></li>
           <li><a href="search.html?cat=Строительное оборудование"><span>Строительное оборудование и Сплитстоун</span><span>▸</span></a></li>
-          
+
           <!-- Удалены ссылки на мусоропроводы и бетон -->
 
           <li><a href="search.html?cat=Нагреватели"><span>Климатическое оборудование</span><span>▸</span></a></li>
@@ -187,11 +187,18 @@
 
     function renderRandomProducts() {
       var container = document.getElementById('randomProducts');
+
+      // Разделы, товары из которых попадают в «Рекомендуем к покупке»
       var allowedCategories = ["Электроинструмент","Садовый инструмент","Климатическое оборудование","Пневматическое","Очистители","Сварочное","Автомобильные товары","Строительное оборудование","Строительные и отделочные материалы"];
-      
-      var goodProducts = allProducts.filter(function(p) { 
+
+      // Только товары С КАРТИНКОЙ и ценой
+      var goodProducts = allProducts.filter(function(p) {
           var hasImgAndPrice = p.img && p.img.length > 5 && p.price && p.price !== '0' && p.price !== '0.00';
           if (!hasImgAndPrice) return false;
+
+          // Товары из прайса Eland добавляем всегда (у них своя структура разделов)
+          if (p.source === 'eland') return true;
+
           var catString = ((p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
           return allowedCategories.some(function(allowed) { return catString.indexOf(allowed.toLowerCase()) !== -1; });
       });
@@ -200,23 +207,48 @@
           container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет подходящих товаров.</div>'; 
           return; 
       }
-      
+
+      var TARGET = 12;               // сколько карточек показать
+      var CANDIDATES = 40;           // сколько перебрать, чтобы отсеять битые картинки
+
       goodProducts.sort(function() { return 0.5 - Math.random(); });
-      var randomItems = goodProducts.slice(0, 12);
-      var html = '';
-      
-      randomItems.forEach(function(p) {
-        var safeArt = (p.art || '').replace(/'/g, "\\'");
-        html += 
-          '<div class="promo-card">' +
-            '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-img"><img src="' + p.img + '" onerror="this.style.display=\'none\'"></a>' +
-            '<div class="promo-brand">' + (p.brand || 'Товар') + '</div>' +
-            '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-title">' + p.name + '</a>' +
-            '<div class="promo-price">' + p.price + ' руб.</div>' +
-            '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" class="promo-btn">В корзину</button>' +
-          '</div>';
+      var candidates = goodProducts.slice(0, CANDIDATES);
+
+      function renderCards(items) {
+        if (!items.length) {
+          container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет подходящих товаров.</div>';
+          return;
+        }
+        var html = '';
+        items.forEach(function(p) {
+          var safeArt = (p.art || '').replace(/'/g, "\\'");
+          html +=
+            '<div class="promo-card">' +
+              '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-img"><img src="' + p.img + '" alt=""></a>' +
+              '<div class="promo-brand">' + (p.brand || 'Товар') + '</div>' +
+              '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-title">' + p.name + '</a>' +
+              '<div class="promo-price">' + p.price + ' руб.</div>' +
+              '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" class="promo-btn">В корзину</button>' +
+            '</div>';
+        });
+        container.innerHTML = html;
+      }
+
+      // Берём только те товары, чья картинка реально загрузилась
+      var picked = [];
+      var pending = candidates.length;
+
+      function finish() {
+        pending--;
+        if (pending <= 0) { renderCards(picked.slice(0, TARGET)); }
+      }
+
+      candidates.forEach(function(p) {
+        var probe = new Image();
+        probe.onload = function() { if (picked.length < TARGET) { picked.push(p); } finish(); };
+        probe.onerror = function() { finish(); };
+        probe.src = p.img;
       });
-      container.innerHTML = html;
     }
   </script>
 </body>
