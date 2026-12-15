@@ -5,7 +5,7 @@ function parseCSV(text) {
     var commas = (firstLine.match(/,/g) || []).length; 
     var tabs = (firstLine.match(/\t/g) || []).length;
     var delimiter = ';'; 
-    if (commas > semicolons && commas > tabs) delimiter = ','; 
+    if (commas > semicolons && commas > tabs) delimiter = ',';
     if (tabs > semicolons && tabs > commas) delimiter = '\t';
     var rows = []; var row = []; var cur = ''; var inQuotes = false;
     for (var i = 0; i < text.length; i++) {
@@ -76,7 +76,8 @@ function processCSVToArray(csvText, sourceName) {
                 specs: specsText,
                 img: imgUrl,
                 cat1: idxCat1 >= 0 ? r[idxCat1] : '',
-                cat2: idxCat2 >= 0 ? r[idxCat2] : ''
+                cat2: idxCat2 >= 0 ? r[idxCat2] : '',
+                source: sourceName
             });
         }
     } catch(e) { console.error('Ошибка при чтении ' + sourceName, e); } 
@@ -97,7 +98,7 @@ function loadFile(url, callback) {
             } catch (e) { callback(''); }
         } else { callback(''); }
     }; 
-    xhr.onerror = function() { callback(''); }; 
+    xhr.onerror = function() { callback(''); };
     xhr.send();
 }
 
