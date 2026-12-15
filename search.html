@@ -173,7 +173,9 @@
       // чтобы список подгрупп всегда показывал все доступные варианты)
       var base = allProducts.filter(function(p) {
         var matchCat = !cat || (p.cat1 || '').toLowerCase().indexOf(cat.toLowerCase()) !== -1 || (p.cat2 || '').toLowerCase().indexOf(cat.toLowerCase()) !== -1;
-        var matchQ = !q || (p.name || '').toLowerCase().indexOf(q) !== -1 || (p.art || '').toLowerCase().indexOf(q) !== -1 || (p.brand || '').toLowerCase().indexOf(q) !== -1;
+        // ищем по названию, артикулу, бренду, разделу и подкатегории
+        var haystack = ((p.name || '') + ' ' + (p.art || '') + ' ' + (p.brand || '') + ' ' + (p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
+        var matchQ = !q || haystack.indexOf(q) !== -1;
         var matchB = !brand || p.brand === brand;
         return matchCat && matchQ && matchB;
       });
