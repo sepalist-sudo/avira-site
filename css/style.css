@@ -6,10 +6,11 @@
   --white: #ffffff;
   --dark: #1e2235;
   --dark2: #2a314d;
-  --primary: #3b4a7a;     
-  --primary-hover: #2f3b63;
-  --accent: #7c5295;      
-  --accent-hover: #6a4582;
+  --primary: #2f3f74;     
+  --primary-hover: #26325c;
+  --accent: #8a3fb0;      
+  --accent-hover: #71308f;
+  --price: #3b2a4a;
   --light-blue: #eaecf5;
   --text: #2c3e50;
   --muted: #6a7a8a;
@@ -27,6 +28,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
   background: var(--bg); 
   color: var(--text); 
+  font-size: 14px;
   line-height: 1.5; 
   overflow-y: scroll; 
   display: flex;
@@ -43,7 +45,7 @@ body > .container { flex: 1 0 auto; }
 /* =========================================
    ВЕРХНЯЯ ПАНЕЛЬ И ШАПКА
    ========================================= */
-.top-bar { background: #f1f5f9; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); padding: 8px 0; }
+.top-bar { background: #f1f5f9; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); padding: 8px 0; }
 .top-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
 .header-main { background: var(--white); padding: 14px 0; border-bottom: 3px solid var(--primary); position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
@@ -53,8 +55,8 @@ body > .container { flex: 1 0 auto; }
    ЛОГОТИП (БЕЗ СКРУГЛЕНИЙ)
    ========================================= */
 .logo { display: inline-flex; align-items: center; gap: 2px; text-decoration: none; }
-.logo-badge-blue { background: #3b4a7a; color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0; line-height: 1; letter-spacing: 0.5px; }
-.logo-badge-purple { background: #7c5295; color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0; line-height: 1; letter-spacing: 0.5px; }
+.logo-badge-blue { background: var(--primary); color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0; line-height: 1; letter-spacing: 0.5px; }
+.logo-badge-purple { background: var(--accent); color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0; line-height: 1; letter-spacing: 0.5px; }
 
 /* =========================================
    МЕНЮ И ПОИСК
@@ -70,7 +72,7 @@ body > .container { flex: 1 0 auto; }
 
 .header-info { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 15px; }
 .header-info .phone { font-size: 17px; font-weight: 800; color: var(--dark); display: block; }
-.header-info .hours { font-size: 11.5px; color: var(--muted); }
+.header-info .hours { font-size: 12px; color: var(--muted); }
 .header-info a { color: var(--accent); font-weight: 700; }
 
 /* =========================================
@@ -100,9 +102,9 @@ body > .container { flex: 1 0 auto; }
 .sidebar { background: var(--white); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
 .sidebar-head { background: var(--primary); color: #fff; font-weight: 800; font-size: 13px; padding: 12px 16px; letter-spacing: .5px; text-transform: uppercase; }
 .cat-list { list-style: none; }
-.cat-list li a { display: flex; justify-content: space-between; align-items: center; padding: 9.5px 15px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--line); transition: background .15s; }
+.cat-list li a { display: flex; justify-content: space-between; align-items: center; padding: 9.5px 15px; font-size: 13.5px; color: var(--text); border-bottom: 1px solid var(--line); transition: background .15s, box-shadow .15s; }
 .cat-list li:last-child a { border-bottom: none; }
-.cat-list li a:hover { background: #f8fafc; color: var(--primary); font-weight: 600; }
+.cat-list li a:hover { background: #f6f3fa; color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
 
 .content-col { display: flex; flex-direction: column; gap: 20px; }
 
@@ -121,20 +123,20 @@ body > .container { flex: 1 0 auto; }
 .btn-outline:hover { background: rgba(255,255,255,.15); }
 
 .promo-banner { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 0; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
-.promo-tag { display: inline-block; background: #f1f5f9; color: var(--accent); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 0; margin-bottom: 6px; text-transform: uppercase; }
-.promo-banner h3 { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
-.promo-banner p { font-size: 13.5px; color: #475569; max-width: 640px; }
+.promo-tag { display: inline-block; background: #f1f5f9; color: var(--accent); font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 0; margin-bottom: 6px; text-transform: uppercase; }
+.promo-banner h3 { font-size: 17.5px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+.promo-banner p { font-size: 14px; color: #475569; max-width: 640px; }
 .promo-link { background: var(--dark); color: #fff; font-weight: 700; font-size: 13.5px; padding: 10px 18px; border-radius: 0; white-space: nowrap; transition: 0.2s; }
 .promo-link:hover { background: var(--accent); }
 
 .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.sec-head h2 { font-size: 20px; font-weight: 800; color: var(--dark); }
+.sec-head h2 { font-size: 21px; font-weight: 800; color: var(--dark); }
 .dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .dir-card { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--primary); transition: transform .15s, box-shadow .15s; }
 .dir-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.06); }
-.dir-sub { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; display: block; }
+.dir-sub { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; display: block; }
 .dir-card h3 { font-size: 16.5px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
-.dir-card p { font-size: 13px; color: #475569; margin-bottom: 14px; }
+.dir-card p { font-size: 13.5px; color: #475569; margin-bottom: 14px; }
 .dir-more { font-size: 13px; font-weight: 700; color: var(--dark); }
 .dir-card:hover .dir-more { color: var(--accent); }
 
