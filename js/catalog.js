@@ -37,6 +37,7 @@ function processCSVToArray(csvText, sourceName) {
         var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
         var idxCat1 = getIdx(['parentid_name1', 'название основго раздела', 'группа товаров'], ['раздел', 'категория']);
         var idxCat2 = getIdx(['parentid_name2', 'название раздела', 'подкатегория'], ['подкатегория']);
+        var idxCat3 = getIdx(['parentid_name3', 'название подраздела', 'подраздел'], ['подраздел']);
         
         if (idxName === -1 || idxArt === -1) return result;
         
@@ -77,6 +78,7 @@ function processCSVToArray(csvText, sourceName) {
                 img: imgUrl,
                 cat1: idxCat1 >= 0 ? r[idxCat1] : '',
                 cat2: idxCat2 >= 0 ? r[idxCat2] : '',
+                cat3: idxCat3 >= 0 ? r[idxCat3] : '',
                 source: sourceName
             });
         }
