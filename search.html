@@ -148,6 +148,7 @@
       updateCartCount();
       var params = new URLSearchParams(window.location.search);
       var qParam = params.get('q') || '';
+      var brandParam = params.get('brand') || '';
       currentCat = params.get('cat') || '';
       selectedSubcat = params.get('subcat') || '';
 
@@ -157,11 +158,28 @@
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
         if (allProducts.length > 0) {
-          var brands = [];
-          allProducts.forEach(function(p) { if (p.brand && brands.indexOf(p.brand) === -1) brands.push(p.brand); });
-          brands.sort();
+          // Список брендов без дублей по регистру (MAKITA / Makita — один бренд)
           var bf = document.getElementById('brandFilter');
+          var seenBrands = {};
+          var brands = [];
+          allProducts.forEach(function(p) {
+            var b = (p.brand || '').trim();
+            if (!b) return;
+            var key = b.toUpperCase();
+            if (seenBrands[key]) return;
+            seenBrands[key] = true;
+            brands.push(b);
+          });
+          brands.sort(function(a, b) { return a.localeCompare(b); });
           brands.forEach(function(b) { var opt = document.createElement('option'); opt.value = b; opt.textContent = b; bf.appendChild(opt); });
+
+          // Предвыбор бренда из ссылки: search.html?brand=XXX
+          if (brandParam) {
+            var wanted = brandParam.trim().toUpperCase();
+            for (var oi = 0; oi < bf.options.length; oi++) {
+              if (bf.options[oi].value.toUpperCase() === wanted) { bf.value = bf.options[oi].value; break; }
+            }
+          }
           runSearch();
         } else {
           document.getElementById('statusBox').innerHTML = '<span style="color:red">Ошибка: товары не загружены.</span>';
@@ -263,7 +281,7 @@
           var haystack = ((p.name || '') + ' ' + (p.art || '') + ' ' + (p.brand || '') + ' ' + (p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
           for (var ti = 0; ti < qTerms.length; ti++) { if (haystack.indexOf(qTerms[ti]) !== -1) { matchQ = true; break; } }
         }
-        var matchB = !brand || p.brand === brand;
+        var matchB = !brand || (p.brand || '').toLowerCase() === brand.toLowerCase();
         return matchCat && matchQ && matchB;
       });
 
@@ -297,10 +315,13 @@
 
       var heading = document.getElementById('resHeading');
       if (cat) {
-        heading.textContent = 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
+        heading.textContent = (brand ? 'Бренд ' + brand + ' • ' : '') + 'Раздел: ' + cat + ' (найдено: ' + filteredProducts.length + ')';
+      } else if (brand) {
+        heading.textContent = 'Бренд: ' + brand + ' (найдено: ' + filteredProducts.length + ')';
       } else {
         heading.textContent = 'Найдено товаров: ' + filteredProducts.length;
       }
+      if (brand && !cat) { document.getElementById('breadcrumbCat').textContent = brand; }
 
       document.getElementById('statusBox').style.display = 'none';
       shownCount = 0;
