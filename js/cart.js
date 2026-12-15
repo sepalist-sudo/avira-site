@@ -48,6 +48,28 @@ function addToCartByArt(art, productsArray) {
     showToast(product.name);
 }
 
+// Для товаров БЕЗ артикула: берём товар по его индексу в allProducts,
+// чтобы карточка и корзина работали корректно
+function addToCartByIndex(idx) {
+    var products = window.allProducts || [];
+    var product = products[idx];
+    if (!product) return;
+
+    var key = product.art || ('ID' + idx);
+    var cart = getCart();
+    var existingItem = cart.find(function(item) { return (item.art || '') === key; });
+    if (existingItem) {
+        existingItem.qty += 1;
+    } else {
+        var newItem = Object.assign({}, product);
+        if (!newItem.art) { newItem.art = key; }
+        newItem.qty = 1;
+        cart.push(newItem);
+    }
+    saveCart(cart);
+    showToast(product.name);
+}
+
 function changeQty(art, delta) {
     var cart = getCart();
     var item = cart.find(function(i) { return i.art === art; });
