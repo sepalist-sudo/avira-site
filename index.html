@@ -221,14 +221,19 @@
         }
         var html = '';
         items.forEach(function(p) {
+          var idx = allProducts.indexOf(p);
+          var href = 'product.html?i=' + idx;
           var safeArt = (p.art || '').replace(/'/g, "\\'");
+          var cartAction = p.art
+            ? "addToCartByArt('" + safeArt + "', window.allProducts)"
+            : "addToCartByIndex(" + idx + ")";
           html +=
             '<div class="promo-card">' +
-              '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-img"><img src="' + p.img + '" alt=""></a>' +
+              '<a href="' + href + '" class="promo-img"><img src="' + p.img + '" alt=""></a>' +
               '<div class="promo-brand">' + (p.brand || 'Товар') + '</div>' +
-              '<a href="product.html?art=' + encodeURIComponent(p.art) + '" class="promo-title">' + p.name + '</a>' +
+              '<a href="' + href + '" class="promo-title">' + p.name + '</a>' +
               '<div class="promo-price">' + p.price + ' руб.</div>' +
-              '<button onclick="addToCartByArt(\'' + safeArt + '\', window.allProducts)" class="promo-btn">В корзину</button>' +
+              '<button onclick="' + cartAction + '" class="promo-btn">В корзину</button>' +
             '</div>';
         });
         container.innerHTML = html;
