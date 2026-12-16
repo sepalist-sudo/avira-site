@@ -18,11 +18,13 @@
     
     /* --- Подгруппы: кнопки-фильтры сверху --- */
     .subcat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; padding: 7px 13px; font-size: 12.5px; font-weight: 600; color: var(--text); cursor: pointer; border-radius: 0; transition: 0.15s; font-family: inherit; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; padding: 9px 13px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; border-radius: 0; transition: 0.15s; font-family: inherit; }
     .chip:hover { border-color: var(--primary); color: var(--primary); }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .chip .chip-count { font-size: 11px; font-weight: 800; opacity: 0.65; }
+    .chip .chip-count { font-size: 12px; font-weight: 800; opacity: 0.65; }
     .chip.active .chip-count { opacity: 0.9; }
+    .chip-toggle { border-style: dashed; color: var(--accent); font-weight: 800; }
+    .chip-toggle:hover { border-color: var(--accent); background: #faf5fd; color: var(--accent); }
     
     /* --- Заголовок группы в списке результатов --- */
     .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 0 4px; padding: 8px 4px 6px; border-bottom: 2px solid var(--line); font-size: 15px; font-weight: 800; color: var(--dark); }
@@ -40,7 +42,7 @@
     /* Описание в списке свёрнуто — разворачивается по кнопке */
     .list-desc { font-size: 12px; color: #64748b; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .list-desc.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
-    .desc-toggle { align-self: flex-start; background: none; border: none; padding: 0; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--accent); cursor: pointer; font-family: inherit; }
+    .desc-toggle { align-self: flex-start; background: none; border: none; padding: 8px 0; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; font-family: inherit; }
     .desc-toggle:hover { text-decoration: underline; }
     
     .list-price { font-size: 20px; font-weight: 900; color: var(--price); }
@@ -341,11 +343,18 @@
     }
 
     // Кнопки-фильтры подгрупп сверху
+    var CHIP_LIMIT = (window.innerWidth <= 768) ? 6 : 12;   // сколько подгрупп показывать сразу
+    var chipsExpanded = false;
+    var lastChips = null;
+
     function renderChips(subcats, total) {
+      lastChips = { subcats: subcats, total: total };
       var wrap = document.getElementById('subcatChips');
       wrap.innerHTML = '';
       if (subcats.length < 2) { wrap.style.display = 'none'; return; }
       wrap.style.display = 'flex';
+
+      var showAll = chipsExpanded || subcats.length <= CHIP_LIMIT;
 
       var all = document.createElement('button');
       all.type = 'button';
@@ -354,7 +363,18 @@
       all.addEventListener('click', function() { setSubcat(''); });
       wrap.appendChild(all);
 
-      subcats.forEach(function(item) {
+      var list = showAll ? subcats.slice() : subcats.slice(0, CHIP_LIMIT);
+
+      // если выбранная подгруппа не попала в видимые — показываем и её
+      if (!showAll && selectedSubcat) {
+        var already = list.some(function(i) { return i.name === selectedSubcat; });
+        if (!already) {
+          var sel = subcats.filter(function(i) { return i.name === selectedSubcat; })[0];
+          if (sel) list.push(sel);
+        }
+      }
+
+      list.forEach(function(item) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'chip' + (selectedSubcat === item.name ? ' active' : '');
@@ -362,6 +382,18 @@
         b.addEventListener('click', function() { setSubcat(item.name); });
         wrap.appendChild(b);
       });
+
+      if (subcats.length > CHIP_LIMIT) {
+        var t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'chip chip-toggle';
+        t.innerHTML = showAll ? 'Свернуть ▴' : 'Ещё ' + (subcats.length - CHIP_LIMIT) + ' подгрупп ▾';
+        t.addEventListener('click', function() {
+          chipsExpanded = !chipsExpanded;
+          renderChips(lastChips.subcats, lastChips.total);
+        });
+        wrap.appendChild(t);
+      }
     }
 
     function setSubcat(sc) {
