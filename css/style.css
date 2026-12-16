@@ -185,14 +185,22 @@ footer {
 
 @media (max-width: 768px) { 
   .top-bar { display: none; } 
-  .header-row { display: flex; flex-direction: column; align-items: center; gap: 15px; }
-  .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 15px; width: 100%; }
-  .nav a { font-size: 14px; padding: 5px 0; }
-  .search-wrap { width: 100%; margin-top: 5px; }
-  .header-info { flex-direction: column; text-align: center; width: 100%; gap: 10px; }
-  .header-info .phone { font-size: 16px; white-space: nowrap; }
-  .header-info .hours { font-size: 11px; display: block; margin-top: 2px; }
+  .header-main { padding: 10px 0; }
+  .header-row { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  /* меню — одной строкой, при нехватке места прокручивается пальцем */
+  .nav { display: flex; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 18px; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 14px; padding: 10px 0; white-space: nowrap; }
+  .search-wrap { width: 100%; margin-top: 0; }
+  /* телефон и корзина — в один ряд, а не столбиком */
+  .header-info { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 18px; width: 100%; text-align: center; }
+  .header-info .phone { font-size: 16px; white-space: nowrap; padding: 8px 0; display: inline-block; }
+  .header-info .hours { font-size: 12px; display: block; margin-top: 0; }
+  .cart-link { padding: 10px 14px; }
   .logo-badge-blue, .logo-badge-purple { font-size: 16px; padding: 4px 8px; }
+  .logo img { height: 44px !important; }
+  /* крупнее зоны нажатия */
+  .cat-list li a { padding: 12px 15px; }
   .dir-grid { grid-template-columns: 1fr; } 
   .hero-box { padding: 24px 20px; } 
   .hero-box h1 { font-size: 22px; } 
@@ -201,4 +209,7 @@ footer {
   .partner-link { flex-direction: column; gap: 5px; text-align: center; }
   .partner-text { font-size: 13px; }
   .partner-arrow { display: none; }
+  /* ссылки телефона/почты — крупнее для пальца */
+  a[href^="tel:"], a[href^="mailto:"] { display: inline-block; padding: 8px 0; }
+  .header-info a[href^="tel:"] { padding: 8px 0; }
 }
