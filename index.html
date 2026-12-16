@@ -19,38 +19,24 @@
     @media (max-width: 768px) { .partner-link { padding: 12px 15px; } .partner-text { font-size: 12.5px; } .partner-arrow { display: none; } }
 
     /* === HERO BANNER === */
-    .hero-banner { position: relative; border-radius: 0; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; padding: 40px; background-size: cover; background-position: center; background-color: var(--dark); border: 1px solid var(--line); }
+    .hero-banner { position: relative; border-radius: 0; overflow: hidden; min-height: 280px; display: flex; align-items: flex-end; padding: 32px; background-size: cover; background-position: center; background-color: var(--dark); border: 1px solid var(--line); margin-bottom: 24px; }
     .hero-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); }
     .hero-banner-content { position: relative; z-index: 2; color: #fff; max-width: 700px; }
-    .hero-banner h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
-    .hero-banner p { font-size: 15px; color: #cbd5e1; margin-bottom: 20px; line-height: 1.5; }
-    .hero-banner .btn-hero { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; padding: 12px 28px; border-radius: 0; transition: 0.2s; text-decoration: none; }
+    .hero-banner h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+    .hero-banner p { font-size: 14px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5; }
+    .hero-banner .btn-hero { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; padding: 10px 24px; border-radius: 0; transition: 0.2s; text-decoration: none; }
     .hero-banner .btn-hero:hover { background: var(--accent-hover); }
 
-    /* === CATALOG GRID === */
-    .catalog-section { padding: 40px 0; }
-    .section-title { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 24px; }
-    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-    .catalog-card { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .15s, box-shadow .15s; min-height: 140px; justify-content: center; }
-    .catalog-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.08); border-color: var(--primary); }
-    .catalog-card-icon { font-size: 32px; margin-bottom: 12px; }
-    .catalog-card-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
-    .catalog-card-count { font-size: 12px; color: var(--muted); }
-    .catalog-card-link { text-decoration: none; color: inherit; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    /* === CATEGORIES SIDEBAR STYLE === */
+    .sidebar-head { font-size: 16px; font-weight: 800; color: var(--dark); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); }
 
     /* === BRANDS SECTION === */
     .brands-section { padding: 30px 0 40px; }
-    .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
-    .brand-item { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 16px; display: flex; align-items: center; justify-content: center; transition: transform .15s, box-shadow .15s; aspect-ratio: 1 / 1; }
+    .section-title { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
+    .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
+    .brand-item { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 12px; display: flex; align-items: center; justify-content: center; transition: transform .15s, box-shadow .15s; aspect-ratio: 1 / 1; }
     .brand-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.06); border-color: var(--primary); }
-    .brand-item img { max-width: 80%; max-height: 80%; object-fit: contain; }
-
-    /* === STATS === */
-    .stats-section { background: var(--dark); padding: 30px 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .stat-item { text-align: center; color: #fff; }
-    .stat-number { font-size: 32px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
-    .stat-label { font-size: 13px; color: #cbd5e1; }
+    .brand-item img { max-width: 90%; max-height: 90%; object-fit: contain; }
 
     /* === TOAST === */
     .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
@@ -58,9 +44,12 @@
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
     /* === RESPONSIVE === */
-    @media (max-width: 1100px) { .catalog-grid { grid-template-columns: repeat(3, 1fr); } .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 768px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } .hero-banner { min-height: 240px; padding: 24px; } .hero-banner h1 { font-size: 22px; } .hero-banner p { font-size: 13px; } .brands-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 500px) { .catalog-grid { grid-template-columns: 1fr; } .brands-grid { grid-template-columns: repeat(2, 1fr); } .stats-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .hero-banner { min-height: 200px; padding: 20px; }
+      .hero-banner h1 { font-size: 20px; }
+      .hero-banner p { font-size: 13px; }
+      .brands-grid { grid-template-columns: repeat(3, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -89,7 +78,7 @@
       </form>
       <div class="header-info">
         <div>
-          <a href="tel:+37529729090" class="phone">+375 (29) 723-90-90</a>
+          <a href="tel:+375297239090" class="phone">+375 (29) 723-90-90</a>
           <span class="hours">Офис: +375 (162) 25-72-68</span>
         </div>
         <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
@@ -108,84 +97,87 @@
     </div>
   </div>
 
-  <!-- HERO BANNER -->
   <div class="container">
-    <section class="hero-banner" style="background-image: url('img/bull.jpg');">
-      <div class="hero-banner-content">
-        <h1>Более 40 000 наименований товаров для строительства и производства</h1>
-        <p>Оптовые поставки инструмента, запчастей и стройматериалов от ведущих брендов. Глубокие скидки и надёжная доставка по всей Беларуси.</p>
-        <a href="catalog.html" class="btn-hero">Смотреть каталог</a>
+    <div class="main-grid">
+      <!-- БОКОВОЕ МЕНЮ КАТАЛОГА -->
+      <aside class="sidebar">
+        <div class="sidebar-head">Разделы каталога</div>
+        <ul class="cat-list">
+          <li><a href="search.html?cat=Новинки"><span>Новинки</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Приходы"><span>Приходы</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Акции"><span>Акции и скидки</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Уцененные"><span>Уцененные товары</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Электроинструмент"><span>Электроинструмент</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Садовая техника"><span>Садовая техника и принадлежности</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Мотоблоки"><span>Мотоблоки, культиваторы и минитракторы</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Двигатели"><span>Двигатели бензиновые и дизельные</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Силовая техника"><span>Силовая техника</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Оснастка"><span>Оснастка к электроинструменту</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Ручной инструмент"><span>Ручной и измерительный инструмент</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Строительные и отделочные материалы"><span>Строительные и отделочные материалы</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Крепеж"><span>Крепеж и метизы</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Строительное оборудование"><span>Строительное оборудование и Сплитстоун</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Климатическое"><span>Климатическое оборудование</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Электротехническая продукция"><span>Электротехническая продукция</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Хозтовары"><span>Хозтовары</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Пневмо"><span>Пневматическое и гидравл. оборудование</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Очистители"><span>Очистители (мойки) высокого давления</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Сварочное"><span>Сварочное оборудование и материалы</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Средства индивидуальной защиты"><span>СИЗ и спецодежда</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Сантехника"><span>Сантехника</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Вентиляция"><span>Вентиляция</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Автомобильные товары"><span>Автомобильные товары, наборы инструментов</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Насосы"><span>Насосы и насосное оборудование</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Запчасти"><span>Запасные части</span><span>▸</span></a></li>
+          <li><a href="search.html?cat=Хранение"><span>Хранение инструмента (ящики, сумки)</span><span>▸</span></a></li>
+        </ul>
+      </aside>
+
+      <!-- ОСНОВНОЙ КОНТЕНТ -->
+      <div class="content-col">
+        <!-- HERO -->
+        <section class="hero-banner" style="background-image: url('img/bull.jpg');">
+          <div class="hero-banner-content">
+            <h1>Более 40 000 наименований товаров для строительства и производства</h1>
+            <p>Оптовые поставки инструмента, запчастей и стройматериалов от ведущих брендов. Глубокие скидки и надёжная доставка по всей Беларуси.</p>
+            <a href="catalog.html" class="btn-hero">Смотреть каталог</a>
+          </div>
+        </section>
+
+        <!-- BRANDS -->
+        <section class="brands-section">
+          <h2 class="section-title">Наши бренды</h2>
+          <div class="brands-grid">
+            <a href="brands.html" class="brand-item"><img src="img/brands/makita.png" alt="MAKITA"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/wortex.png" alt="WORTEX"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/bosch.png" alt="BOSCH"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/toptul.png" alt="TOPTUL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/fiskars.png" alt="FISKARS"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/eland.png" alt="ELAND"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/stihl.png" alt="STIHL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/expert.png" alt="EXPERT STARTUL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/sola.png" alt="SOLA"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/gepard.png" alt="GEPARD"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/solaris.png" alt="SOLARIS"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/dck.png" alt="DCK"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/champion.png" alt="CHAMPION"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/elitech.png" alt="ELITech"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/hdc.png" alt="HDC"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/kapro.png" alt="KAPRO"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/markal.png" alt="MARKAL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/qbrick.png" alt="QBRICK"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/skil.png" alt="SKIL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/solide.png" alt="SOLIDE"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/binzel.png" alt="BINZEL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/dgm.png" alt="DGM"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/eco.png" alt="ECO"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/bull.png" alt="BULL"></a>
+            <a href="brands.html" class="brand-item"><img src="img/brands/splitsown.png" alt="SPLITSTONE"></a>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </div>
-
-  <!-- STATS -->
-  <section class="stats-section">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number">10+</div>
-          <div class="stat-label">лет на рынке</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">40 000+</div>
-          <div class="stat-label">наименований товаров</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">20+</div>
-          <div class="stat-label">брендов</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">24/7</div>
-          <div class="stat-label">приём заявок</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATEGORIES -->
-  <section class="catalog-section">
-    <div class="container">
-      <h2 class="section-title">Все группы товаров для вашего магазина</h2>
-      <div class="catalog-grid" id="catalogGrid">
-        <!-- Filled by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- BRANDS -->
-  <section class="brands-section">
-    <div class="container">
-      <h2 class="section-title">Наши бренды</h2>
-      <div class="brands-grid">
-        <a href="brands.html" class="brand-item"><img src="img/brands/makita.png" alt="MAKITA"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/wortex.png" alt="WORTEX"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/bosch.png" alt="BOSCH"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/toptul.png" alt="TOPTUL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/fiskars.png" alt="FISKARS"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/eland.png" alt="ELAND"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/stihl.png" alt="STIHL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/expert.png" alt="EXPERT STARTUL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/sola.png" alt="SOLA"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/gepard.png" alt="GEPARD"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/solaris.png" alt="SOLARIS"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/dck.png" alt="DCK"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/champion.png" alt="CHAMPION"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/elitech.png" alt="ELITech"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/hdc.png" alt="HDC"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/kapro.png" alt="KAPRO"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/markal.png" alt="MARKAL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/qbrick.png" alt="QBRICK"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/skil.png" alt="SKIL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/solide.png" alt="SOLIDE"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/binzel.png" alt="BINZEL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/dgm.png" alt="DGM"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/eco.png" alt="ECO"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/bull.png" alt="BULL"></a>
-        <a href="brands.html" class="brand-item"><img src="img/brands/splitsown.png" alt="SPLITSTONE"></a>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
@@ -206,66 +198,7 @@
     window.allProducts = [];
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
-      loadAllProducts(function(loadedProducts) {
-        window.allProducts = loadedProducts; 
-        renderCatalogCategories();
-      });
     });
-
-    // Категории каталога — иконки + названия + счётчик товаров
-    const categories = [
-      { name: 'Электроинструмент', icon: '⚡', search: 'Электроинструмент' },
-      { name: 'Садовая техника', icon: '🌿', search: 'Садовая техника' },
-      { name: 'Мотоблоки и культиваторы', icon: '🚜', search: 'Мотоблоки' },
-      { name: 'Двигатели', icon: '⚙️', search: 'Двигатели' },
-      { name: 'Силовая техника', icon: '🔌', search: 'Силовая техника' },
-      { name: 'Оснастка', icon: '🔧', search: 'Оснастка' },
-      { name: 'Ручной инструмент', icon: '🛠️', search: 'Ручной инструмент' },
-      { name: 'Строительные материалы', icon: '🧱', search: 'Строительные и отделочные материалы' },
-      { name: 'Крепеж и метизы', icon: '🔩', search: 'Крепеж' },
-      { name: 'Строительное оборудование', icon: '🏗️', search: 'Строительное оборудование' },
-      { name: 'Климатическое оборудование', icon: '❄️', search: 'Климатическое' },
-      { name: 'Электротехника', icon: '💡', search: 'Электротехническая продукция' },
-      { name: 'Хозтовары', icon: '📦', search: 'Хозтовары' },
-      { name: 'Пневматика', icon: '💨', search: 'Пневмо' },
-      { name: 'Мойки высокого давления', icon: '🚿', search: 'Очистители' },
-      { name: 'Сварочное оборудование', icon: '🔥', search: 'Сварочное' },
-      { name: 'СИЗ и спецодежда', icon: '🦺', search: 'Средства индивидуальной защиты' },
-      { name: 'Сантехника', icon: '🚰', search: 'Сантехника' },
-      { name: 'Вентиляция', icon: '🌀', search: 'Вентиляция' },
-      { name: 'Автомобильные товары', icon: '🚗', search: 'Автомобильные товары' },
-      { name: 'Насосы', icon: '💧', search: 'Насосы' },
-      { name: 'Хранение', icon: '🗄️', search: 'Хранение' },
-    ];
-
-    function countByCategory(searchTerm) {
-      if (!window.allProducts || !window.allProducts.length) return '?';
-      let count = 0;
-      const term = searchTerm.toLowerCase();
-      for (const p of window.allProducts) {
-        const catString = ((p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
-        if (catString.indexOf(term) !== -1) count++;
-      }
-      return count > 0 ? count : '~';
-    }
-
-    function renderCatalogCategories() {
-      const grid = document.getElementById('catalogGrid');
-      if (!grid) return;
-      let html = '';
-      categories.forEach(cat => {
-        const count = countByCategory(cat.search);
-        html += `
-          <a href="search.html?cat=${encodeURIComponent(cat.search)}" class="catalog-card-link">
-            <div class="catalog-card">
-              <div class="catalog-card-icon">${cat.icon}</div>
-              <div class="catalog-card-title">${cat.name}</div>
-              <div class="catalog-card-count">${count} товаров</div>
-            </div>
-          </a>`;
-      });
-      grid.innerHTML = html;
-    }
   </script>
 </body>
 </html>
