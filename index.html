@@ -31,7 +31,21 @@
     .image-banner .btn-image { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; font-size: 12px; padding: 8px 16px; border-radius: 0; transition: 0.2s; text-decoration: none; }
     .image-banner .btn-image:hover { background: var(--accent-hover); }
 
-    /* === CATALOG GRID (from catalog.html) === */
+    /* === РЕКОМЕНДУЕМ К ПОКУПКЕ (ячейки без рамок и без фона) === */
+    .random-products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 22px; margin-top: 4px; margin-bottom: 34px; }
+    .promo-card { background: transparent; border: none; border-radius: 0; padding: 0; display: flex; flex-direction: column; }
+    .promo-img { height: 160px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; border-radius: 0; margin-bottom: 10px; padding: 0; }
+    .promo-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .promo-brand { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; }
+    .promo-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; flex-grow: 1; display: block; text-decoration: none; transition: color 0.2s; }
+    .promo-title:hover { color: var(--accent); }
+    .promo-price { font-size: 18px; font-weight: 900; color: var(--price); margin-bottom: 10px; }
+    .promo-btn { background: var(--accent); color: #fff; border: none; padding: 9px; border-radius: 0; font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.2s; width: 100%; }
+    .promo-btn:hover { background: var(--accent-hover); }
+    @media (max-width: 1100px) { .random-products-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .random-products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } .promo-img { height: 130px; } .promo-price { font-size: 16px; } }
+
+    /* === CATALOG GRID === */
     .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
     .page-head h1 { font-size: 24px; font-weight: 800; color: var(--dark); }
     .page-head div { font-size: 13px; color: var(--muted); }
@@ -46,11 +60,6 @@
     .s-sub { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
     .s-sub a { color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(59,74,122,0.3); transition: 0.15s; }
     .s-sub a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .parts-bar { background: var(--light-blue); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0; padding: 18px 24px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .parts-bar h2 { font-size: 16.5px; color: var(--dark); margin-bottom: 3px; font-weight: 800; }
-    .parts-bar p { font-size: 13px; color: #475569; }
-    .btn-accent { background: var(--accent); color: #fff; font-weight: 800; font-size: 13.5px; padding: 11px 20px; border-radius: 0; white-space: nowrap; transition: 0.2s; text-decoration: none; display: inline-block; }
-    .btn-accent:hover { background: var(--accent-hover); }
     @media (max-width: 1100px) { .screenshot-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
 
@@ -142,6 +151,16 @@
     </div>
   </div>
 
+  <!-- РЕКОМЕНДУЕМ К ПОКУПКЕ -->
+  <div class="container">
+    <section>
+      <div class="sec-head"><h2>Рекомендуем к покупке</h2></div>
+      <div class="random-products-grid" id="randomProducts">
+        <div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted); padding: 20px;">Загрузка товаров...</div>
+      </div>
+    </section>
+  </div>
+
   <!-- КАТАЛОГ СЕТКОЙ -->
   <div class="container">
     <div class="page-head">
@@ -183,11 +202,6 @@
         <div class="s-block"><div class="s-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="6" fill="var(--light-blue)"/><circle cx="24" cy="24" r="5" fill="var(--light-blue)"/><circle cx="14" cy="14" r="2" fill="#fff"/><circle cx="24" cy="24" r="1.5" fill="#fff"/></svg></div><div class="s-text"><h3><a href="mailto:aviragrupp@mail.ru?subject=Заявка%20на%20запасные%20части">Запасные части</a></h3><div class="s-sub">Заказ запчастей по каталогу (якоря, статоры, редукторы, щетки, кнопки, поршневые, карбюраторы)</div></div></div>
       </div>
     </div>
-
-    <div class="parts-bar">
-      <div><h2>Подбор и поставка запасных частей для электро- и бензоинструмента</h2><p>Отправьте модель инструмента или артикул детали по схеме на почту <strong>aviragrupp@mail.ru</strong> — подберем запчасти и выставим счет по безналичному расчету.</p></div>
-      <a href="mailto:aviragrupp@mail.ru?subject=Заявка%20на%20запасные%20части" class="btn-accent">Заказать запчасти на почту</a>
-    </div>
   </div>
 
   <footer>
@@ -203,6 +217,120 @@
   </div>
 
   <script src="js/cart.js"></script>
-  <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
+  <script src="js/catalog.js"></script>
+
+  <script>
+    window.allProducts = [];
+
+    window.addEventListener('DOMContentLoaded', function() {
+      updateCartCount();
+      loadAllProducts(function(loadedProducts) {
+        window.allProducts = loadedProducts;
+        renderRandomProducts();
+      });
+    });
+
+    function renderRandomProducts() {
+      var container = document.getElementById('randomProducts');
+      if (!container) return;
+
+      // Только товары с картинкой и ценой
+      var goodProducts = window.allProducts.filter(function(p) {
+        return p.img && p.img.length > 5 && p.price && p.price !== '0' && p.price !== '0.00';
+      });
+
+      // Разделы, из которых берём «Рекомендуем»:
+      // 1) Электроинструмент (без оснастки), 2) Сварочные аппараты, 3) Строительное оборудование
+      var BUCKETS = [
+        function(p) {
+          var c = ((p.cat1 || '') + ' ' + (p.cat2 || '') + ' ' + (p.cat3 || '')).toLowerCase();
+          return c.indexOf('электроинструмент') !== -1 && c.indexOf('оснастк') === -1;
+        },
+        function(p) {
+          var c1 = (p.cat1 || '').toLowerCase();
+          var c2 = (p.cat2 || '').toLowerCase();
+          var all = c1 + ' ' + c2;
+          return /^аппарат/.test(c2) ||
+                 /сварочн\w*\s+аппарат/.test(all) ||
+                 /полуавтом2|сварочные полуавтомат/.test(all);
+        },
+        function(p) {
+          var c = ((p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
+          return c.indexOf('строительное оборудование') !== -1;
+        }
+      ];
+
+      function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+      }
+
+      var PER_BUCKET = 8;   // сколько кандидатов берём из каждого раздела
+      var TARGET = 12;      // сколько карточек показываем
+
+      var candidates = [];
+      BUCKETS.forEach(function(test) {
+        var list = goodProducts.filter(test);
+        shuffle(list);
+        candidates = candidates.concat(list.slice(0, PER_BUCKET));
+      });
+      shuffle(candidates);
+
+      if (candidates.length === 0) {
+        container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет подходящих товаров.</div>';
+        return;
+      }
+
+      function renderCards(items) {
+        if (!items.length) {
+          container.innerHTML = '<div style="text-align: center; width: 100%; grid-column: 1 / -1; color: var(--muted);">Нет подходящих товаров.</div>';
+          return;
+        }
+        var html = '';
+        items.forEach(function(p) {
+          var idx = window.allProducts.indexOf(p);
+          var href = 'product.html?i=' + idx;
+          var safeArt = (p.art || '').replace(/'/g, "\\'");
+          var cartAction = p.art
+            ? "addToCartByArt('" + safeArt + "', window.allProducts)"
+            : "addToCartByIndex(" + idx + ")";
+          html +=
+            '<div class="promo-card">' +
+              '<a href="' + href + '" class="promo-img"><img src="' + p.img + '" alt=""></a>' +
+              '<div class="promo-brand">' + (p.brand || 'Товар') + '</div>' +
+              '<a href="' + href + '" class="promo-title">' + p.name + '</a>' +
+              '<div class="promo-price">' + p.price + ' руб.</div>' +
+              '<button onclick="' + cartAction + '" class="promo-btn">В корзину</button>' +
+            '</div>';
+        });
+        container.innerHTML = html;
+      }
+
+      // Показываем только те товары, чья картинка реально загрузилась
+      var picked = [];
+      var pending = candidates.length;
+
+      candidates.forEach(function(p) {
+        var probe = new Image();
+        probe.onload = function() {
+          if (picked.length < TARGET) { picked.push(p); }
+          pending--;
+          if (pending === 0) {
+            renderCards(picked.length ? picked : candidates.slice(0, TARGET));
+          }
+        };
+        probe.onerror = function() {
+          pending--;
+          if (pending === 0) {
+            renderCards(picked.length ? picked : candidates.slice(0, TARGET));
+          }
+        };
+        probe.src = p.img;
+      });
+    }
+  </script>
 </body>
 </html>
