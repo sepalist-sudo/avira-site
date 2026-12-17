@@ -96,6 +96,21 @@
     @media (max-width: 900px) { .random-products-grid { grid-auto-columns: calc((100% - 2 * 16px) / 3); } .promo-img { height: 105px; } .car-btn { top: 52px; } }
     @media (max-width: 620px) { .random-products-grid { grid-auto-columns: calc((100% - 16px) / 2); gap: 14px; } .promo-img { height: 92px; } .promo-price { font-size: 14px; } .promo-title { font-size: 11.5px; } .car-btn { display: none; } }
 
+    /* === ПЛАВАЮЩИЕ КНОПКИ (корзина + наверх) === */
+    .float-actions { position: fixed; right: 22px; bottom: 22px; z-index: 900; display: flex; flex-direction: column; gap: 10px; }
+    .fab { width: 46px; height: 46px; border: none; border-radius: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: background 0.2s, opacity 0.25s, transform 0.25s, visibility 0.25s; text-decoration: none; }
+    .fab svg { width: 22px; height: 22px; display: block; }
+    .fab-cart { background: var(--accent); color: #fff; }
+    .fab-cart:hover { background: var(--accent-hover); }
+    .fab-up { background: var(--dark); color: #fff; opacity: 0; visibility: hidden; transform: translateY(10px); }
+    .fab-up.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .fab-up:hover { background: var(--primary); }
+    .fab-badge { position: absolute; top: -8px; right: -8px; min-width: 21px; height: 21px; padding: 0 5px; background: #e11d48; color: #fff; font-size: 11px; font-weight: 800; line-height: 21px; text-align: center; border: 2px solid #fff; border-radius: 0; display: none; }
+    .fab-badge.show { display: block; }
+    .fab-badge.pulse { animation: fabPulse 0.45s ease; }
+    @keyframes fabPulse { 0% { transform: scale(1); } 45% { transform: scale(1.45); } 100% { transform: scale(1); } }
+    @media (max-width: 560px) { .float-actions { right: 14px; bottom: 14px; gap: 8px; } .fab { width: 42px; height: 42px; } .fab svg { width: 20px; height: 20px; } }
+
     /* === BRANDS SECTION === */
     .brands-section { padding: 20px 0 40px; border-top: 1px solid var(--line); }
     .section-title { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
@@ -104,8 +119,8 @@
     .brand-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.06); border-color: var(--primary); }
     .brand-item img { max-width: 90%; max-height: 90%; object-fit: contain; }
 
-    /* === TOAST === */
-    .toast-notification { position: fixed; bottom: 30px; right: 30px; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
+    /* === TOAST (слева внизу, чтобы не мешал кнопкам) === */
+    .toast-notification { position: fixed; bottom: 24px; left: 22px; right: auto; background: #1e2235; color: #fff; padding: 15px 25px; border-radius: 0; border-left: 5px solid #2e7d32; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 14px; font-weight: 500; z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; pointer-events: none; }
     .toast-notification.show { transform: translateY(0); opacity: 1; }
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
 
@@ -257,6 +272,23 @@
     <span id="toastText">Товар добавлен в корзину</span>
   </div>
 
+  <!-- ПЛАВАЮЩИЕ КНОПКИ: КОРЗИНА + НАВЕРХ -->
+  <div class="float-actions">
+    <a href="cart.html" class="fab fab-cart" id="fabCart" aria-label="Перейти в корзину">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="fab-badge" id="fabBadge">0</span>
+    </a>
+    <button type="button" class="fab fab-up" id="fabUp" aria-label="Наверх">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5M5 12l7-7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+
   <script src="js/cart.js"></script>
   <script src="js/catalog.js"></script>
 
@@ -265,13 +297,67 @@
 
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
+      initFabUp();
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
         renderRandomProducts();
       });
     });
 
-    /* Прокрутка карусели на 3 карточки вперёд/назад */
+    /* ===== ПЛАВАЮЩАЯ КОРЗИНА: счётчик ===== */
+    var _lastFabCount = null;
+
+    function updateFabBadge() {
+      var badge = document.getElementById('fabBadge');
+      if (!badge) return;
+
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('avira_cart') || '[]'); } catch (e) { cart = []; }
+      if (!Array.isArray(cart)) cart = [];
+
+      var count = 0;
+      cart.forEach(function(item) { count += (item.qty || 0); });
+
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : count;
+        badge.classList.add('show');
+        if (_lastFabCount !== null && count !== _lastFabCount) {
+          badge.classList.remove('pulse');
+          void badge.offsetWidth;
+          badge.classList.add('pulse');
+        }
+      } else {
+        badge.classList.remove('show');
+      }
+      _lastFabCount = count;
+    }
+
+    /* Перехватываем updateCartCount из cart.js, чтобы шапка и плавающая кнопка обновлялись вместе */
+    var _origUpdateCartCount = window.updateCartCount;
+    window.updateCartCount = function() {
+      if (typeof _origUpdateCartCount === 'function') { _origUpdateCartCount(); }
+      updateFabBadge();
+    };
+
+    /* ===== КНОПКА «НАВЕРХ» ===== */
+    function initFabUp() {
+      var btn = document.getElementById('fabUp');
+      if (!btn) return;
+
+      function onScroll() {
+        if (window.pageYOffset > 300) { btn.classList.add('show'); }
+        else { btn.classList.remove('show'); }
+      }
+
+      window.addEventListener('scroll', onScroll);
+      onScroll();
+
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /* ===== КАРУСЕЛЬ «РЕКОМЕНДУЕМ» ===== */
     function scrollProducts(dir) {
       var el = document.getElementById('randomProducts');
       if (!el) return;
@@ -281,7 +367,6 @@
       el.scrollBy({ left: dir * step, behavior: 'smooth' });
     }
 
-    /* Включаем/выключаем стрелки по краям ленты */
     function updateProductArrows() {
       var el = document.getElementById('randomProducts');
       var wrap = document.getElementById('productsCarousel');
@@ -334,8 +419,8 @@
         return arr;
       }
 
-      var PER_BUCKET = 12;  // кандидатов из каждого раздела
-      var TARGET = 24;      // сколько карточек в ленте
+      var PER_BUCKET = 12;
+      var TARGET = 24;
 
       var candidates = [];
       BUCKETS.forEach(function(test) {
@@ -378,7 +463,6 @@
 
       if (candidates.length === 0) { renderCards([]); return; }
 
-      /* Оставляем только карточки с реально загрузившейся картинкой */
       var picked = [];
       var pending = candidates.length;
 
