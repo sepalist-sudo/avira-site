@@ -382,6 +382,62 @@
 
     window.addEventListener('resize', updateProductArrows);
 
+    /* ===== АВТОПРОКРУТКА КАРУСЕЛИ ===== */
+    var carTimer = null;
+    var carVisible = false;
+    var carHold = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function startCarTimer() {
+      if (carTimer || reduceMotion) return;
+      carTimer = setInterval(function() {
+        var el = document.getElementById('randomProducts');
+        if (!el || document.hidden) return;
+        var card = el.querySelector('.promo-card');
+        if (!card) return;
+        var max = el.scrollWidth - el.clientWidth - 2;
+        if (max <= 0) return;
+        var step = card.offsetWidth + 16;
+        if (el.scrollLeft >= max - 4) {
+          el.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          el.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      }, 3500);
+    }
+
+    function stopCarTimer() {
+      if (carTimer) { clearInterval(carTimer); carTimer = null; }
+    }
+
+    function syncCarTimer() {
+      if (reduceMotion || !carVisible || carHold || document.hidden) { stopCarTimer(); return; }
+      startCarTimer();
+    }
+
+    function initCarouselAuto() {
+      var wrap = document.getElementById('productsCarousel');
+      if (!wrap) return;
+
+      wrap.addEventListener('mouseenter', function() { carHold = true; syncCarTimer(); });
+      wrap.addEventListener('mouseleave', function() { carHold = false; syncCarTimer(); });
+      wrap.addEventListener('touchstart', function() { carHold = true; syncCarTimer(); }, { passive: true });
+      wrap.addEventListener('touchend', function() { carHold = false; syncCarTimer(); }, { passive: true });
+      document.addEventListener('visibilitychange', syncCarTimer);
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) { carVisible = e.isIntersecting; });
+          syncCarTimer();
+        }, { threshold: 0.25 });
+        io.observe(wrap);
+      } else {
+        carVisible = true;
+        syncCarTimer();
+      }
+    }
+
+    /* ===== ТОВАРЫ ДЛЯ КАРУСЕЛИ ===== */
     function renderRandomProducts() {
       var container = document.getElementById('randomProducts');
       var wrap = document.getElementById('productsCarousel');
@@ -459,6 +515,7 @@
         if (wrap) wrap.classList.add('ready');
         container.addEventListener('scroll', updateProductArrows);
         setTimeout(updateProductArrows, 80);
+        initCarouselAuto();
       }
 
       if (candidates.length === 0) { renderCards([]); return; }
