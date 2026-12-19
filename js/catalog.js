@@ -53,7 +53,7 @@ function normalizeCat(cat) {
     result = result.replace(/мшк/g, 'шк');
     result = result.replace(/шляторн/g, 'ляторн');
     // For remaining: if the word has 'ш' where 'о' makes sense
-    result = result.replace(/ш/ g, 'о');
+    result = result.replace(/ш/g, 'о');
     return result;
 }
 
