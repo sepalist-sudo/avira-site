@@ -302,10 +302,14 @@
           for (var ti = 0; ti < qTerms.length; ti++) { if (haystack.indexOf(qTerms[ti]) !== -1) { matchQ = true; break; } }
         }
         var matchB = !brand || (p.brand || '').toLowerCase() === brand.toLowerCase();
+        // Всегда exclude «Товары для дома» из любых разделов
+        var c1 = (p.cat1 || '').toLowerCase();
+        if (c1.indexOf('товары для дома') === 0) {
+          matchQ = false;
+        }
         // При общем поиске (без cat) — exclude оснастку и расходники,
         // чтобы биты/насадки/расходники не показывались в общем поиске
         if (!cat) {
-          var c1 = (p.cat1 || '').toLowerCase();
           var c2 = (p.cat2 || '').toLowerCase();
           var c3 = (p.cat3 || '').toLowerCase();
           var excludePrefixes = [
@@ -313,7 +317,7 @@
             'пластина', 'лезвие', 'полотно', 'шпиндель', 'патрон', 'переходник',
             'наборы бит', 'наборы насадок', 'наборы дисков',
             'головк', 'венчик', 'машинк закаточн',
-            'товары для дома', 'кухонн'
+            'кухонн', 'сушилк', 'органайзер'
           ];
           for (var ei = 0; ei < excludePrefixes.length; ei++) {
             if (c1.indexOf(excludePrefixes[ei]) === 0 ||
