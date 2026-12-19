@@ -57,8 +57,6 @@ body > .container { flex: 1 0 auto; }
 .logo { display: inline-flex; align-items: center; gap: 2px; text-decoration: none; }
 .logo-badge-blue { background: var(--primary); color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0; line-height: 1; letter-spacing: 0.5px; }
 .logo-badge-purple { background: var(--accent); color: #fff; font-family: 'Montserrat', 'Arial Black', Impact, sans-serif; font-weight: 900; font-size: 20px; padding: 6px 12px; border-radius: 0; line-height: 1; letter-spacing: 0.5px; }
-.logo-embblem { height: 46px; width: 46px; display: block; object-fit: contain; transition: transform 0.25s ease; }
-.logo:hover .logo-embblem { transform: scale(1.06); }
 
 /* Плашка-напоминание: добавьте сайт в закладки */
 .bookmark-tip { display: inline-flex; align-items: center; gap: 9px; background: var(--light-blue); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 7px 14px; font-size: 12.5px; color: var(--text); line-height: 1.35; text-decoration: none; transition: 0.2s; max-width: 340px; }
