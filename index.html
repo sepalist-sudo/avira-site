@@ -47,30 +47,29 @@
     @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
     .sec-more { font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; transition: 0.2s; }
     .sec-more:hover { color: var(--accent-hover); text-decoration: underline; }
-    .carousel-wrap { position: relative; display: none; }
-    .carousel-wrap.ready { display: block; }
-    .random-products-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 16px) / 6); gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 4px 0 12px; scrollbar-width: none; -ms-overflow-style: none; }
-    .random-products-grid::-webkit-scrollbar { display: none; }
-    .promo-card { scroll-snap-align: start; display: flex; flex-direction: column; }
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .cat-tab { background: var(--white); border: 1px solid var(--line); border-bottom: 3px solid var(--line); color: var(--text); font-size: 13px; font-weight: 700; padding: 9px 18px; cursor: pointer; border-radius: 0; transition: 0.2s; }
+    .cat-tab:hover { border-color: var(--accent); border-bottom-color: var(--line); color: var(--accent); }
+    .cat-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .promo-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; padding: 4px 0 12px; transition: opacity 0.18s ease; }
+    .promo-card { perspective: 900px; opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; transition-delay: var(--d, 0ms); }
+    .promo-card.in { opacity: 1; transform: translateY(0); }
+    .promo-inner { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--line); padding: 12px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .promo-inner:hover { box-shadow: 0 12px 28px rgba(30, 34, 53, 0.12); border-color: rgba(138, 63, 176, 0.35); }
     .promo-img { height: 100px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; overflow: hidden; }
     .promo-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.35s ease; }
-    .promo-card:hover .promo-img img { transform: scale(1.07); }
+    .promo-inner:hover .promo-img img { transform: scale(1.07); }
     .promo-brand { font-size: 10px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 3px; }
     .promo-title { font-size: 12.5px; font-weight: 700; color: var(--dark); line-height: 1.25; margin-bottom: 6px; flex-grow: 1; text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; transition: color 0.2s; }
-    .promo-card:hover .promo-title { color: var(--accent); }
+    .promo-inner:hover .promo-title { color: var(--accent); }
     .promo-price { font-size: 16px; font-weight: 900; color: var(--price); margin-bottom: 8px; }
     .promo-btn { background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 6px; border-radius: 0; font-weight: 800; font-size: 11.5px; cursor: pointer; width: 100%; transition: 0.2s; }
     .promo-btn:hover { background: var(--accent); color: #fff; }
-    .car-btn { position: absolute; top: 50px; transform: translateY(-50%); width: 30px; height: 30px; background: var(--accent); color: #fff; border: none; border-radius: 0; font-size: 17px; line-height: 1; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-    .car-btn:hover { background: var(--accent-hover); }
-    .car-btn:disabled { opacity: 0.25; cursor: default; }
-    .car-prev { left: 0; }
-    .car-next { right: 0; }
-    .carousel-wrap.car-off .car-btn { display: none; }
     .car-loading { text-align: center; color: var(--muted); padding: 20px; font-size: 13px; }
-    @media (max-width: 1200px) { .random-products-grid { grid-auto-columns: calc((100% - 3 * 16px) / 4); } }
-    @media (max-width: 900px) { .random-products-grid { grid-auto-columns: calc((100% - 2 * 16px) / 3); } .promo-img { height: 88px; } .car-btn { top: 44px; } }
-    @media (max-width: 620px) { .random-products-grid { grid-auto-columns: calc((100% - 16px) / 2); gap: 14px; } .promo-img { height: 78px; } .promo-price { font-size: 14px; } .promo-title { font-size: 11.5px; } .car-btn { display: none; } }
+    @media (max-width: 1200px) { .promo-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 900px) { .promo-grid { grid-template-columns: repeat(3, 1fr); } .promo-img { height: 88px; } }
+    @media (max-width: 620px) { .promo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .promo-img { height: 78px; } .promo-price { font-size: 14px; } .promo-title { font-size: 11.5px; } }
+    @media (prefers-reduced-motion: reduce) { .promo-card { opacity: 1; transform: none; transition: none; } .promo-inner { transition: none; } }
     .float-actions { position: fixed; right: 22px; bottom: 22px; z-index: 900; display: flex; flex-direction: column; gap: 10px; }
     .fab { width: 46px; height: 46px; border: none; border-radius: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: background 0.2s, opacity 0.25s, transform 0.25s, visibility 0.25s; text-decoration: none; }
     .fab svg { width: 22px; height: 22px; display: block; }
@@ -211,11 +210,14 @@
         <a href="catalog.html" class="sec-more">Смотреть весь каталог →</a>
       </div>
 
-      <div class="carousel-wrap" id="productsCarousel">
-        <button type="button" class="car-btn car-prev" onclick="scrollProducts(-1)" aria-label="Назад">‹</button>
-        <div class="random-products-grid" id="randomProducts"></div>
-        <button type="button" class="car-btn car-next" onclick="scrollProducts(1)" aria-label="Вперёд">›</button>
+      <div class="cat-tabs" id="recTabs" role="tablist">
+        <button type="button" class="cat-tab active" data-cat="all">Все</button>
+        <button type="button" class="cat-tab" data-cat="power">Электроинструмент</button>
+        <button type="button" class="cat-tab" data-cat="weld">Сварочное оборудование</button>
+        <button type="button" class="cat-tab" data-cat="build">Строительное оборудование</button>
       </div>
+
+      <div class="promo-grid" id="randomProducts"></div>
 
       <div class="car-loading" id="productsLoading">Загрузка товаров…</div>
     </section>
@@ -259,7 +261,7 @@
       initFabUp();
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
-        renderRandomProducts();
+        prepareRecommendations(function() { renderRec(recCat); });
       });
     });
 
@@ -306,170 +308,157 @@
       });
     }
 
-    function scrollProducts(dir) {
-      var el = document.getElementById('randomProducts');
-      if (!el) return;
-      var card = el.querySelector('.promo-card');
-      var gap = 16;
-      var step = card ? (card.offsetWidth + gap) * 3 : el.clientWidth * 0.8;
-      el.scrollBy({ left: dir * step, behavior: 'smooth' });
-    }
-
-    function updateProductArrows() {
-      var el = document.getElementById('randomProducts');
-      var wrap = document.getElementById('productsCarousel');
-      if (!el || !wrap) return;
-      var max = el.scrollWidth - el.clientWidth - 2;
-      if (max <= 0) { wrap.classList.add('car-off'); return; }
-      wrap.classList.remove('car-off');
-      var prev = wrap.querySelector('.car-prev');
-      var next = wrap.querySelector('.car-next');
-      if (prev) prev.disabled = el.scrollLeft <= 2;
-      if (next) next.disabled = el.scrollLeft >= max;
-    }
-
-    window.addEventListener('resize', updateProductArrows);
-
-    var carTimer = null;
-    var carVisible = false;
-    var carHold = false;
+    /* === Блок «Рекомендуем к покупке»: табы + сетка + reveal + tilt === */
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var recCat = 'all';
+    var recData = null;
+    var REC_PER_TAB = 12;
+    var REC_TARGET = 24;
 
-    function startCarTimer() {
-      if (carTimer || reduceMotion) return;
-      carTimer = setInterval(function() {
-        var el = document.getElementById('randomProducts');
-        if (!el || document.hidden) return;
-        var card = el.querySelector('.promo-card');
-        if (!card) return;
-        var max = el.scrollWidth - el.clientWidth - 2;
-        if (max <= 0) return;
-        var step = card.offsetWidth + 16;
-        if (el.scrollLeft >= max - 4) {
-          el.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          el.scrollBy({ left: step, behavior: 'smooth' });
-        }
-      }, 3500);
-    }
-
-    function stopCarTimer() {
-      if (carTimer) { clearInterval(carTimer); carTimer = null; }
-    }
-
-    function syncCarTimer() {
-      if (reduceMotion || !carVisible || carHold || document.hidden) { stopCarTimer(); return; }
-      startCarTimer();
-    }
-
-    function initCarouselAuto() {
-      var wrap = document.getElementById('productsCarousel');
-      if (!wrap) return;
-      wrap.addEventListener('mouseenter', function() { carHold = true; syncCarTimer(); });
-      wrap.addEventListener('mouseleave', function() { carHold = false; syncCarTimer(); });
-      wrap.addEventListener('touchstart', function() { carHold = true; syncCarTimer(); }, { passive: true });
-      wrap.addEventListener('touchend', function() { carHold = false; syncCarTimer(); }, { passive: true });
-      document.addEventListener('visibilitychange', syncCarTimer);
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries) {
-          entries.forEach(function(e) { carVisible = e.isIntersecting; });
-          syncCarTimer();
-        }, { threshold: 0.25 });
-        io.observe(wrap);
-      } else {
-        carVisible = true;
-        syncCarTimer();
+    var REC_FILTERS = {
+      power: function(p) {
+        var c = ((p.cat1 || '') + ' ' + (p.cat2 || '') + ' ' + (p.cat3 || '')).toLowerCase();
+        return c.indexOf('электроинструмент') !== -1 && c.indexOf('оснастк') === -1;
+      },
+      weld: function(p) {
+        var c1 = (p.cat1 || '').toLowerCase();
+        var c2 = (p.cat2 || '').toLowerCase();
+        var all = c1 + ' ' + c2;
+        return /^аппарат/.test(c2) || /сварочн\w*\s+аппарат/.test(all) || /полуавтом2|сварочные полуавтомат/.test(all);
+      },
+      build: function(p) {
+        var c = ((p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
+        return c.indexOf('строительное оборудование') !== -1;
       }
+    };
+    var REC_KEYS = ['power', 'weld', 'build'];
+
+    function recShuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
     }
 
-    function renderRandomProducts() {
-      var container = document.getElementById('randomProducts');
-      var wrap = document.getElementById('productsCarousel');
-      var loading = document.getElementById('productsLoading');
-      if (!container) return;
-
+    function prepareRecommendations(callback) {
       var goodProducts = window.allProducts.filter(function(p) {
         return p.img && p.img.length > 5 && p.price && p.price !== '0' && p.price !== '0.00';
       });
 
-      var BUCKETS = [
-        function(p) {
-          var c = ((p.cat1 || '') + ' ' + (p.cat2 || '') + ' ' + (p.cat3 || '')).toLowerCase();
-          return c.indexOf('электроинструмент') !== -1 && c.indexOf('оснастк') === -1;
-        },
-        function(p) {
-          var c1 = (p.cat1 || '').toLowerCase();
-          var c2 = (p.cat2 || '').toLowerCase();
-          var all = c1 + ' ' + c2;
-          return /^аппарат/.test(c2) || /сварочн\w*\s+аппарат/.test(all) || /полуавтом2|сварочные полуавтомат/.test(all);
-        },
-        function(p) {
-          var c = ((p.cat1 || '') + ' ' + (p.cat2 || '')).toLowerCase();
-          return c.indexOf('строительное оборудование') !== -1;
-        }
-      ];
-
-      function shuffle(arr) {
-        for (var i = arr.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-        }
-        return arr;
-      }
-
-      var PER_BUCKET = 12;
-      var TARGET = 24;
-
-      var candidates = [];
-      BUCKETS.forEach(function(test) {
-        var list = goodProducts.filter(test);
-        shuffle(list);
-        candidates = candidates.concat(list.slice(0, PER_BUCKET));
+      var lists = {};
+      var union = [];
+      REC_KEYS.forEach(function(key) {
+        var list = goodProducts.filter(REC_FILTERS[key]);
+        recShuffle(list);
+        lists[key] = list.slice(0, REC_PER_TAB + 6);
+        lists[key].forEach(function(p) { if (union.indexOf(p) === -1) union.push(p); });
       });
-      shuffle(candidates);
 
+      var loading = document.getElementById('productsLoading');
       if (loading) loading.style.display = 'none';
 
-      function renderCards(items) {
-        if (!items.length) {
-          container.innerHTML = '<div style="color: var(--muted); padding: 20px;">Нет подходящих товаров.</div>';
-          if (wrap) wrap.classList.add('ready');
-          return;
-        }
-        var html = '';
-        items.forEach(function(p) {
-          var idx = window.allProducts.indexOf(p);
-          var href = 'product.html?i=' + idx;
-          var safeArt = (p.art || '').replace(/'/g, "\\'");
-          var cartAction = p.art ? "addToCartByArt('" + safeArt + "', window.allProducts)" : "addToCartByIndex(" + idx + ")";
-          html += '<div class="promo-card"><a href="' + href + '" class="promo-img"><img src="' + p.img + '" alt=""></a><div class="promo-brand">' + (p.brand || 'Товар') + '</div><a href="' + href + '" class="promo-title">' + p.name + '</a><div class="promo-price">' + p.price + ' руб.</div><button onclick="' + cartAction + '" class="promo-btn">В корзину</button></div>';
+      if (!union.length) { callback(); return; }
+
+      var okImg = {};
+      var pending = union.length;
+      function finish() {
+        if (pending > 0) return;
+        REC_KEYS.forEach(function(key) {
+          var ok = lists[key].filter(function(p) { return okImg[p]; });
+          if (ok.length < 6) ok = lists[key];
+          lists[key] = ok.slice(0, REC_PER_TAB);
         });
-        container.innerHTML = html;
-        if (wrap) wrap.classList.add('ready');
-        container.addEventListener('scroll', updateProductArrows);
-        setTimeout(updateProductArrows, 80);
-        initCarouselAuto();
+        var all = [];
+        var idx = { power: 0, weld: 0, build: 0 };
+        while (all.length < REC_TARGET) {
+          var progress = false;
+          REC_KEYS.forEach(function(key) {
+            if (all.length < REC_TARGET && idx[key] < lists[key].length) {
+              all.push(lists[key][idx[key]++]);
+              progress = true;
+            }
+          });
+          if (!progress) break;
+        }
+        recData = { all: all, power: lists.power, weld: lists.weld, build: lists.build };
+        callback();
       }
-
-      if (candidates.length === 0) { renderCards([]); return; }
-
-      var picked = [];
-      var pending = candidates.length;
-
-      candidates.forEach(function(p) {
+      union.forEach(function(p) {
         var probe = new Image();
-        probe.onload = function() {
-          if (picked.length < TARGET) { picked.push(p); }
-          pending--;
-          if (pending === 0) { renderCards(picked.length ? picked : candidates.slice(0, TARGET)); }
-        };
-        probe.onerror = function() {
-          pending--;
-          if (pending === 0) { renderCards(picked.length ? picked : candidates.slice(0, TARGET)); }
-        };
+        probe.onload = function() { okImg[p] = true; pending--; finish(); };
+        probe.onerror = function() { pending--; finish(); };
         probe.src = p.img;
       });
     }
+
+    function initCardReveal(container) {
+      var cards = container.querySelectorAll('.promo-card');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        cards.forEach(function(c) { c.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+      cards.forEach(function(c) { io.observe(c); });
+    }
+
+    function initCardTilt(container) {
+      if (reduceMotion || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
+      container.querySelectorAll('.promo-inner').forEach(function(el) {
+        el.addEventListener('mousemove', function(ev) {
+          var r = el.getBoundingClientRect();
+          var rx = ((0.5 - (ev.clientY - r.top) / r.height) * 7).toFixed(2);
+          var ry = (((ev.clientX - r.left) / r.width - 0.5) * 7).toFixed(2);
+          el.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        });
+        el.addEventListener('mouseleave', function() {
+          el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    function renderRec(catKey) {
+      var container = document.getElementById('randomProducts');
+      if (!container) return;
+      var items = (recData && recData[catKey]) || [];
+      if (!items.length) {
+        container.innerHTML = '<div style="color: var(--muted); padding: 20px;">Нет подходящих товаров.</div>';
+        return;
+      }
+      var html = '';
+      items.forEach(function(p, i) {
+        var idx = window.allProducts.indexOf(p);
+        var href = 'product.html?i=' + idx;
+        var safeArt = (p.art || '').replace(/'/g, "\\'");
+        var cartAction = p.art ? "addToCartByArt('" + safeArt + "', window.allProducts)" : "addToCartByIndex(" + idx + ")";
+        html += '<div class="promo-card" style="--d:' + Math.min(i * 45, 540) + 'ms"><div class="promo-inner"><a href="' + href + '" class="promo-img"><img src="' + p.img + '" alt="" loading="lazy"></a><div class="promo-brand">' + (p.brand || 'Товар') + '</div><a href="' + href + '" class="promo-title">' + p.name + '</a><div class="promo-price">' + p.price + ' руб.</div><button onclick="' + cartAction + '" class="promo-btn">В корзину</button></div></div>';
+      });
+      container.innerHTML = html;
+      initCardReveal(container);
+      initCardTilt(container);
+    }
+
+    (function initRecTabs() {
+      var tabs = document.getElementById('recTabs');
+      if (!tabs) return;
+      tabs.addEventListener('click', function(ev) {
+        var btn = ev.target.closest('.cat-tab');
+        if (!btn || btn.classList.contains('active') || !recData) return;
+        tabs.querySelectorAll('.cat-tab').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        recCat = btn.getAttribute('data-cat');
+        var grid = document.getElementById('randomProducts');
+        grid.style.opacity = '0';
+        setTimeout(function() {
+          renderRec(recCat);
+          grid.style.opacity = '1';
+        }, 180);
+      });
+    })();
   </script>
 </body>
 </html>
