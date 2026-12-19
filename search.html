@@ -313,8 +313,8 @@
           if (c1 === 'крепеж' && (p.name.toLowerCase().indexOf('со сверл') !== -1)) {
             matchQ = false;
           }
-          // Исключаем буры при поиске сверл
-          if (p.name.toLowerCase().indexOf('бур') !== -1) {
+          // Исключаем буры при поиске сверл (точное слово, не "бурения")
+          if (/(^|[\s(\[])бур([а-яё]*)([\s.,)]|$)/i.test(p.name.toLowerCase())) {
             matchQ = false;
           }
         }
