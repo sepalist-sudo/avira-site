@@ -18,6 +18,45 @@ function parseCSV(text) {
     if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows;
 }
 
+// Нормализация искажённых категорий (Eland: 'ш' вместо 'о')
+var CAT_NORMALIZE = {
+    'аккумшляторные': 'аккумуляторные',
+    'ш': 'о'
+};
+
+function normalizeCat(cat) {
+    if (!cat) return '';
+    var cl = cat.toLowerCase().trim();
+    // Map known corrupted names
+    var map = {
+        'аккумшляторные': 'аккумуляторные',
+        'шляторные': 'ляторные',
+        'тримшеры': 'триммеры',
+        'шланги': 'шланги', // leave as-is
+        'мшни': 'шлифы',
+        'алмшзные': 'алмазные',
+        'мшсители': 'месители',
+        'мштина': 'штина',
+        'штин': 'стин',
+        'ш': 'о'
+    };
+    // Simple replacement: if category contains 'ш' and looks like a corrupted word
+    // Replace 'ш' with 'о' only in known patterns
+    var result = cl;
+    // Apply specific replacements
+    result = result.replace(/аккумшляторн/g, 'аккумуляторн');
+    result = result.replace(/тримшер/g, 'триммер');
+    result = result.replace(/мшни/g, 'шлиф');
+    result = result.replace(/алмшзн/g, 'алмазн');
+    result = result.replace(/мшсител/g, 'месител');
+    result = result.replace(/мштин/g, 'штин');
+    result = result.replace(/мшк/g, 'шк');
+    result = result.replace(/шляторн/g, 'ляторн');
+    // For remaining: if the word has 'ш' where 'о' makes sense
+    result = result.replace(/ш/ g, 'о');
+    return result;
+}
+
 function processCSVToArray(csvText, sourceName) {
     var result = [];
     try {
@@ -68,6 +107,19 @@ function processCSVToArray(csvText, sourceName) {
             if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; 
             if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
             
+            // Normalize categories (fix corrupted Eland)
+            var cat1 = idxCat1 >= 0 ? r[idxCat1] : '';
+            var cat2 = idxCat2 >= 0 ? r[idxCat2] : '';
+            var cat3 = idxCat3 >= 0 ? r[idxCat3] : '';
+            
+            // Normalize corrupted category names (Eland: 'ш' instead of 'о')
+            if (cat1) cat1 = normalizeCat(cat1);
+            if (cat2) cat2 = normalizeCat(cat2);
+            if (cat3) cat3 = normalizeCat(cat3);
+            
+            // Fallback: if cat1 is empty, use cat2
+            if (!cat1 && cat2) cat1 = cat2;
+            
             result.push({ 
                 name: r[idxName], 
                 art: r[idxArt], 
@@ -76,9 +128,9 @@ function processCSVToArray(csvText, sourceName) {
                 desc: descText, 
                 specs: specsText,
                 img: imgUrl,
-                cat1: idxCat1 >= 0 ? r[idxCat1] : '',
-                cat2: idxCat2 >= 0 ? r[idxCat2] : '',
-                cat3: idxCat3 >= 0 ? r[idxCat3] : '',
+                cat1: cat1,
+                cat2: cat2,
+                cat3: cat3,
                 source: sourceName
             });
         }
