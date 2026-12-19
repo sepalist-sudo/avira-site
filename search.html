@@ -18,13 +18,13 @@
     
     /* --- Подгруппы: кнопки-фильтры сверху --- */
     .subcat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; padding: 9px 13px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; border-radius: 0; transition: 0.15s; font-family: inherit; }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip { display: inline-flex; align-items: center; gap: 6px; border: none; background: none; padding: 4px 0; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; border-radius: 0; transition: 0.15s; font-family: inherit; }
+    .chip:hover { color: var(--primary); }
+    .chip.active { color: var(--primary); font-weight: 800; }
     .chip .chip-count { font-size: 12px; font-weight: 800; opacity: 0.65; }
     .chip.active .chip-count { opacity: 0.9; }
-    .chip-toggle { border-style: dashed; color: var(--accent); font-weight: 800; }
-    .chip-toggle:hover { border-color: var(--accent); background: #faf5fd; color: var(--accent); }
+    .chip-toggle { color: var(--accent); font-weight: 800; }
+    .chip-toggle:hover { color: var(--accent-hover); }
     
     /* --- Заголовок группы в списке результатов --- */
     .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 14px 0 4px; padding: 8px 4px 6px; border-bottom: 2px solid var(--line); font-size: 15px; font-weight: 800; color: var(--dark); }
