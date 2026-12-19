@@ -53,7 +53,7 @@ body > .container { flex: 1 0 auto; }
 .header-row .logo { grid-area: logo; }
 .header-row .nav { grid-area: nav; }
 .header-row .header-info { grid-area: info; }
-.header-row .search-wrap { grid-area: search; height: 44px; }
+.header-row .search-wrap { grid-area: search; height: 33px; }
 
 /* =========================================
    ЛОГОТИП (БЕЗ СКРУГЛЕНИЙ)
