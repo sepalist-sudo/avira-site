@@ -14,7 +14,9 @@
     if (!Array.isArray(arr)) return [];
     // защита от старых/битых записей (строки вместо объектов и наоборот)
     return arr.filter(function(item) {
-      return item && typeof item === 'object' && typeof item.q === 'string';
+      if (!item || typeof item !== 'object') return false;
+      // история поиска хранит q, просмотренные — key
+      return (typeof item.q === 'string' && item.q) || (typeof item.key === 'string' && item.key);
     });
   }
   function write(key, arr) {
@@ -88,6 +90,9 @@
   // p — объект товара: { name, art, price, img, brand }
   window.addViewedProduct = function(p) {
     if (!p || !p.name) return;
+    // Артикулы из CSV могут содержать \r (CRLF внутри полей) — чистим
+    function clean(s) { return String(s || '').replace(/[\r\n]+/g, ' ').trim(); }
+    p = { name: clean(p.name), art: clean(p.art), price: clean(p.price), img: clean(p.img), brand: clean(p.brand), idx: p.idx };
     var key = p.art || p.name;
     var viewed = read(VKEY);
     viewed = viewed.filter(function(item) { return item.key !== key; });

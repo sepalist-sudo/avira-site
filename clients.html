@@ -67,7 +67,8 @@
         <button type="submit">Поиск</button>
       </form>
       <div class="header-info">
-        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+        <a href="favorites.html" class="cart-link fav-link">❤️ Избранное <span id="favCount" class="fav-badge">0</span></a>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span> <span id="cartSum" class="cart-sum"></span></a>
       </div>
     </div>
   </header>
@@ -107,12 +108,12 @@
 
     <div class="info-grid">
       <div class="info-card">
-        <h3>Доставка</h3>
+        <h3>Способы получения</h3>
         <ul>
-          <li>Брест и область — от 1 дня</li>
-          <li>По Беларуси — 2-4 дня</li>
-          <li>Самовывоз из офиса — бесплатно</li>
-          <li>Доставка транспортными компаниями</li>
+          <li><strong>Самовывоз</strong> — г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 (бесплатно, Пн–Пт 08:00–17:00)</li>
+          <li><strong>Доставка по Бресту и области</strong> — от 1 дня</li>
+          <li><strong>Доставка по Беларуси</strong> — 2–4 дня, транспортными компаниями</li>
+          <li><strong>Отгрузка по ЭТН/ЭТТН</strong> — для оптовых партий</li>
         </ul>
       </div>
       <div class="info-card">
@@ -190,6 +191,7 @@
   </footer>
 
   <script src="js/cart.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/history.js"></script>
   <script>
     window.addEventListener('DOMContentLoaded', function() {

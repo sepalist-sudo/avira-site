@@ -56,7 +56,8 @@
       </nav>
       <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по артикулу или названию..." /><button type="submit">Поиск</button></form>
       <div class="header-info">
-        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span></a>
+        <a href="favorites.html" class="cart-link fav-link">❤️ Избранное <span id="favCount" class="fav-badge">0</span></a>
+        <a href="cart.html" class="cart-link">🛒 Корзина <span id="cartCount" class="cart-count">0</span> <span id="cartSum" class="cart-sum"></span></a>
       </div>
     </div>
   </header>
@@ -114,6 +115,7 @@
   </footer>
 
   <script src="js/cart.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/history.js"></script>
   <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
 </body>
