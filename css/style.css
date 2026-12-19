@@ -255,6 +255,3 @@ footer {
 .fav-btn.fav-active { color: #e0245e; border-color: #e0245e; }
 .list-img { position: relative; }
 @media (max-width: 768px) { .cart-sum { display: none; } }
-
-.btn-official { display: inline-block; margin-top: 10px; background: var(--primary); color: #fff; text-decoration: none; font-size: 11.5px; font-weight: 700; padding: 7px 12px; transition: 0.15s; }
-.btn-official:hover { background: var(--accent); }
