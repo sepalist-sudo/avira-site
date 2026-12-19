@@ -18,10 +18,10 @@
     .partner-arrow { font-size: 15px; font-weight: bold; color: var(--accent); transition: transform 0.3s ease; }
     .partner-link:hover .partner-arrow { transform: translateX(4px); }
     .partner-tip { position: relative; cursor: help; }
-    .partner-tip::after { content: attr(data-tip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); background: var(--dark); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 10; }
-    .partner-tip::before { content: ''; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-1px); border: 5px solid transparent; border-top-color: var(--dark); opacity: 0; transition: opacity 0.2s; z-index: 10; }
-    .partner-tip:hover::after { opacity: 1; transform: translateX(-50%) translateY(-10px); }
-    .partner-tip:hover::before { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+    .partner-tip::after { content: attr(data-tip); position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--dark); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 300; margin-top: 6px; }
+    .partner-tip::before { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-bottom-color: var(--dark); opacity: 0; transition: opacity 0.2s; z-index: 300; }
+    .partner-tip:hover::after { opacity: 1; transform: translateX(-50%) translateY(10px); }
+    .partner-tip:hover::before { opacity: 1; }
     @media (max-width: 768px) { .partner-link { padding: 12px 15px; gap: 6px; } .partner-text { font-size: 12.5px; } .partner-arrow { display: none; } .partner-tip::after, .partner-tip::before { display: none; } }
     .three-banners { display: flex; flex-direction: column; gap: 0; margin-bottom: 30px; }
     .image-banner { position: relative; border-radius: 0; overflow: hidden; min-height: 160px; display: flex; align-items: flex-end; padding: 20px; background-size: cover; background-position: center; background-color: var(--dark); border: 1px solid var(--line); margin-bottom: 0; }
