@@ -149,13 +149,14 @@
     var lastGroup = null;       // для заголовков групп при догрузке
     var groupCounts = {};       // сколько товаров в каждой подгруппе
 
-    // Подгруппа товара: 3-й уровень, если есть, иначе 2-й
+    // Подгруппа товара: берём первое слово из cat3/cat2 для группировки
     function grp(p) {
       var c3 = (p.cat3 || '').trim();
-      if (c3) return c3;
       var c2 = (p.cat2 || '').trim();
-      if (c2) return c2;
-      return 'Прочее';
+      var group = c3 || c2 || 'Прочее';
+      // Берём только первое слово (до запятой, точки, пробела, двоеточия)
+      var match = group.match(/^[^,\.\s;:]+/);
+      return (match ? match[0].trim() : 'Прочее');
     }
 
     window.addEventListener('DOMContentLoaded', function() {
@@ -338,17 +339,17 @@
         return matchCat && matchQ && matchB;
       });
 
-      // Считаем подгруппы
+      // Считаем подгруппы (по первому слову)
       groupCounts = {};
       base.forEach(function(p) {
         var g = grp(p);
         groupCounts[g] = (groupCounts[g] || 0) + 1;
       });
-      var subcats = Object.keys(groupCounts).map(function(g) { return { name: g, count: groupCounts[g] }; });
+      var subcats = Object.keys(groupCounts).map(function(g) { return { name: g, count: groupCounts[g], original: g }; });
       subcats.sort(function(a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
       renderChips(subcats, base.length);
 
-      // Применяем фильтр по выбранной подгруппе
+      // Применяем фильтр по выбранной подгруппе (по первому слову)
       filteredProducts = selectedSubcat
         ? base.filter(function(p) { return grp(p) === selectedSubcat; })
         : base.slice();
