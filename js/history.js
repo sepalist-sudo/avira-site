@@ -8,8 +8,14 @@
   var VMAX = 12;   // максимум просмотренных товаров
 
   function read(key) {
-    try { return JSON.parse(localStorage.getItem(key) || '[]') || []; }
+    var arr;
+    try { arr = JSON.parse(localStorage.getItem(key) || '[]'); }
     catch (e) { return []; }
+    if (!Array.isArray(arr)) return [];
+    // защита от старых/битых записей (строки вместо объектов и наоборот)
+    return arr.filter(function(item) {
+      return item && typeof item === 'object' && typeof item.q === 'string';
+    });
   }
   function write(key, arr) {
     try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
@@ -22,7 +28,7 @@
     q = (q || '').trim();
     if (q.length < 2) return;
     var hist = read(HKEY);
-    hist = hist.filter(function(item) { return item.toLowerCase() !== q.toLowerCase(); });
+    hist = hist.filter(function(item) { return String(item.q).toLowerCase() !== q.toLowerCase(); });
     hist.unshift({ q: q, t: Date.now() });
     if (hist.length > HMAX) hist = hist.slice(0, HMAX);
     write(HKEY, hist);
