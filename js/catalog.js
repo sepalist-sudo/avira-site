@@ -110,21 +110,11 @@ function loadAllProducts(callback) {
         allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools'));
         loadFile('./price_bifaces.csv', function(bifacesText) {
             allProducts = allProducts.concat(processCSVToArray(bifacesText, 'bifaces'));
-            loadFile('./price_tpro.csv', function(tproPriceText) {
-                var tproPricesData = processCSVToArray(tproPriceText, 'tpro prices'); 
-                var tproPricesMap = {};
-                tproPricesData.forEach(function(item) { if (item.art) tproPricesMap[item.art] = item.price; });
-                
-                loadFile('./price_tpro_img.csv', function(tproImgText) {
-                    var tproImagesData = processCSVToArray(tproImgText, 'tpro images');
-                    tproImagesData.forEach(function(item) { 
-                        if (item.art && tproPricesMap[item.art]) { item.price = tproPricesMap[item.art]; } 
-                        allProducts.push(item); 
-                    });
-                    loadFile('./price_eland.csv', function(elandText) {
-                        allProducts = allProducts.concat(processCSVToArray(elandText, 'eland'));
-                        callback(allProducts);
-                    });
+            loadFile('./price_tpro.csv', function(tproText) {
+                allProducts = allProducts.concat(processCSVToArray(tproText, 'tpro'));
+                loadFile('./price_eland.csv', function(elandText) {
+                    allProducts = allProducts.concat(processCSVToArray(elandText, 'eland'));
+                    callback(allProducts);
                 });
             });
         });
