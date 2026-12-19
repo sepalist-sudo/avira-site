@@ -107,6 +107,7 @@
 
   <script src="js/cart.js"></script>
   <script src="js/catalog.js"></script>
+  <script src="js/history.js"></script>
   
   <script>
     window.allProducts = [];
@@ -169,6 +170,7 @@
                   '<tr><td>Раздел</td><td>' + (p.cat1 || '—') + '</td></tr><tr><td>Подкатегория</td><td>' + (p.cat2 || '—') + '</td></tr>' +
                 '</table><p style="font-size: 12.5px; color: var(--muted); margin-top: 15px;">* Точные характеристики и комплектацию уточняйте у менеджера</p></div></div></div></div>';
       document.getElementById('productContainer').innerHTML = html;
+      addViewedProduct({ name: p.name, art: p.art, price: p.price, img: p.img, brand: p.brand, idx: allProducts.indexOf(p) });
     }
 
     function switchTab(tabId, btn) {

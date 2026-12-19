@@ -181,6 +181,10 @@
   </div>
 
 
+  <div class="container">
+    <section class="viewed-section" id="viewedSection" style="display:none;"></section>
+  </div>
+
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
       <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
@@ -211,6 +215,7 @@
 
   <script src="js/cart.js"></script>
   <script src="js/catalog.js"></script>
+  <script src="js/history.js"></script>
 
   <script>
     window.allProducts = [];
@@ -219,6 +224,7 @@
       initFabUp();
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
+        renderViewedProducts('viewedSection', 6);
       });
     });
 
