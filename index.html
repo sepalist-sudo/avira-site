@@ -17,7 +17,12 @@
     .partner-link:hover .partner-domain { border-bottom-style: solid; border-bottom-color: var(--accent); }
     .partner-arrow { font-size: 15px; font-weight: bold; color: var(--accent); transition: transform 0.3s ease; }
     .partner-link:hover .partner-arrow { transform: translateX(4px); }
-    @media (max-width: 768px) { .partner-link { padding: 12px 15px; gap: 6px; } .partner-text { font-size: 12.5px; } .partner-arrow { display: none; } }
+    .partner-tip { position: relative; cursor: help; }
+    .partner-tip::after { content: attr(data-tip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-6px); background: var(--dark); color: #fff; font-size: 12px; font-weight: 600; padding: 6px 12px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 10; }
+    .partner-tip::before { content: ''; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-1px); border: 5px solid transparent; border-top-color: var(--dark); opacity: 0; transition: opacity 0.2s; z-index: 10; }
+    .partner-tip:hover::after { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+    .partner-tip:hover::before { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+    @media (max-width: 768px) { .partner-link { padding: 12px 15px; gap: 6px; } .partner-text { font-size: 12.5px; } .partner-arrow { display: none; } .partner-tip::after, .partner-tip::before { display: none; } }
     .three-banners { display: flex; flex-direction: column; gap: 0; margin-bottom: 30px; }
     .image-banner { position: relative; border-radius: 0; overflow: hidden; min-height: 160px; display: flex; align-items: flex-end; padding: 20px; background-size: cover; background-position: center; background-color: var(--dark); border: 1px solid var(--line); margin-bottom: 0; }
     .image-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; background: linear-gradient(to top, rgba(30, 34, 53, 0.95) 0%, rgba(30, 34, 53, 0.4) 50%, transparent 100%); }
@@ -101,7 +106,7 @@
     <div class="container">
       <a href="https://www.loremgrup.by/" target="_blank" class="partner-link">
         <span class="partner-text">
-          <strong>Стройматериалы:</strong> Блоки, Кирпич, Строительные смеси, Утеплители, Плитка тротуарная &nbsp;•&nbsp; <strong>Доставка</strong> &nbsp;•&nbsp; <strong>Аренда спецтехники</strong> (манипулятор, погрузчик, тягач) &nbsp;•&nbsp; <span class="partner-domain">loremgrup.by</span>
+          <strong class="partner-tip" data-tip="Блоки, Кирпич, Смеси, Утеплители, Плитка">Стройматериалы:</strong> &nbsp;•&nbsp; <strong class="partner-tip" data-tip="Доставка стройматериалов по Бресту и РБ">Доставка</strong> &nbsp;•&nbsp; <strong class="partner-tip" data-tip="Манипулятор, погрузчик, тягач">Аренда спецтехники</strong> &nbsp;•&nbsp; <span class="partner-domain">loremgrup.by</span>
         </span>
         <span class="partner-arrow">→</span>
       </a>
