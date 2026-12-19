@@ -91,7 +91,7 @@ body > .container { flex: 1 0 auto; }
    ПАРТНЕРСКАЯ ССЫЛКА
    ========================================= */
 .partner-strip { background: #fff; border-bottom: 1px solid var(--line); padding: 6px 0; }
-.partner-link { display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 7px 20px; text-decoration: none; color: var(--dark); font-weight: 600; transition: 0.2s; }
+.partner-link { display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 7px 18px; text-decoration: none; color: var(--dark); font-weight: 600; transition: 0.2s; }
 .partner-link:hover { border-color: var(--primary); color: var(--primary); }
 .partner-icon { font-size: 20px; }
 .partner-text { font-size: 14px; line-height: 1.4; text-align: center; }
