@@ -107,15 +107,21 @@ function processCSVToArray(csvText, sourceName) {
             if (imgUrl.indexOf('|') !== -1) imgUrl = imgUrl.split('|')[0]; 
             if (imgUrl.indexOf(',') !== -1) imgUrl = imgUrl.split(',')[0];
             
-            // Normalize categories (fix corrupted Eland)
+            // Normalize categories (fix corrupted Eland: 'ш' instead of 'о')
             var cat1 = idxCat1 >= 0 ? r[idxCat1] : '';
             var cat2 = idxCat2 >= 0 ? r[idxCat2] : '';
             var cat3 = idxCat3 >= 0 ? r[idxCat3] : '';
             
-            // Normalize corrupted category names (Eland: 'ш' instead of 'о')
-            if (cat1) cat1 = normalizeCat(cat1);
-            if (cat2) cat2 = normalizeCat(cat2);
-            if (cat3) cat3 = normalizeCat(cat3);
+            // Fix known corrupted category names in Eland
+            if (cat1) {
+                cat1 = cat1.replace(/аккумшляторн/g, 'аккумуляторн').replace(/тримшер/g, 'триммер').replace(/алмшзн/g, 'алмазн');
+            }
+            if (cat2) {
+                cat2 = cat2.replace(/аккумшляторн/g, 'аккумуляторн').replace(/тримшер/g, 'триммер').replace(/алмшзн/g, 'алмазн');
+            }
+            if (cat3) {
+                cat3 = cat3.replace(/аккумшляторн/g, 'аккумуляторн').replace(/тримшер/g, 'триммер').replace(/алмшзн/g, 'алмазн');
+            }
             
             // Fallback: if cat1 is empty, use cat2
             if (!cat1 && cat2) cat1 = cat2;
