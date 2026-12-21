@@ -250,8 +250,8 @@ footer {
 .cart-sum { font-size: 11px; color: var(--muted); margin-left: 3px; white-space: nowrap; }
 .fav-link { position: relative; }
 .fav-badge { display: inline-block; min-width: 16px; text-align: center; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; padding: 1px 4px; margin-left: 2px; }
-.fav-btn { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; background: #fff; border: 1px solid var(--line); color: #cbd5e1; font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: color .15s, border-color .15s; z-index: 2; }
-.fav-btn:hover { border-color: #e0245e; color: #e0245e; }
-.fav-btn.fav-active { color: #e0245e; border-color: #e0245e; }
+.fav-btn { position: absolute; bottom: 3px; right: 3px; width: 16px; height: 16px; background: rgba(255,255,255,.85); border: none; color: #cbd5e1; font-size: 11px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: color .15s; z-index: 2; border-radius: 50%; }
+.fav-btn:hover { color: #e0245e; }
+.fav-btn.fav-active { color: #e0245e; }
 .list-img { position: relative; }
 @media (max-width: 768px) { .cart-sum { display: none; } }
