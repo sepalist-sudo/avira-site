@@ -163,18 +163,9 @@ function loadFile(url, callback) {
 }
 
 function loadAllProducts(callback) {
-    var allProducts = [];
+    // Полный прайс теперь в одном файле price.csv (объединение 4 поставщиков)
     loadFile('./price.csv', function(toolsText) {
-        allProducts = allProducts.concat(processCSVToArray(toolsText, 'tools'));
-        loadFile('./price_bifaces.csv', function(bifacesText) {
-            allProducts = allProducts.concat(processCSVToArray(bifacesText, 'bifaces'));
-            loadFile('./price_tpro.csv', function(tproText) {
-                allProducts = allProducts.concat(processCSVToArray(tproText, 'tpro'));
-                loadFile('./price_eland.csv', function(elandText) {
-                    allProducts = allProducts.concat(processCSVToArray(elandText, 'eland'));
-                    callback(allProducts);
-                });
-            });
-        });
+        var allProducts = processCSVToArray(toolsText, 'tools');
+        callback(allProducts);
     });
 }
