@@ -14,6 +14,8 @@
     .page-head h1 { font-size: 24px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
     .page-head p { font-size: 14px; color: var(--muted); }
     .brands-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-bottom: 50px; }
+    .brands-grid .b-card { height: 250px; }
+    .brands-grid .b-desc { flex-grow: 0; overflow: hidden; }
     .b-card { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 20px; display: flex; flex-direction: column; transition: 0.2s; text-decoration: none; }
     .b-card:hover { border-color: var(--accent); box-shadow: 0 4px 15px rgba(0,0,0,0.05); transform: translateY(-2px); }
     .b-logo { height: 70px; display: flex; align-items: center; justify-content: flex-start; margin-bottom: 15px; }
@@ -24,6 +26,11 @@
     .b-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; flex-grow: 1; margin-bottom: 15px; }
     .b-link { font-size: 13px; font-weight: 800; color: var(--accent); }
     .b-card:hover .b-link { text-decoration: underline; }
+    /* Плитка 'и многие другие': такие же размеры, как у остальных карточек */
+    .b-card-more { align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+    .b-card-more .b-more-icon { font-size: 34px; color: var(--accent); margin-bottom: 10px; }
+    .b-card-more .b-more-text { font-size: 18px; font-weight: 900; color: var(--dark); line-height: 1.3; }
+    .b-card-more .b-more-sub { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -98,6 +105,7 @@
       <a href="search.html?brand=WORTEX" class="b-card"><div class="b-logo"><img src="img/brands/wortex.png" alt="WORTEX"></div><div class="b-name">WORTEX</div><div class="b-desc">Надежный инструмент и оборудование для дома и дачи.</div><div class="b-link">Смотреть товары →</div></a>
       <a href="search.html?brand=MILWAUKEE" class="b-card"><div class="b-logo" data-name="MILWAUKEE"><img src="img/brands/milwaukee.png" alt="MILWAUKEE" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">MILWAUKEE</div><div class="b-desc">Аккумуляторный инструмент FUEL, перфораторы и оснастка.</div><div class="b-link">Смотреть товары →</div></a>
       <a href="search.html?brand=STARFIX" class="b-card"><div class="b-logo" data-name="STARFIX"><img src="img/brands/starfix.png" alt="STARFIX" onerror="this.style.display='none';this.parentNode.classList.add('b-logo-empty');"></div><div class="b-name">STARFIX</div><div class="b-desc">Электроинструмент, расходка и сварочное оборудование Starfix.</div><div class="b-link">Смотреть товары →</div></a>
+      <a href="catalog.html" class="b-card b-card-more"><div class="b-more-icon">✚</div><div class="b-more-text">И многие другие</div><div class="b-more-sub">Смотреть весь каталог товаров</div></a>
     </div>
   </div>
 
