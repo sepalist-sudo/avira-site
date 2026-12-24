@@ -159,7 +159,8 @@
         ? "addToCartByArt('" + safeArt + "', window.allProducts)"
         : "addToCartByIndex(" + allProducts.indexOf(p) + ")";
 
-      var specsHtml = p.specs ? '<div class="specs-raw">' + p.specs + '</div>' : '';
+      var specsHtml = '<div id="specsLoading" style="color: var(--muted); font-size: 13px; padding: 10px 0;">Загрузка характеристик…</div>';
+      // Ленивая загрузка характеристик из price_specs.json (47 МБ не тащим вместе с прайсом)
       var hasPriceBool = hasPrice;
       window.currentProductInfo = p;
       // Кнопка «Запросить счёт» для товаров без цены
@@ -241,6 +242,47 @@
       window.location.href = 'mailto:aviragrupp@mail.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     };
 
+    // Ленивая загрузка характеристик: price_specs.json тянется один раз, кэшируется в памяти
+    var specsCache = null;      // {art: specs}
+    var specsLoadingStarted = false;
+    function loadSpecsLazy(art) {
+      var box = document.getElementById('specsLoading');
+      if (!art || !box) {
+        if (box) box.parentNode.removeChild(box);
+        return;
+      }
+      function apply() {
+        var txt = specsCache && specsCache[art];
+        var parent = document.getElementById('tab-specs');
+        if (!parent) return;
+        var loader = document.getElementById('specsLoading');
+        if (txt) {
+          var raw = document.createElement('div');
+          raw.className = 'specs-raw';
+          raw.textContent = txt;
+          parent.insertBefore(raw, loader);
+        }
+        if (loader) loader.parentNode.removeChild(loader);
+      }
+      if (specsCache) { apply(); return; }
+      if (specsLoadingStarted) return; // уже грузим, apply() вызовется из первого запроса
+      specsLoadingStarted = true;
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', './price_specs.json', true);
+      xhr.responseType = 'arraybuffer';
+      xhr.onload = function() {
+        if (xhr.status === 200 || xhr.status === 0) {
+          try {
+            var text = new TextDecoder('utf-8').decode(xhr.response);
+            specsCache = JSON.parse(text);
+          } catch(e) { specsCache = {}; }
+        } else { specsCache = {}; }
+        apply();
+      };
+      xhr.onerror = function() { specsCache = {}; apply(); };
+      xhr.send();
+    }
+
     function switchTab(tabId, btn) {
       var contents = document.querySelectorAll('.tab-content');
       for(var i = 0; i < contents.length; i++) { contents[i].style.display = 'none'; }
@@ -248,6 +290,9 @@
       for(var i = 0; i < buttons.length; i++) { buttons[i].classList.remove('active'); }
       document.getElementById('tab-' + tabId).style.display = 'block';
       btn.classList.add('active');
+      if (tabId === 'specs' && window.currentProductInfo) {
+        loadSpecsLazy((window.currentProductInfo.art || '').trim());
+      }
     }
   </script>
 </body>

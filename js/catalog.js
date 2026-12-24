@@ -162,10 +162,25 @@ function loadFile(url, callback) {
     xhr.send();
 }
 
+// Порядок полей в price.json (генерируется скриптом generate_price_json.py из price.csv):
+// [cat1, cat2, cat3, name, art, brand, price, desc, img]
+var PKEYS = ['cat1', 'cat2', 'cat3', 'name', 'art', 'brand', 'price', 'desc', 'img'];
+
 function loadAllProducts(callback) {
-    // Полный прайс теперь в одном файле price.csv (объединение 4 поставщиков)
-    loadFile('./price.csv', function(toolsText) {
-        var allProducts = processCSVToArray(toolsText, 'tools');
+    // Быстрый формат: предсобранный JSON вместо медленного парсинга 74МБ CSV в браузере.
+    // price.csv остаётся в репо как исходник; при его обновлении запускать generate_price_json.py.
+    loadFile('./price.json', function(jsonText) {
+        var allProducts = [];
+        try {
+            var rows = JSON.parse(jsonText);
+            for (var i = 0; i < rows.length; i++) {
+                var r = rows[i], o = {};
+                for (var k = 0; k < PKEYS.length; k++) { o[PKEYS[k]] = r[k] || ''; }
+                o.specs = '';  // характеристики грузятся лениво из price_specs.json (product.html)
+                o.source = 'tools';
+                allProducts.push(o);
+            }
+        } catch(e) { console.error('Ошибка разбора price.json', e); }
         callback(allProducts);
     });
 }

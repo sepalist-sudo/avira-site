@@ -200,11 +200,14 @@
       return r;
     }
 
-    // Подгруппа товара: полное название cat3/cat2 (с починенными опечатками)
+    // Подгруппа товара: полное название cat3/cat2 (с починенными опечатками).
+    // Результат кэшируется на объекте товара (_grp) — fixCat очень дорогой на 47К товаров.
     function grp(p) {
+      if (p._grp !== undefined) return p._grp;
       var c3 = fixCat((p.cat3 || '').trim());
       var c2 = fixCat((p.cat2 || '').trim());
-      return c3 || c2 || 'Прочее';
+      p._grp = c3 || c2 || 'Прочее';
+      return p._grp;
     }
 
     window.addEventListener('DOMContentLoaded', function() {
@@ -568,7 +571,7 @@
 
         // ссылка на карточку по индексу — работает даже без артикула
         var href = 'product.html?i=' + allProducts.indexOf(p);
-        var imgHtml = p.img ? '<a href="' + href + '"><img src="' + p.img + '" style="max-width: 100%; max-height: 100%; object-fit: contain;" onmouseover="showPreview(this, event)" onmousemove="positionPreview(event)" onmouseout="hidePreview()" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
+        var imgHtml = p.img ? '<a href="' + href + '"><img src="' + p.img + '" loading="lazy" decoding="async" style="max-width: 100%; max-height: 100%; object-fit: contain;" onmouseover="showPreview(this, event)" onmousemove="positionPreview(event)" onmouseout="hidePreview()" onerror="this.style.display=\'none\'"></a>' : '<span style="color:#cbd5e1;font-size:12px;">Нет фото</span>';
         var catDisplay = (p.cat1 || p.cat2) ? (p.cat1 || '') + ' / ' + (p.cat2 || '') + (p.cat3 ? ' / ' + p.cat3 : '') : 'Разное';
         var descHtml = p.desc ? '<div class="list-desc">' + p.desc + '</div><button type="button" class="desc-toggle" onclick="toggleDesc(this)">Подробнее</button>' : '';
 
