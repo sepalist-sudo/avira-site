@@ -55,6 +55,20 @@
     .s-sub a { color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(59,74,122,0.3); transition: 0.15s; }
     .s-sub a:hover { color: var(--accent); border-bottom-color: var(--accent); }
     @media (max-width: 1100px) { .screenshot-grid { grid-template-columns: repeat(2, 1fr); } }
+    /* Лента брендов под каталогом */
+    .brands-strip { margin: 40px 0 10px; }
+    .brands-strip-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+    .brands-strip-head h2 { font-size: 21px; font-weight: 800; color: var(--dark); }
+    .brands-strip-head a { font-size: 13px; color: var(--accent); text-decoration: none; }
+    .brands-strip-head a:hover { text-decoration: underline; }
+    .brands-row { display: flex; gap: 14px; }
+    .brand-chip { flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 0; height: 92px; display: flex; align-items: center; justify-content: center; padding: 12px 10px; text-decoration: none; transition: opacity .45s ease, transform .45s ease, border-color .2s; }
+    .brand-chip:hover { border-color: var(--accent); }
+    .brand-chip img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .brand-chip .brand-text { font-size: 16px; font-weight: 900; color: var(--dark); letter-spacing: .5px; text-align: center; }
+    .brand-chip.fading { opacity: 0; }
+    @media (max-width: 1100px) { .brand-chip { height: 80px; } }
+    @media (max-width: 700px) { .brand-chip .brand-text { font-size: 12px; } .brand-chip { height: 68px; padding: 8px 6px; } }
     @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
     .sec-more { font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; transition: 0.2s; }
     .sec-more:hover { color: var(--accent-hover); text-decoration: underline; }
@@ -195,6 +209,10 @@
 
 
   <div class="container">
+    <section class="brands-strip">
+      <div class="brands-strip-head"><h2>Бренды</h2><a href="brands.html">Все бренды →</a></div>
+      <div class="brands-row" id="brandsRow"></div>
+    </section>
     <section class="viewed-section" id="viewedSection" style="display:none;"></section>
   </div>
 
@@ -233,6 +251,69 @@
 
   <script>
     window.allProducts = [];
+
+    // Лента брендов под каталогом: одна строка, каждые 5 секунд меняется один логотип
+    (function() {
+      var BRANDS = [["BOSCH","search.html?brand=BOSCH","img/brands/bosch.png"],["MAKITA","search.html?brand=MAKITA","img/brands/makita.png"],["WORTEX","search.html?brand=WORTEX","img/brands/wortex.png"],["BULL","search.html?brand=BULL","img/brands/bull.png"],["TOPTUL","search.html?brand=TOPTUL","img/brands/toptul.png"],["ELITECH","search.html?brand=ELITECH","img/brands/elitech.png"],["FISKARS","search.html?brand=FISKARS","img/brands/fiskars.png"],["DEWALT","search.html?brand=DEWALT","img/brands/dewalt.png"],["SKIL","search.html?brand=SKIL","img/brands/skil.png"],["CHAMPION","search.html?brand=CHAMPION","img/brands/champion.png"],["DGM","search.html?brand=DGM","img/brands/dgm.png"],["ECO","search.html?brand=ECO","img/brands/eco.png"],["MILWAUKEE","search.html?brand=MILWAUKEE",null],["STARFIX","search.html?brand=STARFIX",null]];
+      var SHOW = 6;              // сколько логотипов видно одновременно
+      var INTERVAL = 5000;       // мс между сменами
+      var row = document.getElementById('brandsRow');
+      if (!row) return;
+      var current = BRANDS.slice(0, SHOW);       // текущие видимые бренды
+      var nextStart = SHOW;                        // откуда брать следующие
+
+      function chipEl(b) {
+        var a = document.createElement('a');
+        a.className = 'brand-chip';
+        a.href = b[1];
+        a.title = b[0];
+        if (b[2]) {
+          var img = document.createElement('img');
+          img.src = b[2];
+          img.alt = b[0];
+          a.appendChild(img);
+        } else {
+          var s = document.createElement('span');
+          s.className = 'brand-text';
+          s.textContent = b[0];
+          a.appendChild(s);
+        }
+        return a;
+      }
+
+      function render() {
+        row.innerHTML = '';
+        current.forEach(function(b) { row.appendChild(chipEl(b)); });
+      }
+
+      // предзагрузка логотипов, чтобы смена была мгновенной
+      BRANDS.forEach(function(b) {
+        if (b[2]) { var i = new Image(); i.src = b[2]; }
+      });
+
+      render();
+
+      function rotate() {
+        if (document.hidden) return;               // вкладка неактивна — не тратим ресурсы
+        if (row.matches(':hover')) return;         // курсор над лентой — не мешаем выбору
+        var pos = Math.floor(Math.random() * current.length);
+        var chip = row.children[pos];
+        var nextBrand = BRANDS[nextStart % BRANDS.length];
+        nextStart++;
+        current[pos] = nextBrand;
+        chip.classList.add('fading');
+        setTimeout(function() {
+          var fresh = chipEl(nextBrand);
+          fresh.classList.add('fading');
+          row.replaceChild(fresh, chip);
+          requestAnimationFrame(function() {
+            requestAnimationFrame(function() { fresh.classList.remove('fading'); });
+          });
+        }, 450);
+      }
+      setInterval(rotate, INTERVAL);
+    })();
+
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
       initFabUp();
