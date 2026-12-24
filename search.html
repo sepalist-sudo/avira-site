@@ -43,8 +43,12 @@
     .list-actions { width: 150px; flex-shrink: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 10px; }
     .list-desc, .desc-toggle { display: none !important; }
     
-    .list-price { font-size: 16px; font-weight: 900; color: var(--price); }
+    .list-price { font-size: 15px; font-weight: 600; color: var(--price); }
     .list-price-none { font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .row-qty { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+    .row-qty .qty-num { min-width: 22px; text-align: center; font-size: 13px; font-weight: 800; color: var(--dark); }
+    .row-qty .qty-plus { width: 32px; height: 32px; line-height: 30px; text-align: center; background: var(--accent); color: #fff; border: none; border-radius: 0; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .row-qty .qty-plus:hover { background: var(--accent-hover); }
 
     /* --- Увеличенное превью картинки при наведении --- */
     .img-preview {
@@ -558,6 +562,35 @@
       btn.textContent = open ? 'Свернуть' : 'Подробнее';
     }
 
+    // Кнопка корзины в строке: после добавления показываем количество и "+"
+    function renderRowCartButtons() {
+      var cart = [];
+      try { cart = JSON.parse(localStorage.getItem('avira_cart') || '[]'); } catch (e) { cart = []; }
+      var qty = {};
+      (Array.isArray(cart) ? cart : []).forEach(function(item) { qty[item.art] = item.qty || 0; });
+      document.querySelectorAll('.list-actions .add-row-btn').forEach(function(btn) {
+        var key = btn.getAttribute('data-art');
+        var n = qty[key] || 0;
+        var wrap = btn.parentNode;
+        if (n > 0) {
+          wrap.innerHTML = '<span class="row-qty"><span class="qty-num">' + n + '</span><button type="button" class="qty-plus" title="Добавить ещё">+</button></span>';
+          wrap.querySelector('.qty-plus').addEventListener('click', function() {
+            eval(btn.getAttribute('data-add'));
+            var num = wrap.querySelector('.qty-num');
+            if (num) {
+              var cart = [];
+              try { cart = JSON.parse(localStorage.getItem('avira_cart') || '[]'); } catch (e) { cart = []; }
+              var found = cart.find(function(i) { return i.art === key; });
+              num.textContent = found ? (found.qty || 0) : 0;
+            }
+          });
+        } else {
+          btn.textContent = 'В корзину';
+        }
+      });
+    }
+    window.addEventListener('storage', renderRowCartButtons);
+
     function showMore() {
       var list = document.getElementById('resultsList');
       var toShow = filteredProducts.slice(shownCount, shownCount + PAGE_SIZE);
@@ -604,13 +637,14 @@
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<button onclick="' + cartAction + '" style="margin-top: 0; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
           '</div>';
 
         list.appendChild(card);
       });
       shownCount += toShow.length;
       renderFavButtons();
+      renderRowCartButtons();
       if (shownCount < filteredProducts.length) { document.getElementById('moreWrap').style.display = 'block'; } else { document.getElementById('moreWrap').style.display = 'none'; }
     }
   </script>
