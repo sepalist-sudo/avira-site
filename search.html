@@ -40,7 +40,7 @@
     .list-img { width: 72px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: transparent; border-radius: 0; padding: 2px; border: none; }
     .list-info { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
     .badge-line { display: flex; align-items: center; gap: 6px; margin-bottom: 0; white-space: nowrap; overflow: hidden; }
-    .list-actions { width: 150px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+    .list-actions { width: 150px; flex-shrink: 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 10px; }
     .list-desc, .desc-toggle { display: none !important; }
     
     .list-price { font-size: 16px; font-weight: 900; color: var(--price); }
@@ -604,7 +604,7 @@
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<button onclick="' + cartAction + '" title="В корзину" style="text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 16px; line-height: 1; padding: 0; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">+</button>' +
+            '<button onclick="' + cartAction + '" style="margin-top: 0; text-align: center; background: var(--accent); color: #fff; font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: none; cursor: pointer; transition: 0.2s;">В корзину</button>' +
           '</div>';
 
         list.appendChild(card);
