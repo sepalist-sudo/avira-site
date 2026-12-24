@@ -55,32 +55,6 @@
     .s-sub a { color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(59,74,122,0.3); transition: 0.15s; }
     .s-sub a:hover { color: var(--accent); border-bottom-color: var(--accent); }
     @media (max-width: 1100px) { .screenshot-grid { grid-template-columns: repeat(2, 1fr); } }
-    /* Лента брендов под каталогом */
-    .brands-strip { margin: 40px 0 10px; }
-    .brands-strip-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
-    .brands-strip-head h2 { font-size: 21px; font-weight: 800; color: var(--dark); }
-    .brands-strip-head a { font-size: 13px; color: var(--accent); text-decoration: none; }
-    .brands-strip-head a:hover { text-decoration: underline; }
-    .brands-row { display: flex; gap: 14px; }
-    .brand-chip { flex: 1 1 0; min-width: 0; background: transparent; border: none; height: 92px; display: flex; align-items: center; justify-content: center; padding: 12px 10px; text-decoration: none; transition: opacity .45s ease, transform .45s ease; }
-    .brand-chip:hover { transform: translateY(-2px); }
-    .brand-chip img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-    .brand-chip .brand-text { font-size: 16px; font-weight: 900; color: var(--dark); letter-spacing: .5px; text-align: center; }
-    .brand-chip.fading { opacity: 0; }
-    /* Служебная полоса перед подвалом: подбор товаров и условия — без плиток и рамок */
-    .home-service { margin-top: 26px; padding: 28px 0 34px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px 56px; }
-    .home-service h2 { font-size: 21px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
-    .home-service p { font-size: 14px; color: var(--muted); line-height: 1.6; max-width: 560px; }
-    .home-service-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; font-weight: 700; }
-    .home-service-links a { color: var(--accent); text-decoration: none; }
-    .home-service-links a:hover { color: var(--accent-hover); text-decoration: underline; }
-    .home-facts { display: flex; flex-direction: column; }
-    .home-facts div { padding: 11px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--text); line-height: 1.45; }
-    .home-facts div:first-child { border-top: none; padding-top: 2px; }
-    .home-facts strong { color: var(--dark); }
-    @media (max-width: 900px) { .home-service { grid-template-columns: 1fr; gap: 18px; } }
-    @media (max-width: 1100px) { .brand-chip { height: 80px; } }
-    @media (max-width: 700px) { .brand-chip .brand-text { font-size: 12px; } .brand-chip { height: 68px; padding: 8px 6px; } }
     @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
     .sec-more { font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; transition: 0.2s; }
     .sec-more:hover { color: var(--accent-hover); text-decoration: underline; }
@@ -220,35 +194,21 @@
   </div>
 
 
-  <div class="container">
-    <section class="brands-strip">
-      <div class="brands-strip-head"><h2>Бренды</h2><a href="brands.html">Все бренды →</a></div>
-      <div class="brands-row" id="brandsRow"></div>
-    </section>
-    <section class="viewed-section" id="viewedSection" style="display:none;"></section>
-
-    <section class="home-service">
-      <div class="home-service-main">
-        <h2>Подберём товары под вашу задачу</h2>
-        <p>Не нашли нужную позицию в каталоге? Отправьте список на email — подберём товары под ваш объект и смету.</p>
-        <div class="home-service-links">
-          <a href="catalog.html">Смотреть каталог</a>
-          <a href="clients.html">Как сделать заказ</a>
-          <a href="contacts.html">Контакты</a>
-        </div>
-      </div>
-      <div class="home-facts">
-        <div><strong>Ответ — в течение 1 рабочего дня</strong> на запрос по каталогу или на email.</div>
-        <div><strong>Счёт по безналичному расчёту</strong> для магазинов, сервисов и строительных компаний.</div>
-        <div><strong>Доставка:</strong> Брест — от 1 дня, по Беларуси — 2–4 дня.</div>
-      </div>
-    </section>
-  </div>
+  <section class="viewed-section" id="viewedSection" style="display:none;"></section>
 
   <footer>
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div>© 2014–2026 ЧТУП «АвираГруппСтрой» • УНП 291345507</div>
-      <div>г. Брест, ул. Дмитрия Донского, 8Б, пом. 201 • +375 (29) 723-90-90 • aviragrupp@mail.ru</div>
+    <div class="container footer-rekvizity">
+      <div class="f-req-main">
+        <div class="f-req-name">ЧТУП «АвираГруппСтрой»</div>
+        <div class="f-req-row"><span>УНП:</span> 291345507</div>
+        <div class="f-req-row"><span>Телефоны:</span> <a href="tel:+375297239090">+375 (29) 723-90-90</a>, <a href="tel:+375162257268">+375 (162) 25-72-68</a></div>
+        <div class="f-req-row"><span>Email:</span> <a href="mailto:aviragrupp@mail.ru">aviragrupp@mail.ru</a></div>
+      </div>
+      <div class="f-req-addresses">
+        <div class="f-req-row"><span>Юридический адрес:</span> 224030, г. Брест, ул. Карла Маркса, 58</div>
+        <div class="f-req-row"><span>Фактический адрес:</span> 224000, г. Брест, ул. Дмитрия Донского, 8Б, пом. 201</div>
+        <div class="f-req-row" style="margin-top:10px;">© 2014–2026 ЧТУП «АвираГруппСтрой»</div>
+      </div>
     </div>
   </footer>
 
@@ -281,76 +241,11 @@
   <script>
     window.allProducts = [];
 
-    // Лента брендов под каталогом: одна строка, каждые 5 секунд меняется один логотип
-    (function() {
-      var BRANDS = [["BOSCH","search.html?brand=BOSCH","img/brands/bosch.png"],["MAKITA","search.html?brand=MAKITA","img/brands/makita.png"],["WORTEX","search.html?brand=WORTEX","img/brands/wortex.png"],["BULL","search.html?brand=BULL","img/brands/bull.png"],["TOPTUL","search.html?brand=TOPTUL","img/brands/toptul.png"],["ELITECH","search.html?brand=ELITECH","img/brands/elitech.png"],["FISKARS","search.html?brand=FISKARS","img/brands/fiskars.png"],["DEWALT","search.html?brand=DEWALT","img/brands/dewalt.png"],["SKIL","search.html?brand=SKIL","img/brands/skil.png"],["CHAMPION","search.html?brand=CHAMPION","img/brands/champion.png"],["DGM","search.html?brand=DGM","img/brands/dgm.png"],["ECO","search.html?brand=ECO","img/brands/eco.png"],["MILWAUKEE","search.html?brand=MILWAUKEE",null],["STARFIX","search.html?brand=STARFIX",null]];
-      var SHOW = 6;              // сколько логотипов видно одновременно
-      var INTERVAL = 5000;       // мс между сменами
-      var row = document.getElementById('brandsRow');
-      if (!row) return;
-      var current = BRANDS.slice(0, SHOW);       // текущие видимые бренды
-      var nextStart = SHOW;                        // откуда брать следующие
-
-      function chipEl(b) {
-        var a = document.createElement('a');
-        a.className = 'brand-chip';
-        a.href = b[1];
-        a.title = b[0];
-        if (b[2]) {
-          var img = document.createElement('img');
-          img.src = b[2];
-          img.alt = b[0];
-          a.appendChild(img);
-        } else {
-          var s = document.createElement('span');
-          s.className = 'brand-text';
-          s.textContent = b[0];
-          a.appendChild(s);
-        }
-        return a;
-      }
-
-      function render() {
-        row.innerHTML = '';
-        current.forEach(function(b) { row.appendChild(chipEl(b)); });
-      }
-
-      // предзагрузка логотипов, чтобы смена была мгновенной
-      BRANDS.forEach(function(b) {
-        if (b[2]) { var i = new Image(); i.src = b[2]; }
-      });
-
-      render();
-
-      function rotate() {
-        if (document.hidden) return;               // вкладка неактивна — не тратим ресурсы
-        if (row.matches(':hover')) return;         // курсор над лентой — не мешаем выбору
-        var pos = Math.floor(Math.random() * current.length);
-        var chip = row.children[pos];
-        var nextBrand = BRANDS[nextStart % BRANDS.length];
-        nextStart++;
-        current[pos] = nextBrand;
-        chip.classList.add('fading');
-        setTimeout(function() {
-          var fresh = chipEl(nextBrand);
-          fresh.classList.add('fading');
-          row.replaceChild(fresh, chip);
-          requestAnimationFrame(function() {
-            requestAnimationFrame(function() { fresh.classList.remove('fading'); });
-          });
-        }, 450);
-      }
-      setInterval(rotate, INTERVAL);
-    })();
-
     window.addEventListener('DOMContentLoaded', function() {
       updateCartCount();
       initFabUp();
       initBanners();
-      loadAllProducts(function(loadedProducts) {
-        window.allProducts = loadedProducts;
-        renderViewedProducts('viewedSection', 6);
-      });
+      renderViewedProducts('viewedSection', 6);
     });
 
     var _lastFabCount = null;

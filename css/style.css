@@ -157,6 +157,14 @@ footer {
   flex-shrink: 0;
 }
 
+.footer-rekvizity { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 48px; }
+.f-req-name { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+.f-req-row { line-height: 1.7; }
+.f-req-row span { color: #cbd5e1; }
+.footer-rekvizity a { color: #e2b6f2; text-decoration: none; }
+.footer-rekvizity a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 800px) { .footer-rekvizity { grid-template-columns: 1fr; gap: 10px; } }
+
 /* =========================================
    ЛОГОТИПЫ БРЕНДОВ
    ========================================= */
