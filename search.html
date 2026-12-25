@@ -571,6 +571,7 @@
         var key = btn.getAttribute('data-art');
         var n = qty[key] || 0;
         var wrap = btn.parentNode;
+        if (!wrap.classList.contains('cart-btn-slot')) { wrap = btn.closest('.cart-btn-slot') || wrap; }
         if (n > 0) {
           wrap.innerHTML = '<span class="row-qty"><span class="qty-num">' + n + '</span><button type="button" class="qty-plus" title="Добавить ещё">+</button></span>';
           wrap.querySelector('.qty-plus').addEventListener('click', function() {
@@ -636,7 +637,7 @@
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: transparent; color: var(--dark); font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: 1px solid var(--line); cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<span class="cart-btn-slot"><button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: transparent; color: var(--dark); font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: 1px solid var(--line); cursor: pointer; transition: 0.2s;">В корзину</button></span>' +
           '</div>';
 
         list.appendChild(card);
