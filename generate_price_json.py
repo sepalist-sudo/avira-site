@@ -14,7 +14,7 @@
 или категории. Исходные описания поставщика не изменяются.
 
 Запуск:  python3 generate_price_json.py
-Выход:   price.json, price_specs.json (в корне репозитория)
+Выход:   price.json, price_light.json, price_specs.json (в корне репозитория)
 """
 
 import csv
@@ -25,6 +25,8 @@ import sys
 SRC = 'price.csv'
 OUT_MAIN = 'price.json'
 OUT_SPECS = 'price_specs.json'
+OUT_LIGHT = 'price_light.json'
+LIGHT_DESC_MAX = 100
 
 
 def clean_html(s: str) -> str:
@@ -273,6 +275,11 @@ def main():
     with open(OUT_MAIN, 'w', encoding='utf-8') as f:
         json.dump(products, f, ensure_ascii=False, separators=(',', ':'))
 
+    # Лёгкий файл для списков/поиска: тот же порядок строк, desc обрезан.
+    light = [row[:7] + [(row[7] or '')[:LIGHT_DESC_MAX], row[8]] for row in products]
+    with open(OUT_LIGHT, 'w', encoding='utf-8') as f:
+        json.dump(light, f, ensure_ascii=False, separators=(',', ':'))
+
     with open(OUT_SPECS, 'w', encoding='utf-8') as f:
         json.dump(specs_map, f, ensure_ascii=False, separators=(',', ':'))
 
@@ -282,6 +289,7 @@ def main():
     print('specs у %d товаров' % len(specs_map))
     print('%s: %.1f МБ' % (OUT_MAIN, os.path.getsize(OUT_MAIN) / 1e6))
     print('%s: %.1f МБ' % (OUT_SPECS, os.path.getsize(OUT_SPECS) / 1e6))
+    print('%s: %.1f МБ' % (OUT_LIGHT, os.path.getsize(OUT_LIGHT) / 1e6))
 
 
 if __name__ == '__main__':
