@@ -137,9 +137,6 @@
     <div class="load-more-wrap" id="moreWrap" style="display:none;">
       <button type="button" class="btn-more" onclick="showMore()">Показать еще товары</button>
     </div>
-  
-
-    <section class="viewed-section" id="viewedSection" style="display:none;"></section>
   </div>
 
   <footer>
@@ -239,7 +236,6 @@
 
       loadAllProducts(function(loadedProducts) {
         window.allProducts = loadedProducts;
-        renderViewedProducts('viewedSection', 6);
         if (allProducts.length > 0) {
           // Список брендов без дублей по регистру (MAKITA / Makita — один бренд)
           var bf = document.getElementById('brandFilter');
