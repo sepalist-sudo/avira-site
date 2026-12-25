@@ -46,11 +46,12 @@
     .list-img { width: 72px; height: 52px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: transparent; border-radius: 0; padding: 2px; border: none; overflow: hidden; }
     .list-img a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; }
     .list-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .list-info { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
-    .badge-line { display: flex; align-items: center; gap: 6px; margin-bottom: 0; white-space: nowrap; overflow: hidden; }
+    .list-info { flex-grow: 1; display: grid; grid-template-columns: 90px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; min-width: 0; overflow: hidden; }
+    .badge-line { grid-column: 1; grid-row: 1 / 3; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-bottom: 0; white-space: nowrap; overflow: hidden; }
     .list-actions { width: 150px; flex-shrink: 0; display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; }
     .list-price, .list-price-none { text-align: left; }
-    .list-desc, .desc-toggle { display: none !important; }
+    .list-desc { grid-column: 2; grid-row: 2; display: block; font-size: 11px; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .desc-toggle { display: none !important; }
     
     .list-price { font-size: 15px; font-weight: 600; color: var(--price); }
     .list-price-none { font-size: 12px; font-weight: 600; color: #94a3b8; }
