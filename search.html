@@ -17,10 +17,11 @@
     .header-main .search-wrap button { padding: 0 16px; font-size: 13px; background: #1976d2; color: #fff; }
     .header-main .search-wrap button:hover { background: #1565c0; }
     /* Блок поиска — мягко подсвечен, чтобы читался как главный на странице */
-    .search-panel { background: #dfe4f5; border: 1px solid #aab6dd; border-left: 5px solid #2f3f74; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .search-panel h1 { font-size: 17px; font-weight: 800; color: #2f3f74; }
+    .search-panel { background: transparent; border-bottom: 2px solid var(--line); padding: 10px 2px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .search-panel h1 { font-size: 17px; font-weight: 600; color: var(--dark); }
     .filter-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .brand-select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 0; font-size: 12px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
+    .brand-select { padding: 6px 10px; min-width: 190px; border: 1px solid #cbd5e1; border-radius: 0; font-size: 13px; background: #fff; outline: none; color: var(--dark); font-weight: 600; cursor: pointer; }
+    .brand-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
     
     /* --- Подгруппы: кнопки-фильтры сверху --- */
     .subcat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -134,6 +135,7 @@
     <div class="search-panel">
       <h1 id="resHeading">Загрузка базы товаров...</h1>
       <div class="filter-controls">
+        <label class="brand-label" for="brandFilter">Торговая марка:</label>
         <select id="brandFilter" class="brand-select" onchange="runSearch()">
           <option value="">Все торговые марки</option>
         </select>
@@ -639,15 +641,15 @@
           '<div class="list-img">' + imgHtml + '</div>' +
           '<div class="list-info">' +
             '<div class="badge-line">' +
-              '<span style="color: #334155; font-weight: 800; font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
+              '<span style="color: #475569; font-weight: 700; font-size: 11px; letter-spacing: 0.02em; text-transform: uppercase;">' + (p.brand || 'Без бренда') + '</span>' +
               '<span style="color: #94a3b8; font-size: 11px;">Арт: <span style="font-family: monospace; color: #6a7a8a;">' + (p.art || '') + '</span></span>' +
             '</div>' +
-            '<a class="item-title" href="' + href + '" style="font-size: 12.5px; font-weight: 700; color: #1e2235; line-height: 1.2; text-decoration: none; display: block; transition: color 0.2s;" onmouseover="this.style.color=\'var(--accent)\'" onmouseout="this.style.color=\'#1e2235\'">' + p.name + '</a>' +
+            '<a class="item-title" href="' + href + '" style="font-size: 14px; font-weight: 600; color: #1e2235; line-height: 1.25; text-decoration: none; display: block; transition: color 0.2s;" onmouseover="this.style.color=\'var(--accent)\'" onmouseout="this.style.color=\'#1e2235\'">' + p.name + '</a>' +
             descHtml +
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<span class="cart-btn-slot"><button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: transparent; color: var(--dark); font-weight: 800; font-size: 11px; padding: 7px 6px; white-space: nowrap; border-radius: 0; border: 1px solid var(--line); cursor: pointer; transition: 0.2s;">В корзину</button></span>' +
+            '<span class="cart-btn-slot"><button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: transparent; color: var(--dark); font-weight: 700; font-size: 11px; padding: 7px 6px; white-space: nowrap; border-radius: 0; border: 1px solid var(--line); cursor: pointer; transition: 0.2s;">В корзину</button></span>' +
           '</div>';
 
         list.appendChild(card);
