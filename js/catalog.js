@@ -136,7 +136,7 @@ function processCSVToArray(csvText, sourceName) {
                 img: imgUrl,
                 cat1: cat1,
                 cat2: cat2,
-                cat3: cat3, 
+                cat3: cat3,
                 source: sourceName
             });
         }
@@ -169,7 +169,10 @@ function loadFile(url, callback, onProgress) {
 
 // Полоса загрузки на странице поиска (statusBox есть только на search.html).
 // На остальных страницах этого элемента нет — функции просто ничего не делают.
+var _lastLoadPct = -1;
 function showLoadProgress(pct) {
+    if (pct === _lastLoadPct) return; // onprogress может сыпать одинаковые значения — не перестраиваем DOM зря
+    _lastLoadPct = pct;
     try {
         var sb = document.getElementById('statusBox');
         if (!sb) return;
@@ -232,9 +235,15 @@ function loadProductsFrom(url, callback, onProgress) {
                 }
             } catch(e) { if (jsonText) { console.error('Ошибка разбора ' + url, e); } }
             entry.products = products;
-            entry.done = true;
             var cbs = entry.callbacks;
             entry.callbacks = [];
+            if (products.length) {
+                entry.done = true; // кэшируем только успешную загрузку
+            } else {
+                // Пустой результат = файл не загрузился/не распарсился. Не кэшируем:
+                // иначе повторный вызов (напр. новый поиск запчастей) так и вернёт пустоту до перезагрузки страницы.
+                delete _productsCache[url];
+            }
             for (var i = 0; i < cbs.length; i++) { cbs[i](products); }
         }, function(pct) {
             showLoadProgress(pct);
