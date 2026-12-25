@@ -20,7 +20,7 @@ function parseCSV(text) {
 
 // Нормализация искажённых категорий (Eland: 'ш' вместо 'о')
 var CAT_NORMALIZE = {
-    'аккумшлятохные': 'аккумулятохные',
+    'аккумшляторные': 'аккумуляторные',
     'ш': 'о'
 };
 
@@ -29,9 +29,9 @@ function normalizeCat(cat) {
     var cl = cat.toLowerCase().trim();
     // Map known corrupted names
     var map = {
-        'аккумшлятохные': 'аккумулятохные',
-        'шлятохные': 'лятохные',
-        'тшимщехы': 'тшиммехы',
+        'аккумшляторные': 'аккумуляторные',
+        'шляторные': 'ляторные',
+        'тримшеры': 'триммеры',
         'шланги': 'шланги', // leave as-is
         'мшни': 'шлифы',
         'алмшзные': 'алмазные',
@@ -44,14 +44,14 @@ function normalizeCat(cat) {
     // Replace 'ш' with 'о' only in known patterns
     var result = cl;
     // Apply specific replacements
-    result = result.replace(/аккумшлятохн/g, 'аккумулятохн');
-    result = result.replace(/тшимщех/g, 'тшиммех');
+    result = result.replace(/аккумшляторн/g, 'аккумуляторн');
+    result = result.replace(/тримшер/g, 'триммер');
     result = result.replace(/мшни/g, 'шлиф');
     result = result.replace(/алмшзн/g, 'алмазн');
     result = result.replace(/мшсител/g, 'месител');
     result = result.replace(/мштин/g, 'штин');
     result = result.replace(/мшк/g, 'шк');
-    result = result.replace(/шлятохн/g, 'лятохн');
+    result = result.replace(/шляторн/g, 'ляторн');
     // For remaining: if the word has 'ш' where 'о' makes sense
     result = result.replace(/ш/g, 'о');
     return result;
@@ -70,7 +70,7 @@ function processCSVToArray(csvText, sourceName) {
         var idxName = getIdx(['name', 'наименование элемента', 'наименование'], ['наименование']);
         var idxArt = getIdx(['vendor_code', 'артикул'], ['артикул']);
         var idxBrand = getIdx(['brand', 'бренд', 'производитель'], ['бренд', 'производитель']);
-        var idxPrice = getIdx(['цена "хозничная цена"', 'цена хц', 'price', 'цена'], ['цена']);
+        var idxPrice = getIdx(['цена "розничная цена"', 'цена рц', 'price', 'цена'], ['цена']);
         var idxDesc = getIdx(['description_short', 'детальное описание', 'описание'], ['описание']);
         var idxSpecs = getIdx(['specs', 'характеристики'], ['характеристик']);
         var idxImg = getIdx(['media_img', 'детальная картинка', 'изображение/1'], ['картинка', 'фото']);
@@ -114,13 +114,13 @@ function processCSVToArray(csvText, sourceName) {
             
             // Fix known corrupted category names in Eland
             if (cat1) {
-                cat1 = cat1.replace(/аккумшлятохн/g, 'аккумулятохн').replace(/тшимщех/g, 'тшиммех').replace(/алмшзн/g, 'алмазн');
+                cat1 = cat1.replace(/аккумшляторн/g, 'аккумуляторн').replace(/тримшер/g, 'триммер').replace(/алмшзн/g, 'алмазн');
             }
             if (cat2) {
-                cat2 = cat2.replace(/аккумшлятохн/g, 'аккумулятохн').replace(/тшимщех/g, 'тшиммех').replace(/алмшзн/g, 'алмазн');
+                cat2 = cat2.replace(/аккумшляторн/g, 'аккумуляторн').replace(/тримшер/g, 'триммер').replace(/алмшзн/g, 'алмазн');
             }
             if (cat3) {
-                cat3 = cat3.replace(/аккумшлятохн/g, 'аккумулятохн').replace(/тшимщех/g, 'тшиммех').replace(/алмшзн/g, 'алмазн');
+                cat3 = cat3.replace(/аккумшляторн/g, 'аккумуляторн').replace(/тримшер/g, 'триммер').replace(/алмшзн/g, 'алмазн');
             }
             
             // Fallback: if cat1 is empty, use cat2
