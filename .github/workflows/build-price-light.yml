@@ -1,0 +1,33 @@
+name: Build price_light.json
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'price.json'
+      - 'make_price_light.py'
+      - '.github/workflows/build-price-light.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-price-light
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build price_light.json from price.json
+        run: python3 make_price_light.py
+      - name: Commit price_light.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898272+github-actions[bot]@users.noreply.github.com"
+          git add price_light.json
+          if git diff --cached --quiet; then
+            echo "price_light.json up to date"
+            exit 0
+          fi
+          git commit -m "chore: rebuild price_light.json"
+          git push
