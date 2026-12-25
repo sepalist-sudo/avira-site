@@ -47,7 +47,7 @@
     .list-price-none { font-size: 12px; font-weight: 600; color: #94a3b8; }
     .row-qty { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
     .row-qty .qty-num { min-width: 22px; text-align: center; font-size: 13px; font-weight: 800; color: var(--dark); }
-    .row-qty .qty-plus { width: 32px; height: 32px; line-height: 30px; text-align: center; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 0; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .row-qty .qty-plus { width: 32px; height: 32px; line-height: 30px; text-align: center; background: transparent; color: var(--dark); border: 1px solid var(--line); border-radius: 0; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .row-qty .qty-plus:hover { background: var(--accent-hover); }
 
     /* --- Увеличенное превью картинки при наведении --- */
@@ -637,7 +637,7 @@
           '</div>' +
           '<div class="list-actions">' +
             priceHtml +
-            '<button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: transparent; color: var(--accent); font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: 1px solid var(--accent); cursor: pointer; transition: 0.2s;">В корзину</button>' +
+            '<button class="add-row-btn" data-art="' + (p.art || ('ID' + allProducts.indexOf(p))) + '" data-add="' + cartAction.replace(/"/g, '&quot;') + '" onclick="' + cartAction + '; renderRowCartButtons();" style="margin-top: 0; text-align: center; background: transparent; color: var(--dark); font-weight: 800; font-size: 11px; padding: 5px 8px; border-radius: 0; border: 1px solid var(--line); cursor: pointer; transition: 0.2s;">В корзину</button>' +
           '</div>';
 
         list.appendChild(card);
