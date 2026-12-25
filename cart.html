@@ -136,6 +136,7 @@
   <script src="js/cart.js"></script>
   <script src="js/extras.js"></script>
   <script src="js/history.js"></script>
+  <script src="js/auth.js"></script>
   <script>
     if (window.location.search.indexOf('success=1') !== -1) {
       localStorage.removeItem('avira_cart');
@@ -178,6 +179,14 @@
         var details = 'СОСТАВ ЗАКАЗА:\n\n';
         cart.forEach(function(item) { details += '• ' + (item.name || 'Товар') + ' (Арт: ' + (item.art || '') + ')\n  ' + item.qty + ' шт. x ' + (item.price || '0') + ' руб.\n\n'; });
         document.getElementById('orderDetailsInput').value = details;
+        try {
+          if (window.AviraAuth && AviraAuth.currentUser()) {
+            var orderTotal = 0;
+            cart.forEach(function (item) { orderTotal += getNumericPrice(item.price) * (item.qty || 1); });
+            function fieldVal(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value : ''; }
+            AviraAuth.saveOrder({ customer: { name: fieldVal('Имя'), phone: fieldVal('Телефон'), email: fieldVal('Email') }, items: cart.map(function (item) { return { name: item.name || '', art: item.art || '', brand: item.brand || '', price: item.price || '', qty: item.qty || 1, img: item.img || '' }; }), total: Math.round(orderTotal * 100) / 100 });
+          }
+        } catch (e) {}
       });
     }
   </script>
