@@ -11,8 +11,9 @@
     .breadcrumbs a { color: var(--primary); text-decoration: none; }
     .breadcrumbs a:hover { text-decoration: underline; }
     
-    .search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 0; padding: 8px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .search-panel h1 { font-size: 16px; font-weight: 800; color: var(--dark); }
+    /* Блок поиска — мягко подсвечен, чтобы читался как главный на странице */
+    .search-panel { background: linear-gradient(90deg, #eef1fa 0%, #f8f9fd 100%); border: 1px solid #d8def0; border-left: 4px solid var(--primary); border-radius: 0; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .search-panel h1 { font-size: 17px; font-weight: 800; color: var(--primary); }
     .filter-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .brand-select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 0; font-size: 12px; background: #fff; outline: none; color: var(--dark); font-weight: 600; }
     
