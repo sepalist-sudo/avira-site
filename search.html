@@ -658,7 +658,25 @@
       renderFavButtons();
       renderRowCartButtons();
       if (shownCount < filteredProducts.length) { document.getElementById('moreWrap').style.display = 'block'; } else { document.getElementById('moreWrap').style.display = 'none'; }
+      scheduleAutoLoad();
     }
+
+    // Автозагрузка следующей порции при прокрутке вниз (кнопка остаётся запасным вариантом)
+    var _autoLoadScheduled = false;
+    function scheduleAutoLoad() {
+      if (_autoLoadScheduled) return;
+      _autoLoadScheduled = true;
+      if (window.requestAnimationFrame) { requestAnimationFrame(maybeAutoLoad); } else { setTimeout(maybeAutoLoad, 50); }
+    }
+    function maybeAutoLoad() {
+      _autoLoadScheduled = false;
+      if (!filteredProducts || shownCount >= filteredProducts.length) return;
+      var wrap = document.getElementById('moreWrap');
+      if (!wrap || wrap.style.display === 'none') return;
+      if (wrap.getBoundingClientRect().top < window.innerHeight + 400) { showMore(); }
+    }
+    window.addEventListener('scroll', scheduleAutoLoad, { passive: true });
+    window.addEventListener('resize', scheduleAutoLoad);
   </script>
 </body>
 </html>
