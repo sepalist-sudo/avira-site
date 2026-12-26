@@ -135,6 +135,7 @@
     }
 
     function initCabinetLink() {
+        try { if (typeof updateCartCount === 'function') updateCartCount(); } catch (e) {}
         var box = document.querySelector('.header-info');
         if (!box || document.getElementById('cabinetLink')) return;
         var u = currentUser();
