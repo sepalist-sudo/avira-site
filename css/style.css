@@ -8,8 +8,8 @@
   --dark2: #2a314d;
   --primary: #2f3f74;     
   --primary-hover: #26325c;
-  --accent: #1976d2;      
-  --accent-hover: #1565c0;
+  --accent: #0b57d0;      
+  --accent-hover: #0842a0;
   --price: #12356b;
   --light-blue: #eaecf5;
   --text: #2c3e50;
@@ -70,10 +70,10 @@ body > .container { flex: 1 0 auto; }
 .nav a { font-size: 12px; color: var(--dark); font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; white-space: nowrap; }
 .nav a:hover, .nav a.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-.search-wrap { display: flex; height: 42px; border: 2px solid #1976d2; box-shadow: 0 0 0 2px rgba(25,118,210,.18); border-radius: 0; overflow: hidden; background: #fff; }
+.search-wrap { display: flex; height: 42px; border: 2px solid #0b57d0; box-shadow: 0 0 0 2px rgba(11,87,208,.18); border-radius: 0; overflow: hidden; background: #fff; }
 .search-wrap input { flex: 1; border: none; padding: 0 14px; font-size: 14px; outline: none; }
-.search-wrap button { background: #1976d2; border: none; padding: 0 20px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; transition: 0.2s; border-radius: 0; }
-.search-wrap button:hover { background: #1565c0; }
+.search-wrap button { background: #0b57d0; border: none; padding: 0 20px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; transition: 0.2s; border-radius: 0; }
+.search-wrap button:hover { background: #0842a0; }
 
 .header-info { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .header-info .phone { font-size: 17px; font-weight: 800; color: #e8590c; display: block; }
@@ -117,7 +117,7 @@ body > .container { flex: 1 0 auto; }
    БЛОКИ, БАННЕРЫ И КНОПКИ
    ========================================= */
 .hero-box { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; border-radius: 0; padding: 34px 36px; position: relative; overflow: hidden; }
-.hero-badge { display: inline-block; background: rgba(25,118,210,0.2); color: #e2e8f0; border: 1px solid rgba(25,118,210,0.4); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 0; margin-bottom: 14px; }
+.hero-badge { display: inline-block; background: rgba(11,87,208,0.2); color: #e2e8f0; border: 1px solid rgba(11,87,208,0.4); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 0; margin-bottom: 14px; }
 .hero-box h1 { font-size: 27px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; max-width: 720px; }
 .hero-box p { font-size: 14.5px; color: #cbd5e1; max-width: 660px; margin-bottom: 22px; }
 .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -242,7 +242,7 @@ footer {
 .rv-head { font-size: 21px; font-weight: 800; color: var(--dark); margin-bottom: 14px; }
 .rv-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
 .rv-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); padding: 12px; text-decoration: none; transition: box-shadow 0.2s, border-color 0.2s; }
-.rv-card:hover { box-shadow: 0 8px 20px rgba(30,34,53,.1); border-color: rgba(25,118,210,.35); }
+.rv-card:hover { box-shadow: 0 8px 20px rgba(30,34,53,.1); border-color: rgba(11,87,208,.35); }
 .rv-img { height: 90px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; overflow: hidden; }
 .rv-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .rv-noimg { color: #cbd5e1; font-size: 12px; }
