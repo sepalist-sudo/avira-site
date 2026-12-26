@@ -144,7 +144,7 @@
         if (u) {
             a.href = 'cabinet.html';
             var label = u.company || u.email;
-            if (label.length > 22) label = label.slice(0, 22) + '…';
+            if (label.length > 18) label = label.slice(0, 18) + '…';
             a.textContent = '👤 ' + label;
         } else {
             a.href = 'login.html';
