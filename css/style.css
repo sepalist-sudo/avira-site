@@ -50,11 +50,11 @@ body > .container { flex: 1 0 auto; }
 .top-flex > div:last-child { white-space: nowrap; }
 
 .header-main { background: var(--white); padding: 7px 0; border-bottom: 3px solid var(--primary); position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 10px rgba(0,0,0,.03); }
-.header-row { display: grid; grid-template-columns: 250px minmax(0, 1fr) auto; grid-template-areas: "logo nav nav" "search search info"; gap: 10px 20px; align-items: center; }
+.header-row { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "logo nav info info" "search search search search"; gap: 7px 14px; align-items: center; }
 .header-row .logo { grid-area: logo; }
 .header-row .nav { grid-area: nav; }
 .header-row .header-info { grid-area: info; }
-.header-row .search-wrap { grid-area: search; height: 36px; max-width: 640px; width: 100%; justify-self: start; }
+.header-row .search-wrap { grid-area: search; height: 36px; }
 
 /* =========================================
    ЛОГОТИП (БЕЗ СКРУГЛЕНИЙ)
@@ -66,8 +66,8 @@ body > .container { flex: 1 0 auto; }
 /* =========================================
    МЕНЮ И ПОИСК
    ========================================= */
-.nav { display: flex; gap: 14px; flex-wrap: wrap; }
-.nav a { font-size: 13px; color: var(--dark); font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; white-space: nowrap; }
+.nav { display: flex; gap: 10px; flex-wrap: wrap; }
+.nav a { font-size: 12px; color: var(--dark); font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; white-space: nowrap; }
 .nav a:hover, .nav a.active { color: var(--primary); border-bottom-color: var(--primary); }
 
 .search-wrap { display: flex; height: 42px; border: 2px solid #1976d2; box-shadow: 0 0 0 2px rgba(25,118,210,.18); border-radius: 0; overflow: hidden; background: #fff; }
@@ -83,8 +83,8 @@ body > .container { flex: 1 0 auto; }
 /* =========================================
    КОРЗИНА В ШАПКЕ
    ========================================= */
-.cart-link { display: flex; align-items: center; gap: 4px; font-weight: 700; color: var(--primary); text-decoration: none; background: #f1f5f9; padding: 6px 9px; border-radius: 0; transition: 0.2s; white-space: nowrap; border: 1px solid transparent; font-size: 12.5px; }
-.cart-link:hover { background: #fff; border-color: var(--primary); }
+.cart-link { display: flex; align-items: center; gap: 4px; font-weight: 600; color: var(--primary); text-decoration: none; background: transparent; padding: 4px 3px; border-radius: 0; transition: 0.2s; white-space: nowrap; border: none; font-size: 11.5px; }
+.cart-link:hover { background: transparent; border: none; color: var(--accent); }
 .cart-count { background: var(--accent); color: #fff; font-size: 12px; padding: 2px 7px; border-radius: 0; }
 
 /* =========================================
@@ -185,8 +185,8 @@ footer {
    АДАПТИВНОСТЬ
    ========================================= */
 @media (max-width: 1100px) { 
-  .header-row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo nav nav" "search search info"; } 
-  .header-row .search-wrap { grid-area: search; max-width: 560px; } 
+  .header-row { grid-template-columns: auto 1fr auto; grid-template-areas: "logo nav info" "search search search"; } 
+  .search-wrap { grid-column: 1 / -1; } 
   .header-info { justify-content: flex-end; } 
 }
 
@@ -204,7 +204,7 @@ footer {
   .nav { display: flex; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 18px; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 14px; padding: 10px 0; white-space: nowrap; }
-  .header-row .search-wrap { width: 100%; max-width: none; margin-top: 0; }
+  .search-wrap { width: 100%; margin-top: 0; }
   /* телефон и корзина — в один ряд, а не столбиком */
   .header-info { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 18px; width: 100%; text-align: center; }
   .header-info .phone { font-size: 16px; white-space: nowrap; padding: 8px 0; display: inline-block; }
