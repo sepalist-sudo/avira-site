@@ -12,10 +12,10 @@
     .breadcrumbs a:hover { text-decoration: underline; }
     
     /* Поиск в шапке на странице результатов — заметнее */
-    .header-main .search-wrap { height: 32px; border: 2px solid #0b57d0; box-shadow: 0 0 0 2px rgba(11,87,208,.18); }
+    .header-main .search-wrap { height: 32px; border: 2px solid #0057ff; box-shadow: 0 0 0 2px rgba(0,87,255,.18); }
     .header-main .search-wrap input { font-size: 13px; padding: 0 10px; }
-    .header-main .search-wrap button { padding: 0 16px; font-size: 13px; background: #0b57d0; color: #fff; }
-    .header-main .search-wrap button:hover { background: #0842a0; }
+    .header-main .search-wrap button { padding: 0 16px; font-size: 13px; background: #0057ff; color: #fff; }
+    .header-main .search-wrap button:hover { background: #003fcc; }
     /* Блок поиска — мягко подсвечен, чтобы читался как главный на странице */
     .search-panel { background: transparent; border-bottom: 2px solid var(--line); padding: 10px 2px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .search-panel h1 { font-size: 17px; font-weight: 600; color: var(--dark); }
@@ -92,6 +92,7 @@
       .list-actions button { width: 100%; }
     }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -106,9 +107,12 @@
       <a href="index.html" class="logo">
         <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
       </a>
-      <nav class="nav">
-        <a href="index.html" class="active">Главная</a>
-        <a href="catalog.html" class="active">Каталог</a>
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
         <a href="brands.html">Бренды</a>
         <a href="clients.html">Для клиентов</a>
         <a href="about.html">О компании</a>
@@ -677,5 +681,6 @@
     window.addEventListener('scroll', scheduleAutoLoad, { passive: true });
     window.addEventListener('resize', scheduleAutoLoad);
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>

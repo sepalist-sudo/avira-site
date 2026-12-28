@@ -20,6 +20,7 @@
     .auth-alt { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }
     .auth-alt a { color: var(--accent); font-weight: 700; }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -31,7 +32,10 @@
   <header class="header-main">
     <div class="container header-row">
       <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
-      <nav class="nav">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
         <a href="brands.html">Бренды</a>
@@ -97,5 +101,6 @@
       window.location.href = 'cabinet.html';
     });
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>

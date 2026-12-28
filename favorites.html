@@ -19,7 +19,7 @@
     .empty-fav a { display: inline-block; margin-top: 16px; background: var(--primary); color: #fff; padding: 10px 20px; font-weight: 700; text-decoration: none; }
     .fav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
     .fav-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); padding: 14px; text-decoration: none; transition: box-shadow 0.2s, border-color 0.2s; position: relative; }
-    .fav-card:hover { box-shadow: 0 8px 20px rgba(30,34,53,.1); border-color: rgba(11,87,208,.35); }
+    .fav-card:hover { box-shadow: 0 8px 20px rgba(30,34,53,.1); border-color: rgba(0,87,255,.35); }
     .fav-card-img { height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; overflow: hidden; }
     .fav-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .fav-card-brand { font-size: 10px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 4px; }
@@ -32,6 +32,7 @@
     @media (max-width: 800px) { .fav-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .fav-grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -44,7 +45,10 @@
   <header class="header-main">
     <div class="container header-row">
       <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
-      <nav class="nav">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
         <a href="brands.html">Бренды</a>
@@ -154,5 +158,6 @@
       });
     }
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>

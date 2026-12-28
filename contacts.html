@@ -26,6 +26,7 @@
     .map-card iframe { width: 100%; height: 100%; border: none; display: block; min-height: 450px; }
     @media (max-width: 980px) { .contacts-grid { grid-template-columns: 1fr; } .map-card { min-height: 350px; } }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -38,12 +39,15 @@
   <header class="header-main">
     <div class="container header-row">
       <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
-      <nav class="nav">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
         <a href="brands.html">Бренды</a>
         <a href="clients.html">Для клиентов</a>
-        <a href="about.html" class="active">О компании</a>
+        <a href="about.html">О компании</a>
         <a href="contacts.html" class="active">Контакты</a>
       </nav>
       <form class="search-wrap" action="search.html" method="get"><input type="text" name="q" placeholder="Поиск по каталогу..." /><button type="submit">Поиск</button></form>
@@ -101,5 +105,6 @@
       } else { alert('Копирование не поддерживается вашим браузером.'); }
     }
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>

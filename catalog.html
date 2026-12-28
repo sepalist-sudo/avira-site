@@ -32,6 +32,7 @@
     @media (max-width: 1100px) { .screenshot-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .screenshot-grid { grid-template-columns: 1fr; } .page-head { flex-direction: column; align-items: flex-start; } }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -44,8 +45,11 @@
   <header class="header-main">
     <div class="container header-row">
       <a href="index.html" class="logo"><span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span></a>
-      <nav class="nav">
-        <a href="index.html" class="active">Главная</a>
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
+        <a href="index.html">Главная</a>
         <a href="catalog.html" class="active">Каталог</a>
         <a href="brands.html">Бренды</a>
         <a href="clients.html">Для клиентов</a>
@@ -127,5 +131,6 @@
   <script src="js/extras.js"></script>
   <script src="js/history.js"></script>
   <script>window.addEventListener('DOMContentLoaded', function() { updateCartCount(); });</script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>

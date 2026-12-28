@@ -145,4 +145,51 @@
       }
     }
   });
+  // Color numeric text in static and dynamically rendered content.
+  function colorNumbers(root) {
+    if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node) {
+        if (!node.nodeValue || !/[0-9]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if (!parent || parent.closest('script, style, textarea, .avira-number')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node) {
+      var parent = node.parentNode;
+      if (!parent || parent.nodeType !== 1) return;
+      var fragment = document.createDocumentFragment();
+      node.nodeValue.split(/([0-9]+)/).forEach(function(part) {
+        if (/^[0-9]+$/.test(part)) {
+          var span = document.createElement('span');
+          span.className = 'avira-number';
+          span.textContent = part;
+          fragment.appendChild(span);
+        } else {
+          fragment.appendChild(document.createTextNode(part));
+        }
+      });
+      parent.replaceChild(fragment, node);
+    });
+  }
+
+  window.aviraColorNumbers = function(root) { colorNumbers(root || document.body); };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    colorNumbers(document.body);
+    if (window.MutationObserver) {
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          Array.prototype.forEach.call(mutation.addedNodes, function(node) {
+            if (node.nodeType === 1) colorNumbers(node);
+          });
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  });
+
 })();

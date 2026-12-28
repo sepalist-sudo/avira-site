@@ -13,7 +13,7 @@
     .partner-text { line-height: 1.5; text-align: center; }
     .partner-text strong { color: var(--primary); font-weight: 700; transition: 0.2s; }
     .partner-link:hover .partner-text strong { color: var(--accent); }
-    .partner-domain { color: var(--accent); font-weight: 800; border-bottom: 1px dashed rgba(11,87,208,0.5); padding-bottom: 1px; transition: 0.2s; }
+    .partner-domain { color: var(--accent); font-weight: 800; border-bottom: 1px dashed rgba(0,87,255,0.5); padding-bottom: 1px; transition: 0.2s; }
     .partner-link:hover .partner-domain { border-bottom-style: solid; border-bottom-color: var(--accent); }
     .partner-arrow { font-size: 15px; font-weight: bold; color: var(--accent); transition: transform 0.3s ease; }
     .partner-link:hover .partner-arrow { transform: translateX(4px); }
@@ -76,6 +76,7 @@
     .toast-notification strong { display: block; font-size: 15px; margin-bottom: 4px; color: #a5d6a7; }
     @media (max-width: 768px) { .image-banner { padding: 15px; min-height: 237px; } .image-banner h2 { font-size: 18px; } }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -90,7 +91,10 @@
       <a href="index.html" class="logo">
         <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
       </a>
-      <nav class="nav">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
         <a href="index.html" class="active">Главная</a>
         <a href="catalog.html">Каталог</a>
         <a href="brands.html">Бренды</a>
@@ -340,5 +344,6 @@
       startTimer();
     }
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>

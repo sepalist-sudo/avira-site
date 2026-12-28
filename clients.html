@@ -38,6 +38,7 @@
     @media (max-width: 900px) { .info-grid { grid-template-columns: 1fr; } .page-hero h1 { font-size: 26px; } }
     @media (max-width: 600px) { .page-hero { padding: 30px 0 25px; } .page-hero h1 { font-size: 22px; } .step { flex-direction: column; gap: 12px; } .contact-item { flex-direction: column; align-items: flex-start; gap: 4px; } .contact-item strong { min-width: auto; } }
   </style>
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body>
   <div class="top-bar">
@@ -52,10 +53,13 @@
       <a href="index.html" class="logo">
         <span class="logo-badge-blue">АВИРА</span><span class="logo-badge-purple">ГРУПП</span>
       </a>
-      <nav class="nav">
+            <button type="button" class="mobile-menu-button" id="mobileMenuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+<nav class="nav mobile-nav" id="mobileNav">
         <a href="index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
-        <a href="brands.html" class="active">Бренды</a>
+        <a href="brands.html">Бренды</a>
         <a href="clients.html" class="active">Для клиентов</a>
         <a href="about.html">О компании</a>
         <a href="contacts.html">Контакты</a>
@@ -216,5 +220,6 @@
       updateCartCount();
     });
   </script>
+  <script src="js/mobile.js"></script>
 </body>
 </html>
