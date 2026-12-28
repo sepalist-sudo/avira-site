@@ -250,7 +250,7 @@ footer {
 .rv-name { font-size: 12.5px; font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 6px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Numeric text is dark on light surfaces; white on dark/accent surfaces. */
 .avira-number { color: #2c3e50 !important; }
-.footer .avira-number, .hero-box .avira-number, .page-hero .avira-number, .cta-block .avira-number, .promo-hero .avira-number, .image-banner .avira-number, .toast-notification .avira-number { color: #fff !important; }
+footer .avira-number, .hero-box .avira-number, .page-hero .avira-number, .cta-block .avira-number, .promo-hero .avira-number, .image-banner .avira-number, .toast-notification .avira-number { color: #fff !important; }
 .cart-count .avira-number, .fav-badge .avira-number, .fab-badge .avira-number, .step-number .avira-number, .how-step-num .avira-number { color: #fff !important; }
 
 .rv-price { font-size: 15px; font-weight: 900; color: var(--price); }
